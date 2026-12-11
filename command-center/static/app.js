@@ -570,6 +570,64 @@ document.addEventListener("click", ev => {
   if (ev.target.id === "dlg") ev.target.close();
 });
 
+// ---- Ablauf: gefuehrter Durchgang in vier Schritten --------------------------
+let abStep = 0;
+const AB_STEPS = [["Marke", "Deine Marke"], ["Hooks", "Sechs Hooks"], ["Woche", "Die Woche"], ["Alles", "Eine Idee, jeder Kanal"]];
+function abImg(x, alt) {
+  return x && x.bild ? `<img loading="lazy" src="${esc(x.bild)}" alt="${esc(alt || x.titel)}" onerror="this.remove()">` : "";
+}
+function abCard(x, fallback, extra) {
+  const img = abImg(x);
+  const txt = x.hook || x.titel;
+  return `<button class="ab-card ${img ? "" : "ab-noimg"}" data-open="${esc(x.id)}">${img}<span class="ab-tag">${esc(extra || x.format || "")}</span><span class="ab-txt">${esc(txt)}</span></button>`;
+}
+const abKurz = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "") + " …";
+function abKopf(titel, notiz) {
+  return `<h1 class="ab-h">${titel}</h1><span class="ab-hand">${esc(notiz)}</span>`;
+}
+function viewAblauf() {
+  const insp = inspoOf().filter(i => i.bild), plan = planOf(), today = new Date(DATA.today);
+  const pick = n => insp.length ? insp[n % insp.length] : null;
+  const held = insp.find(i => i.status === "Im Plan") || insp[0];
+  const komp = DATA.kompass.filter(k => [].concat(k.marke).includes(brand)).sort((a, b) => a.reihenfolge - b.reihenfolge);
+  let body = "";
+  if (abStep === 0) {
+    const rich = komp.find(k => k.bereich === "Richtung");
+    const grp = ["Was zieht", "Was den Unterschied macht", "Out of the box"].map(bg => ({bg, items: komp.filter(k => k.bereich === bg)})).filter(g => g.items.length);
+    body = abKopf("Deine <em>Marke</em>", "einmal festgelegt, überall genutzt") +
+      (rich ? `<button class="ab-richtung" data-open="${esc(rich.id)}"><span class="ab-k">Richtung</span><span class="ab-satz">${esc(rich.titel)}</span><span class="ab-sub">${esc(abKurz(rich.text || "", 220))}</span></button>` : `<p class="hint">Für ${esc(brand)} ist noch keine Richtung im Kompass eingetragen.</p>`) +
+      `<div class="ab-gruppen">${grp.map(g => `<div class="ab-gr"><span class="ab-k">${esc(g.bg)}</span><ul>${g.items.slice(0, 5).map(k => `<li><button class="lnk" data-open="${esc(k.id)}">${esc(k.titel)}</button></li>`).join("")}</ul></div>`).join("")}</div>`;
+  } else if (abStep === 1) {
+    const mitHook = plan.filter(p => p.hook);
+    const rest = inspoOf().filter(i => !mitHook.some(p => p.titel === i.titel));
+    const six = mitHook.concat(rest).slice(0, 6);
+    body = abKopf("Sechs <em>Hooks</em>", "ein Thema, sechs Anfänge") +
+      (six.length ? `<div class="ab-reihe">${six.map((x, n) => abCard(x, pick(n), x.hook ? x.format : "Inspo")).join("")}</div><p class="ab-fuss">Zuerst Hooks aus dem Plan, danach Beispiele aus der Inspo. Ein Klick öffnet den Eintrag.</p>` : `<p class="hint">Noch keine Hooks oder Inspo für ${esc(brand)}.</p>`);
+  } else if (abStep === 2) {
+    const mit = plan.filter(p => p.termin && p.status !== "Gepostet").map(p => p.termin).sort();
+    const wk = d => { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); m.setHours(12, 0, 0, 0); return m; };
+    const dieseW = wk(today), iso0 = d => d.toISOString().slice(0, 10);
+    const inW = t => t >= iso0(dieseW) && t <= iso0(new Date(dieseW.getTime() + 6 * 864e5));
+    const ziel = mit.find(inW) || mit[mit.length - 1] || iso0(today);
+    const mo = wk(ziel);
+    const tage = Array.from({length: 7}, (_, n) => { const d = new Date(mo); d.setDate(mo.getDate() + n); return d; });
+    const iso = d => d.toISOString().slice(0, 10);
+    const col = (d, n) => {
+      const ps = plan.filter(p => p.termin === iso(d)).concat(inspoOf().filter(i => i.termin === iso(d) && i.status !== "Im Plan"));
+      return `<div class="ab-tag-sp"><span class="ab-wd">${d.toLocaleDateString("de-CH", {weekday: "short"})} <b>${d.getDate()}.</b></span>${ps.length ? ps.map(x => abCard(x, pick(n), x.format || "Beitrag")).join("") : `<div class="ab-frei">frei</div>`}</div>`;
+    };
+    body = abKopf(`Woche vom <em>${mo.getDate()}.${mo.getMonth() + 1}.</em>`, "in einer Sitzung geplant") + `<div class="ab-woche">${tage.map(col).join("")}</div>`;
+  } else {
+    const posts = plan.filter(p => p.status !== "Gepostet" && p.termin).sort((a, b) => a.termin.localeCompare(b.termin));
+    const next = posts[0] || plan.find(p => p.hook) || plan[0];
+    const v = [["Reel", "Das Hauptformat, zuerst gedreht"], ["Karussell", "Fünf Standbilder aus dem Reel mit je einem Satz"], ["Story", "Frage oder Umfrage zum Beitrag"], ["Text", "Drei Sätze für Newsletter oder Aushang"]];
+    body = abKopf("Eine <em>Idee</em>, jeder Kanal", "der Reel zuerst, der Rest folgt daraus") +
+      (next ? `<div class="ab-faecher"><div class="ab-mitte">${abCard(next, pick(0), next.format || "Reel")}</div><div class="ab-vars">${v.map(([t, d]) => `<div class="ab-var"><b>${t}</b><span>${d}</span></div>`).join("")}</div></div><p class="ab-fuss">Die vier Formate sind Vorschläge für diesen Beitrag. Gespeichert ist nur der Beitrag selbst.</p>` : `<p class="hint">Noch kein Beitrag im Plan für ${esc(brand)}.</p>`);
+  }
+  const nav = `<div class="ab-nav"><button class="btn ghost" data-abgo="-1" ${abStep === 0 ? "disabled" : ""}>Zurück</button><span class="ab-pos">Schritt ${abStep + 1} von 4</span><button class="btn" data-abgo="1" ${abStep === 3 ? "disabled" : ""}>Weiter</button></div>`;
+  return `<div class="ab"><div class="ab-pills" role="tablist">${AB_STEPS.map(([k, t], n) => `<button role="tab" class="ab-pill ${n === abStep ? "on" : n < abStep ? "done" : ""}" data-abstep="${n}" aria-selected="${n === abStep}"><i>${n + 1}</i>${esc(k)}</button>`).join("<span class=\"ab-dash\"></span>")}</div>
+    <div class="ab-main${held ? "" : " ab-ohne"}">${held ? `<figure class="ab-held"><img src="${esc(held.bild)}" alt="Vorschau: ${esc(held.titel)}" onerror="this.parentNode.remove()"><figcaption class="ab-hand">${esc(held.titel.slice(0, 48))}</figcaption></figure>` : ""}<div class="ab-body">${body}</div></div>${nav}</div>`;
+}
 async function route() {
   const v = (location.hash || "#heute").slice(1);
   document.querySelectorAll("#views a").forEach(a => a.setAttribute("aria-current", a.dataset.view === (v === "alle" ? "trends" : v) ? "page" : "false"));
@@ -586,7 +644,7 @@ async function route() {
     } catch (e) { app.innerHTML = `<div class="empty"><b>Daten nicht geladen.</b> ${esc(e.message)}</div>`; return; }
   }
   if (!brand) { app.innerHTML = `<div class="empty"><b>Noch keine Marke angelegt.</b> Lege mit <code>/brandbook</code> eine Marke an. Es entsteht ein Ordner unter <code>Marken/</code>, und die Marke erscheint hier oben.</div>`; return; }
-  app.innerHTML = {heute: viewHeute, inspo: viewInspo, plan: viewPlan, board: viewBoard, trends: viewTrends, alle: viewAlle, effekte: viewEffekte, link: viewLink}[v]?.() || viewHeute();
+  app.innerHTML = {heute: viewHeute, inspo: viewInspo, plan: viewPlan, board: viewBoard, trends: viewTrends, alle: viewAlle, effekte: viewEffekte, ablauf: viewAblauf, link: viewLink}[v]?.() || viewHeute();
   if (v === "inspo") {
     $("#sf")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { statusF = b.dataset.s; shown = 12; route(); } });
     $("#pf")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { plat = b.dataset.p; shown = 12; route(); } });
@@ -628,6 +686,10 @@ async function route() {
     $("#ef-q")?.addEventListener("input", e => { effQ = e.target.value; clearTimeout(window.__eq); window.__eq = setTimeout(async () => { await route(); const q = $("#ef-q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); });
   }
   if (v === "board") bindBoard();
+  if (v === "ablauf") {
+    app.querySelectorAll("[data-abstep]").forEach(b => b.addEventListener("click", () => { abStep = +b.dataset.abstep; route(); }));
+    app.querySelectorAll("[data-abgo]").forEach(b => b.addEventListener("click", () => { abStep = Math.max(0, Math.min(3, abStep + +b.dataset.abgo)); route(); }));
+  }
   if (v === "link") { bindLink(); if (draft) renderDraft(draft); }
 }
 window.addEventListener("hashchange", route);
