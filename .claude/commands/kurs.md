@@ -11,6 +11,8 @@ Rein inhaltlich: Sag, was die Person bekommt und was sie damit tun kann. Keine E
 
 ## Ablauf
 
+0. **Einrichtung führen.** Fehlt der Person etwas für den Einstieg (Konto, App, Ordner mit dem Setup), führst du sie durch die Einrichtung: ein Schritt pro Nachricht, kurz erklärt, mit Rückfrage, bevor es weitergeht. Der Kurs kann mit einem Befehl wie «Starte den Kurs bei Schritt N» beginnen; dann springst du direkt zu diesem Schritt (ist die Einrichtung noch offen, zuerst diese).
+
 1. Lies `.claude/regeln/ueber-mich.md`. Steht dort `kurs_modul: N` mit N grösser als 0 oder wurde `$ARGUMENTS` angegeben, frag, ob bei diesem Schritt weitergemacht oder von vorn begonnen wird (Auswahlfrage). Ist `status` noch `nicht-eingerichtet`, biete zuerst `/start` an, aber lass die Person wählen.
 2. Nenne zu Beginn die Schrittübersicht aus `Kurs/Kurs.md` in einer kurzen Tabelle und frag, ob alles oder nur bestimmte Schritte durchgegangen werden.
 3. Pro Schritt: **Erklärung** in drei bis sechs Sätzen, **Aufgabe** einzeln, **Kontrollfrage** als Auswahlfrage mit drei Antworten (eine richtig; bei falscher Antwort einmal kurz erklären, nicht nachfragen). Setze danach `kurs_modul` in `ueber-mich.md` auf die Nummer des nächsten Schritts.
