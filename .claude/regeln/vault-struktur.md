@@ -65,7 +65,7 @@ Die Daten des Teams (Redaktionsplan, Trends, Signale, Inspo, Kompass, Auswertung
 
 ## Command Center
 
-Die Social-Media-Daten liegen als eine Markdown-Datei pro Eintrag in `command-center/Daten/<Art>/` (Art zum Beispiel Inspo, Plan, Trends, Signale, Kompass, Effekte; die genauen Ordner und das Dateiformat stehen in `command-center/README.md`). Eine lokale Web-App zeigt sie an. Start: `python3 command-center/server.py`. Agenten lesen und schreiben diese Dateien direkt; ist Notion verbunden und hat die Person Datenbanken angegeben (`ueber-mich.md`, Abschnitt Werkzeuge), können sie zusätzlich dort geführt werden, die Dateien bleiben die Grundlage.
+Die Social-Media-Daten liegen als eine Markdown-Datei pro Eintrag in `command-center/Daten/<Art>/` (Art zum Beispiel Inspo, Plan, Trends, Signale, Kompass, Effekte; die genauen Ordner und das Dateiformat stehen in `command-center/README.md`). Eine lokale Web-App zeigt sie an. Start: `python3 command-center/server.py`. Agenten lesen und schreiben diese Dateien direkt. Die Dateien sind die Quelle.
 
 ## Obsidian
 

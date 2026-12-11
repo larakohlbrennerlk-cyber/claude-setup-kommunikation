@@ -12,7 +12,6 @@ Connectoren (MCP-Server) geben Claude Zugriff auf andere Programme. Das Setup l�
 
 | Connector | Wofür im Setup | Nötig? | Kosten |
 |---|---|---|---|
-| Notion | Redaktionsplan und Aufgaben statt Vault | optional | je nach Notion-Plan |
 | Google Drive, Gmail, Kalender | Dokumente suchen, Mails vorbereiten, Termine (ausgebaut im Schwesterrepo Organisation) | optional | kostenlos mit Google-Konto |
 | Consensus | Studien und Forschungsstand für Fachfragen | optional | Konto bei Consensus |
 | Firecrawl | Webseiten lesen, Recherche, Steckbrief vorfüllen | empfohlen | nach Verbrauch |
@@ -55,9 +54,6 @@ Alles hier ist optional. Das Setup fragt nach dem Einsatz, nicht nach dem Werkze
 - Beispiele: «Was sagt die Forschung zu Kurzvideos und Aufmerksamkeit?», eine Aussage im Konzept mit einer Studie belegen.
 - Du brauchst es bei Fachfragen, die eine Studienlage haben. Für Branchenmeinungen reicht die Websuche.
 
-**Notion** ist der Ort für Aufgaben und den Redaktionsplan, wenn Team oder Kundschaft dort arbeiten.
-- Du brauchst es, wenn andere den Plan in Notion erwarten. Arbeitest du allein, reichen Command Center oder Vault.
-
 **CapCut** ist ein Schnittprogramm. Es hat keinen MCP, Claude bereitet einen Draft über `pycapcut` vor.
 - Du brauchst es, wenn du selbst in CapCut fertigschneiden willst. Wenn du mit HyperFrames und ffmpeg rendern lässt, brauchst du es nicht.
 
@@ -75,4 +71,4 @@ Keine Passwörter, Tokens oder API-Keys in Dateien des Repos. Keys gehören in U
 
 ## Kontrollfrage
 
-Was passiert, wenn du keinen einzigen Connector verbindest? Antwort: Das Setup läuft mit Vault und Webrecherche, es fehlen Notion, Mail, Kalender, Video- und Social-Werkzeuge.
+Was passiert, wenn du keinen einzigen Connector verbindest? Antwort: Das Setup läuft mit Vault und Webrecherche, es fehlen Mail, Kalender, Video- und Social-Werkzeuge.

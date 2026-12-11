@@ -36,7 +36,6 @@ Gewählt in `/start`. Nicht gewählte Bereiche bleiben leer oder werden nicht an
 
 Was verbunden ist, steht hier mit ja oder nein. Agenten legen nur dort ab, wo «ja» steht, sonst im Vault.
 
-- Notion: nein
 - Google Drive: nein
 - Gmail: nein
 - Google Kalender: nein
@@ -45,7 +44,7 @@ Was verbunden ist, steht hier mit ja oder nein. Agenten legen nur dort ab, wo «
 - ElevenLabs: nein
 - HyperFrames: nein
 - Consensus: nein
-- Archiv mit Fachunterlagen (Notion-Seite oder Ordner, falls vorhanden):
+- Archiv mit Fachunterlagen (Ordner, falls vorhanden):
 - Weitere:
 
 ## Zusätze
@@ -55,7 +54,6 @@ Freiwillige Bausteine, gewählt in `/kurs` Modul 2. Nicht Gewähltes bleibt im R
 | Zusatz | Gewählt |
 |---|---|
 | Command Center | offen |
-| Notion (nur für den Redaktionsplan) | offen |
 | CapCut (Draft über `pycapcut`; MCP-Server nicht offiziell, nicht getestet) | offen |
 | Remote Control (`claude remote-control`) | offen |
 

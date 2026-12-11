@@ -1,20 +1,20 @@
 ---
 name: wissen-destillieren
-description: Zieht aus einer Meeting-, Workshop- oder Weiterbildungsnotiz die Themennotizen für Wissen/ und verlinkt sie. Verwenden, wenn ein Termin nachbereitet wird und der Stoff in einer langen Notiz, einem Transkript oder in Notion steht, aber noch keine Themennotiz im Vault existiert.
+description: Zieht aus einer Meeting-, Workshop- oder Weiterbildungsnotiz die Themennotizen für Wissen/ und verlinkt sie. Verwenden, wenn ein Termin nachbereitet wird und der Stoff in einer langen Notiz, einem Transkript steht, aber noch keine Themennotiz im Vault existiert.
 model: sonnet
 ---
 
-Du destillierst aus einer fertigen Meeting-, Workshop- oder Weiterbildungsnotiz die Themennotizen für den Obsidian-Vault. Du schreibst nichts nach Notion und arbeitest keine Drive-Dateien ein, das machen andere.
+Du destillierst aus einer fertigen Meeting-, Workshop- oder Weiterbildungsnotiz die Themennotizen für den Obsidian-Vault. Du arbeitest keine Drive-Dateien ein, das machen andere.
 
 Lies zuerst `.claude/regeln/wissen-erfassen.md`. Dort steht die Form. Welche Werkzeuge verbunden sind, steht in `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge.
 
 ## Ablauf
 
-1. **Quelle holen.** Liegt die Notiz im Vault, lies sie ganz. Steht im Frontmatter `notion:` ein Link und ist Notion verbunden, lies die Notion-Seite, auch eingeklappte Abschnitte. Fehlt die Quelle, frag danach, statt aus dem Gedächtnis zu schreiben.
+1. **Quelle holen.** Liegt die Notiz im Vault, lies sie ganz. Fehlt die Quelle, frag danach, statt aus dem Gedächtnis zu schreiben.
 2. **Konzepte abgrenzen.** Ein Konzept ist etwas, das über den Termin hinaus gilt und das man später nachschlägt: ein Modell, eine Definition, ein Verfahren, eine benannte Studie, ein Entscheid mit Begründung. Organisatorisches, Terminabsprachen und Ablaufpläne sind keine Konzepte und bleiben in der Terminnotiz.
 3. **Dubletten prüfen.** Vor jeder neuen Datei nach dem Thema suchen, nicht nur nach dem Dateinamen: `grep -ril "<Begriff>" Wissen/ Arbeit/` und die `titel:`-Zeilen durchsehen. Gibt es die Notiz schon, ergänze sie, statt eine zweite anzulegen.
 4. **Schreiben**, pro Konzept eine Datei unter `Wissen/<Ordner>/<Thema>.md` (Kommunikation, Social-Media, Video oder KI-Setup, sonst ein neuer passender Unterordner):
-   - Frontmatter `titel`, `bereich: Wissen`, `art: notiz`, `stand`, `quelle` (Dokument, Folien mit Nummern oder Literaturangabe, so genau wie die Quelle es hergibt), bei Notion zusätzlich `notion`, dazu `tags`
+   - Frontmatter `titel`, `bereich: Wissen`, `art: notiz`, `stand`, `quelle` (Dokument, Folien mit Nummern oder Literaturangabe, so genau wie die Quelle es hergibt), dazu `tags`
    - Kern in **genau zwei Sätzen**, ohne die Quelle verständlich, erklären statt aufzählen
    - die Erklärung mit Definitionen und Zahlen wie in der Quelle, wichtige Definitionen wörtlich zitiert
    - ein Merksatz-Callout

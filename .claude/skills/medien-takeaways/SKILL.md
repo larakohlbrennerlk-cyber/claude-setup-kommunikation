@@ -1,11 +1,11 @@
 ---
 name: medien-takeaways
-description: Analysiert Videos, Reels und ganze Podcasts, die die Person schickt (YouTube-Link, TikTok- oder Instagram-Reel, Spotify- oder Apple-Podcast-Link, Video- oder Audiodatei), und legt die Kernaussagen mit Bezug zu den Marken in Marken/ als Themennotiz im Vault ab, bei verbundenem Notion mit Eintrag zum Auffinden. Verwenden bei «analysier das», «Takeaways», «was sagt der Podcast», jedem Link zu Social-Media-Marketing, Kommunikation oder Video-Schnitt-Wissen und bei `/takeaways`.
+description: Analysiert Videos, Reels und ganze Podcasts, die die Person schickt (YouTube-Link, TikTok- oder Instagram-Reel, Spotify- oder Apple-Podcast-Link, Video- oder Audiodatei), und legt die Kernaussagen mit Bezug zu den Marken in Marken/ als Themennotiz im Vault ab. Verwenden bei «analysier das», «Takeaways», «was sagt der Podcast», jedem Link zu Social-Media-Marketing, Kommunikation oder Video-Schnitt-Wissen und bei `/takeaways`.
 ---
 
 # Medien-Takeaways
 
-Die Person schickt ein Video oder einen Podcast. Das Ergebnis ist eine Themennotiz im Vault unter `Wissen/<Thema>/` (Social-Media, Kommunikation, Video). Das Wissen liegt im Vault; ein Notion-Eintrag, falls Notion verbunden ist, enthält nur den Zeiger darauf. Welche Werkzeuge verbunden sind, steht in `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge, und welche Marken es gibt in der Marken-Liste dort und unter `Marken/`.
+Die Person schickt ein Video oder einen Podcast. Das Ergebnis ist eine Themennotiz im Vault unter `Wissen/<Thema>/` (Social-Media, Kommunikation, Video). Das Wissen liegt im Vault. Welche Werkzeuge verbunden sind, steht in `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge, und welche Marken es gibt in der Marken-Liste dort und unter `Marken/`.
 
 ## 1. Quelle holen
 
@@ -51,18 +51,6 @@ Was nicht belegt ist, was geprüft werden sollte.
 
 Das vollständige Transkript kommt nicht in den Vault. Wikilinks nur auf Dateien, die es gibt. Danach die Notiz gegenlesen: Frontmatter vorhanden, Zusammenfassung genau zwei Sätze, Zahlen gegen das Transkript geprüft. Eintrag in der Übersichtsdatei des Ordners (`Wissen/Wissen.md`) ergänzen, falls sie existiert. Gehört die Aussage in die Social-Media-Arbeit (Beobachtung, Idee zum Nachbauen), kann sie zusätzlich als Eintrag bei `Inspo` oder `Signale` im Command Center landen; dafür ist der Agent `social-sekretaerin` zuständig.
 
-## 4. Eintrag in Notion (nur falls verbunden)
-
-Steht unter Werkzeuge «Notion: ja» und hat die Person eine Wissensdatenbank angegeben, kommt dort eine Seite pro Notiz hinein, sonst entfällt dieser Schritt:
-
-- Titel der Vault-Notiz, Art «Referenz» (Podcast, Video) oder «Recherche»
-- Tags nach den Eigenschaften der Datenbank, zum Beispiel Social Media, Video, Kommunikation
-- Quelle: Link zum Video oder Podcast
-- Zusammenfassung: die zwei Sätze aus der Notiz
-- Seiteninhalt: nur der Link zur Vault-Notiz und die Kernaussagen als Aufzählung, keine zweite ausführliche Fassung
-
-Vorher in Notion nach Titel und Quelle suchen, damit kein Doppel entsteht. Nach dem Schreiben die Seite erneut abrufen; erst dann gilt sie als angelegt.
-
 ## 5. Antwort an die Person
 
-Kurz: Quelle, die zwei Sätze, die drei wichtigsten Kernaussagen, Pfad der Notiz, Link zur Notion-Seite falls angelegt, verbrauchte Credits falls bekannt, was nicht gelesen oder unsicher war. Aufgaben, die aus dem Inhalt folgen, kommen ins Aufgabensystem der Person (ueber-mich.md, Abschnitt Werkzeuge) und werden in der Notiz nur verlinkt.
+Kurz: Quelle, die zwei Sätze, die drei wichtigsten Kernaussagen, Pfad der Notiz, verbrauchte Credits falls bekannt, was nicht gelesen oder unsicher war. Aufgaben, die aus dem Inhalt folgen, kommen ins Aufgabensystem der Person (ueber-mich.md, Abschnitt Werkzeuge) und werden in der Notiz nur verlinkt.

@@ -24,7 +24,7 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 - Git
 - Python 3.9 oder neuer (für Hooks und das Command Center)
 - Optional: [Obsidian](https://obsidian.md) zum Lesen und Bearbeiten des Vaults
-- Optional, je nach Bereich: Connectoren für Notion, Google Drive, Gmail, Kalender, und kostenpflichtige Dienste für Video (Higgsfield, ElevenLabs, HyperFrames, vidIQ). Preise stehen beim Anbieter. Ohne sie funktionieren die Bereiche Strategie, Wissen, Social-Media-Planung und Assistenz im Vault.
+- Optional, je nach Bereich: Connectoren für Google Drive, Gmail, Kalender, und kostenpflichtige Dienste für Video (Higgsfield, ElevenLabs, HyperFrames, vidIQ). Preise stehen beim Anbieter. Ohne sie funktionieren die Bereiche Strategie, Wissen, Social-Media-Planung und Assistenz im Vault.
 
 ## Einrichten
 
@@ -93,7 +93,7 @@ Obsidian: den Ordner als Vault öffnen. Empfohlene Plugins sind Git, Homepage un
 
 ## Nicht enthalten
 
-Marken- oder Kundendaten des Autors. Notion, Drive- und Gmail-Ordnung, Routinen und die persönliche Assistentin gehören zum Schwesterrepo «Claude-Setup für Organisation»; hier ist Notion nur optional für den Redaktionsplan, ohne Notion liegt alles im Vault.
+Marken- oder Kundendaten des Autors. Notion, Drive- und Gmail-Ordnung, Routinen und die persönliche Assistentin gehören zum Schwesterrepo «Claude-Setup für Organisation». Hier liegt alles im Vault.
 
 ## Anpassen
 

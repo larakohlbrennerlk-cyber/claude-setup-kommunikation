@@ -14,19 +14,10 @@ Vier Dinge sind freiwillig. Du entscheidest hier, was du aktivierst. Alles Nicht
 - Wozu: Inspo sammeln, Redaktionsplan, Trends, Kompass, Board mit Drag and Drop, ein Chat.
 - Lohnt sich, wenn du regelmässig für Social Media planst.
 - Einrichtung: Python 3 auf dem Rechner, dann `python3 command-center/server.py`, Browser auf `http://127.0.0.1:8765`. Windows: `Starten.bat`.
-- Optional: `ANTHROPIC_API_KEY` als Umgebungsvariable für den Chat, `NOTION_TOKEN` und `NOTION_TASKS_DB` für Aufgaben aus Notion.
+- Optional: `ANTHROPIC_API_KEY` als Umgebungsvariable für den Chat.
 - Nicht gewählt: Ordner `command-center/` bleibt ungenutzt, Social-Daten liegen dann als Notizen unter `Wissen/Social-Media/`.
 
-## 2. Notion
-
-- **Use Case:** Team oder Kundschaft arbeitet schon in Notion und der Redaktionsplan soll dort liegen, zum Beispiel «Leg den Monatsplan als Einträge in unserer Notion-Datenbank an». Weglassen, wenn der Plan im Command Center bleibt.
-- Wozu: Redaktionsplan in Notion statt im Command Center. Hintergrundwissen bleibt im Vault.
-- Voraussetzung: Notion-Connector (Modul 1) und eine Zielseite oder Datenbank, die du Claude nennst.
-- Ein ganzes Notion-System mit Dashboard, Drive- und Gmail-Ordnung und Routinen steht nicht in diesem Repo, sondern im Schwesterrepo «Claude-Setup für Organisation».
-- Nicht gewählt: Aufgaben liegen in `Arbeit/Aufgaben.md`, der Redaktionsplan im Command Center.
-- Hinweis: Agenten wie `redaktionsplan`, `trends`, `auswertung` und `social-sekretaerin` können Notion nutzen, laufen aber auch ohne.
-
-## 3. CapCut
+## 2. CapCut
 
 - **Use Case:** Du schneidest Reels und TikToks in CapCut und willst, dass Claude Schnitt, Untertitel und Sticker vorbereitet, zum Beispiel «Bau mir aus diesem Ordner einen CapCut-Draft mit Untertiteln Wort für Wort». Nicht nötig, wenn du gar nicht oder in einem anderen Programm schneidest.
 - Wichtig: CapCut hat keine offizielle MCP-Schnittstelle. Inoffizielle Community-Server (zum Beispiel «CapCutAPI») schreiben CapCut-Drafts und laufen auf dem eigenen Computer neben der Desktop-App. Das funktioniert nicht auf iPad und iPhone. Dieses Setup hat keinen davon getestet.
@@ -34,7 +25,7 @@ Vier Dinge sind freiwillig. Du entscheidest hier, was du aktivierst. Alles Nicht
 - Alternative ohne CapCut: ffmpeg-Vorschau oder HyperFrames-Projekt, beides im selben Skill.
 - Nicht gewählt: Der Skill rendert mit ffmpeg und HyperFrames.
 
-## 4. Remote Control
+## 3. Remote Control
 
 - **Use Case:** Du willst unterwegs vom Handy einen Auftrag geben, der auf deinem Rechner läuft, zum Beispiel «Schneide das Reel aus dem Ordner Rohmaterial» auf dem Heimweg. Nicht nötig, wenn du immer am Rechner arbeitest.
 - Wozu: Eine Claude-Code-Session läuft auf deinem Rechner, du steuerst sie vom Handy oder Browser in der Claude-App.

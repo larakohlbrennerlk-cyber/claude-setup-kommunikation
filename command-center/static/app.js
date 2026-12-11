@@ -85,7 +85,7 @@ function viewHeute() {
   <div class="today"><div>
     <h2>Aufgaben</h2>
     ${brandTasks.length ? `<ul class="list">${sorted(brandTasks).map(taskLi).join("")}</ul>` :
-      DATA.aufgaben_quelle !== "notion" ? `<p class="hint">Aufgaben erscheinen hier, sobald NOTION_TOKEN und NOTION_TASKS_DB gesetzt sind (siehe README).</p>` : `<p class="hint">Nichts mit ${esc(brand)} im Titel fällig.</p>`}
+      DATA.aufgaben_quelle !== "notion" ? `<p class="hint">Aufgaben stehen in Arbeit/Aufgaben.md.</p>` : `<p class="hint">Nichts mit ${esc(brand)} im Titel fällig.</p>`}
     ${other.length ? `<h2 style="margin-top:28px">Andere Aufgaben</h2><ul class="list">${sorted(other).slice(0, 8).map(taskLi).join("")}</ul>` : ""}
   </div><div>
     <h2>Als Nächstes posten</h2>
@@ -581,7 +581,7 @@ async function route() {
       if (!r.ok) throw new Error(j.fehler || "Daten nicht lesbar");
       DATA = j;
       syncBrands();
-      $("#source").textContent = "Dateien im Vault\nAufgaben: " + (DATA.aufgaben_quelle === "notion" ? "Notion" : "nicht geladen") + "\n" + DATA.today;
+      $("#source").textContent = "Dateien im Vault\n" + DATA.today;
       $("#source").style.whiteSpace = "pre";
     } catch (e) { app.innerHTML = `<div class="empty"><b>Daten nicht geladen.</b> ${esc(e.message)}</div>`; return; }
   }

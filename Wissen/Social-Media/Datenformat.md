@@ -45,7 +45,6 @@ Text
 - Pro Zeile im Frontmatter ein Feld `name: <JSON>`: Texte in Anführungszeichen, Listen als `["A", "B"]`, Zahlen ohne Anführungszeichen, leer als `""`.
 - Listenfelder sind `marke`, `plattform`, `content_art`, `tags`. Alle anderen Felder sind einfache Werte. Zahlenfelder sind `aufrufe`, `gespeichert`, `geteilt`, `reihenfolge`.
 - `stand` ist immer das Datum der letzten Änderung (`JJJJ-MM-TT`) und wird bei jeder Änderung gesetzt.
-- `notion` bleibt leer oder fehlt, ausser die Person führt dieselben Einträge zusätzlich in Notion (siehe `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge); dann steht dort der Link der Notion-Seite.
 - Der Text beginnt mit `# <Titel>` (identisch zum Feld `titel`). Abschnitte haben eine Leerzeile vor und nach der Überschrift. Leere Abschnitte werden weggelassen.
 - Ändern heisst: Felder im Frontmatter und Abschnitte im Text der bestehenden Datei ersetzen, den Rest stehen lassen, `stand` auf heute setzen. Neue Felder nur, wenn sie nötig sind; sie stehen dann auch in den anderen Dateien derselben Art.
 

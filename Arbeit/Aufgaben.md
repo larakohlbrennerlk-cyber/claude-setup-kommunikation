@@ -5,7 +5,7 @@ bereich: Arbeit
 
 # Aufgaben
 
-Offene Aufgaben, falls sie nicht in Notion liegen. Jede Zeile nennt, was genau zu tun ist, woher die Aufgabe kommt und, falls bekannt, die Frist oder worauf gewartet wird. Vor dem Anlegen wird nach einer bestehenden Aufgabe zur selben Sache gesucht. Erledigtes wandert in den Abschnitt darunter.
+Offene Aufgaben. Jede Zeile nennt, was genau zu tun ist, woher die Aufgabe kommt und, falls bekannt, die Frist oder worauf gewartet wird. Vor dem Anlegen wird nach einer bestehenden Aufgabe zur selben Sache gesucht. Erledigtes wandert in den Abschnitt darunter.
 
 ## Offen
 

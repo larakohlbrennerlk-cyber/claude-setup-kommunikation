@@ -21,7 +21,7 @@ Das Muster stammt aus einem öffentlich gezeigten Vorgehen von Strategie-Creator
 | Inspo | `command-center/Daten/Inspo/` | ein Beitrag, den die Person fast 1:1 übernehmen kann, mit Nachbau-Skizze |
 | Kompass | `command-center/Daten/Kompass/` | pro Marke Richtung, Was zieht, Was den Unterschied macht, Out of the box |
 
-Felder und Statuswerte stehen in `Wissen/Social-Media/Datenformat.md`. Wer Notion verbunden hat und in `.claude/regeln/ueber-mich.md` Datenbanken angibt, kann dieselben Einträge zusätzlich dort führen; Standard sind die Dateien.
+Felder und Statuswerte stehen in `Wissen/Social-Media/Datenformat.md`.
 
 **Unterschied Signal, Trend, Inspo.** Ein Signal sagt, dass etwas auffällt. Ein Trend sagt, dass mehrere Signale dieselbe Richtung zeigen. Ein Inspo ist ein einzelner Beitrag zum Nachbauen; die Faustregel lautet: Inspo ist, was man fast 1:1 übernehmen kann. Dieselbe Quelle kann Inspo und Signal zugleich sein.
 

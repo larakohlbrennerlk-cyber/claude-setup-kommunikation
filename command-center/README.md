@@ -19,7 +19,6 @@ Voraussetzung ist Python 3.9 oder neuer.
 | `ANTHROPIC_API_KEY` | für «Link ablegen» und «Chat» | Beide Funktionen rufen die Claude-API auf. Pro Nachricht entstehen laut Anbieter wenige Rappen Kosten, aktuelle Preise siehe Anbieter. Ohne Schlüssel funktioniert der Rest der App. |
 | `CC_MODEL` | nein | Modell für «Link ablegen» und Chat. Standard: `claude-sonnet-5-5`. |
 | `CC_NAME` | nein | Name für die Begrüssung in «Heute» («Guten Morgen, Name.»). Ohne Wert steht die Begrüssung ohne Namen. |
-| `NOTION_TOKEN` und `NOTION_TASKS_DB` | nein | Zeigt offene Aufgaben aus einer Notion-Datenbank in «Heute». Beide Variablen müssen gesetzt sein. `NOTION_TASKS_DB` ist die ID der Datenbank (Data Source). Die Datenbank braucht die Eigenschaften `Aufgabe` (Titel), `Erledigt` (Checkbox), `Fällig` (Datum), `Bereich` (Auswahl) und `Priorität` (Auswahl). Eine Aufgabe wird einer Marke zugeordnet, wenn der Markenname in Titel oder Bereich vorkommt. Notion wird nur gelesen. |
 | `PORT` | nein | Port des Servers. |
 | `CC_BROWSER` und `CC_BROWSER_PROFIL` | nein | Pfad zu Chrome oder Edge und Ordner des Browserprofils für «Für Bilder anmelden» (siehe unten). Ohne Angabe sucht die App den Browser selbst. |
 
@@ -36,7 +35,7 @@ Der Wert `Alle` bei Trends und Effekten gilt für jede Marke und erscheint nicht
 
 ## Ansichten
 
-- **Heute**: Pipeline (Anzahl Beiträge je Stufe), Woche mit Terminen, Richtung aus dem Kompass, Aufgaben aus Notion (falls verbunden), nächster Beitrag, übrige Kompass-Karten.
+- **Heute**: Pipeline (Anzahl Beiträge je Stufe), Woche mit Terminen, Richtung aus dem Kompass, nächster Beitrag, übrige Kompass-Karten.
 - **Inspo**: Kacheln von Videos und Beiträgen zum Nachbauen, filterbar nach Plattform, Status, Tag; Bild per Ziehen oder Strg+V auf die Kachel.
 - **Board**: Spalten Inspo, Idee, Geplant, In Bearbeitung, Fertig, Gepostet. Karten ziehen ändert den Status; eine Inspo-Karte in eine Beitragsspalte zu ziehen legt einen Plan-Eintrag an. Beim Ziehen nach «Gepostet» öffnet sich das Formular für Link und Zahlen.
 - **Trends**: Trends, Gesprächsthemen und Ideen, gruppiert, mit Entscheid, Termin, Mehrfachauswahl und Trend-Gruppen. Darunter die Signale der Marke. «Für alle Marken» zeigt Einträge mit `marke: ["Alle"]`.
@@ -110,7 +109,7 @@ Abschnitte: Beschreibung, Umsetzung, Beleg, Notiz.
 
 ## Agenten schreiben in dieselben Dateien
 
-Die Agenten im Ordner `.claude/agents/` arbeiten mit demselben Format. Sie legen Dateien in `Daten/<Art>/` an oder ändern Felder; die App liest beim nächsten Neuladen der Seite alles neu. Wer Notion für diese Daten nutzt, folgt der Angabe in `.claude/regeln/ueber-mich.md` unter Werkzeuge; die Dateien hier sind der Standardweg.
+Die Agenten im Ordner `.claude/agents/` arbeiten mit demselben Format. Sie legen Dateien in `Daten/<Art>/` an oder ändern Felder; die App liest beim nächsten Neuladen der Seite alles neu. Die Dateien hier sind die Quelle.
 
 | Agent | schreibt |
 |---|---|
@@ -133,7 +132,6 @@ Selbst geprüft (Linux, Python 3, Chromium über Playwright):
 Nicht getestet:
 
 - Chat und «Link ablegen» (brauchen einen API-Schlüssel und Netzzugang), Lesen von TikTok-Seiten, Titelbilder holen.
-- Aufgaben aus Notion.
 - «Für Bilder anmelden» und «Fehlende Bilder holen» (Chrome oder Edge mit eigenem Profil).
 - `Starten.bat` unter Windows.
 - Ziehen im Board und in den Trends, Bild-Upload, Bearbeiten über die Formulare, Löschen, Hell/Dunkel-Umschaltung.

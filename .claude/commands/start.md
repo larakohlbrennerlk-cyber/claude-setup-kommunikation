@@ -29,9 +29,7 @@ Bei jeder Auswahl steht in der Optionsbeschreibung der Use Case: wofür die Opti
 
 Trage die Wahl in `ueber-mich.md` ein. Lege nur die Ordner an, die zur Wahl passen: `Arbeit/Projekte/`, `Wissen/Kommunikation/` (Strategie), `Wissen/Social-Media/` (Social), `Wissen/Video/` (Video), `00-Eingang/` immer. Nicht gewählte Agenten bleiben im Repo liegen und werden nicht benutzt.
 
-**Schritt 4: Werkzeuge (3 Minuten).** Frag nach den Connectoren, mit ja oder nein: Notion, Google Drive, Gmail, Google Kalender, vidIQ, Higgsfield, ElevenLabs, HyperFrames, Consensus. Prüfe, was in dieser Session tatsächlich verfügbar ist (`/mcp` zeigt die verbundenen Server), und trage nur «ja» ein, wo das Werkzeug erreichbar ist. Bei einem fehlenden Werkzeug sag, wie es hinzukommt (Connector in den Einstellungen von claude.ai, bei Claude Code `/mcp`), und trag «nein» ein. Kostenpflichtige Dienste (Higgsfield, ElevenLabs, HyperFrames, vidIQ) sind optional; Preise stehen beim Anbieter.
-
-**Schritt 5: Notion oder nur Vault (1 Minute, nur wenn Notion «ja»).** Frag, ob Aufgaben, Projekte und der Redaktionsplan in Notion liegen sollen oder alles im Vault. Standard ist der Vault. Notiere die Antwort unter Werkzeuge. Lege in Notion nichts an, ohne dass die Person eine Zielseite oder Datenbank nennt.
+**Schritt 4: Werkzeuge (3 Minuten).** Frag nach den Connectoren, mit ja oder nein: Google Drive, Gmail, Google Kalender, vidIQ, Higgsfield, ElevenLabs, HyperFrames, Consensus. Prüfe, was in dieser Session tatsächlich verfügbar ist (`/mcp` zeigt die verbundenen Server), und trage nur «ja» ein, wo das Werkzeug erreichbar ist. Bei einem fehlenden Werkzeug sag, wie es hinzukommt (Connector in den Einstellungen von claude.ai, bei Claude Code `/mcp`), und trag «nein» ein. Kostenpflichtige Dienste (Higgsfield, ElevenLabs, HyperFrames, vidIQ) sind optional; Preise stehen beim Anbieter.
 
 **Schritt 6: Steckbrief je Marke (20 Minuten pro Marke).** Rufe für jede Marke aus Schritt 2 nacheinander `/brandbook <Marke>` auf. Biete an, mit der wichtigsten Marke zu beginnen und die anderen später zu machen.
 

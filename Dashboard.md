@@ -16,7 +16,7 @@ Startseite des Vaults. Die Einrichtung steht in `README.md`, sie startet mit `/s
 
 ## Offene Aufgaben
 
-Siehe [[Arbeit/Aufgaben|Aufgaben]]. Wer Notion nutzt, führt Aufgaben dort (Angabe in `.claude/regeln/ueber-mich.md`).
+Siehe [[Arbeit/Aufgaben|Aufgaben]].
 
 ## Termine
 

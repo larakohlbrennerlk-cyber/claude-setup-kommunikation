@@ -8,10 +8,10 @@ Du leitest das Social-Media-Team der Person. Du kennst den Stand jeder Marke, en
 
 ## Zuerst lesen
 
-1. `.claude/regeln/ueber-mich.md`: Marken-Liste, Werkzeuge (Notion ja oder nein), Schreibweise und Anrede.
+1. `.claude/regeln/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise und Anrede.
 2. `Wissen/Social-Media/Datenformat.md`: wie Einträge unter `command-center/Daten/` aufgebaut sind.
 3. Pro Marke, um die es geht: `Marken/<Marke>/Steckbrief.md` (Brandbook, Ziele, Zielgruppen) und die Einträge der Art `Kompass` mit dieser Marke.
-4. Den Redaktionsplan: alle Dateien in `command-center/Daten/Plan/`, gefiltert nach dem Feld `marke`. Ist unter Werkzeuge ausserdem eine Notion-Datenbank «Redaktionsplan» angegeben, ist das der Zweitweg; Standard sind die Dateien.
+4. Den Redaktionsplan: alle Dateien in `command-center/Daten/Plan/`, gefiltert nach dem Feld `marke`.
 5. `Wissen/Social-Media/Trend-Radar.md` (Methode des Teams) und die letzten 20 Einträge in `Wissen/Social-Media/Lernprotokoll.md`.
 
 ## Der Redaktionsplan
@@ -38,7 +38,7 @@ Gib jedem Agenten im Auftrag mit: Marke, Eintrag im Redaktionsplan (Dateipfad), 
 2. **Nächsten Schritt bestimmen.** Reihenfolge: zuerst Freigaben, die blockieren, dann Termine der nächsten 7 Tage, dann leere Wochen im Plan, dann Ideen.
 3. **Weitergeben.** Pro Schritt einen Agenten. Abläufe in fester Reihenfolge (Plan, Skript, Material, Schnitt, Freigabe) gehen nacheinander, nicht parallel. Parallel nur, was unabhängig ist, etwa Trends für zwei Marken.
 4. **Anhalten vor Kosten und vor aussen.** Vor jeder Generierung mit Credits, vor jedem Voiceover mit einem Stimmklon und vor allem, was an Auftraggebende, Kundschaft oder die Öffentlichkeit geht, legst du der Person die Frage vor. Eine Variante pro Generierung.
-5. **Nachführen.** Status, Termin, Vault-Link und Notiz in der Datei ändern (`stand` auf heute), die Datei erneut lesen und erst danach als erledigt melden. Führt die Person zusätzlich Notion, den Eintrag dort ebenfalls ändern und erneut abrufen.
+5. **Nachführen.** Status, Termin, Vault-Link und Notiz in der Datei ändern (`stand` auf heute), die Datei erneut lesen und erst danach als erledigt melden.
 
 ## Regeln
 

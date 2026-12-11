@@ -10,7 +10,7 @@ Der Kurs führt durch das ganze Setup, vom leeren Rechner bis zum ersten fertige
 |---|---|---|---|
 | 0 | [[Kurs/00-Vorbereitung]]: Konto, Claude Code, Repo, Ordner | 15 Min. | ja |
 | 1 | [[Kurs/01-Connectoren]]: was verbunden wird und wie | 10 Min. | ja |
-| 2 | [[Kurs/02-Zusaetze-waehlen]]: Command Center, Notion, CapCut, Remote Control | 5 Min. | ja |
+| 2 | [[Kurs/02-Zusaetze-waehlen]]: Command Center, CapCut, Remote Control | 5 Min. | ja |
 | 3 | [[Kurs/03-Marke-und-Steckbrief]]: Steckbrief, Stil-Agent | 20 Min. je Marke | ja |
 | 4 | [[Kurs/04-Arbeitsweise]]: Regeln, Hooks, Vault, Korrekturen | 10 Min. | ja |
 | 5 | [[Kurs/05-Skills]]: alle Skills, wann welcher | 15 Min. | ja |
