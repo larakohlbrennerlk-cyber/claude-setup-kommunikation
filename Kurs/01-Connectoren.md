@@ -23,6 +23,23 @@ Connectoren (MCP-Server) geben Claude Zugriff auf andere Programme. Das Setup l�
 
 Preise und Pläne ändern sich: sie stehen beim Anbieter, nicht hier.
 
+## Wann du welches Werkzeug brauchst
+
+Alles hier ist optional. Das Setup fragt nach dem Einsatz, nicht nach dem Werkzeug: Du beschreibst, was das Video oder der Text sagen soll, und `video-berater` nennt das günstigste Werkzeug, das reicht.
+
+| Werkzeug | Du brauchst es, wenn … | Du brauchst es nicht, wenn … |
+|---|---|---|
+| HyperFrames | Titel, Untertitel, Übergänge, Zahlen oder Grafik als Video entstehen sollen. Erste Wahl, weil es nichts pro Clip kostet. | du nur gefilmtes Material ohne Einblendungen verwendest. |
+| Higgsfield | du Bilder oder Clips brauchst, die weder Code noch deine Kamera liefert: eine fotorealistische Szene, Darstellende, ein Produktfoto ohne Shooting. Jede Generierung kostet Credits, deshalb eine Variante pro Anlauf. | du selbst filmst oder fotografierst, oder das Gewünschte eine Grafik ist. |
+| ElevenLabs | ein Voiceover, Geräusche, Musik oder eine Transkription gebraucht wird. | du selbst sprichst und der Ton aus dem Material kommt. |
+| vidIQ | du Reels und TikToks anderer ansehen, zerlegen und nach Trends durchsuchen willst (`trends`, `social-sekretaerin`). | du keine Trendrecherche machst. |
+| Firecrawl | Claude Webseiten lesen soll, etwa für den Steckbrief oder Recherche. | du alle Texte selbst lieferst. |
+| Consensus | du Studien und den Forschungsstand zu einer Frage brauchst. | die Frage keine Studienlage hat. |
+| Notion | Team oder Kundschaft den Redaktionsplan in Notion erwartet. | der Plan im Command Center oder im Vault bleibt. |
+| CapCut | du dort schneidest und einen Draft vorbereiten lassen willst (kein MCP, Weg über `pycapcut`). | du mit HyperFrames und ffmpeg rendern lässt. |
+
+Kosten und Pläne stehen beim Anbieter. Vor einer Generierung prüft Claude den Kontostand.
+
 ## Aufgabe
 
 1. Öffne in Claude Code `/mcp` und lies, was verbunden ist.
