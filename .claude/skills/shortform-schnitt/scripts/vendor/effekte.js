@@ -982,7 +982,7 @@
     return alle;
   }
 
-  /* Papier-Stop-Motion (Tagesablauf, Rückblick).
+  /* Papier-Stop-Motion.
    * Eine ausgeschnittene Figur mit weissem Rand wandert in Einzelbildern über eine Papierfläche: die Position springt mit o.fps
    * (Standard 8), dazu ein kleines, festes Wackeln wie von Hand verschoben. Die Bewegung kommt aus Schlüsselbildern o.weg.
    * o.bild: Pfad (Figur mit Alpha); o.breite: Breite der Figur; o.weg: [[t, x, y, drehung, skala], ...] (t in s ab at, x/y als Mitte, px oder Anteil)
