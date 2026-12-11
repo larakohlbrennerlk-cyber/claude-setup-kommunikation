@@ -1,8 +1,8 @@
 ---
-titel: Schritt 5, Video
+titel: Schritt 6, Video
 bereich: Kurs
 ---
-# Schritt 5, Video
+# Schritt 6, Video
 
 ## Erklärung
 

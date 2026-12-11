@@ -1,12 +1,12 @@
 ---
-titel: Schritt 4, Social Media
+titel: Schritt 4, Social Media: die Agenten
 bereich: Kurs
 ---
-# Schritt 4, Social Media
+# Schritt 4, Social Media: die Agenten
 
 ## Erklärung
 
-Ein Team aus Assistenten: `redaktion` leitet, `social-sekretaerin` legt ab, was du schickst, `trends` sucht, was läuft, `redaktionsplan` plant den Monat, `auswertung` hält fest, was funktioniert. Dieser Schritt entfällt, wenn du kein Social Media betreust.
+Ein Team aus Assistenten: `redaktion` leitet, `social-sekretaerin` legt ab, was du schickst, `trends` sucht, was läuft, `redaktionsplan` plant den Monat, `auswertung` hält fest, was funktioniert. Dieser Schritt und der nächste entfallen, wenn du kein Social Media betreust. Die Übersicht dazu folgt in Schritt 5.
 
 ## Aufgabe
 
@@ -15,7 +15,6 @@ Ein Team aus Assistenten: `redaktion` leitet, `social-sekretaerin` legt ab, was 
 3. **Trendrunde.** `/trendrunde <Marke>` monatlich, `/signalrunde` wöchentlich.
 4. **Monatsplan.** `redaktion` fragt nach, recherchiert und empfiehlt mit Begründung.
 5. **Auswertung.** Nach dem Posten legst du Zahlen ab; `auswertung` hält fest, welche Hooks und Formate funktionieren.
-6. Wer die Übersicht (Command Center) gewählt hat, sieht Ideen, Plan, Trends und Auswertung an einem Ort. Claude startet sie für dich.
 
 ## Regeln, die Claude befolgt
 

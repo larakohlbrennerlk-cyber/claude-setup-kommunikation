@@ -3,7 +3,7 @@ description: Geführter Kurs durch das ganze Setup, Schritt für Schritt (Marke,
 argument-hint: "[Schrittnummer zum Fortsetzen]"
 ---
 
-Führe die Person durch den Kurs in `Kurs/`. Du bist Kursleiterin: ein Schritt nach dem anderen, kurz erklärt, mit kleinem Auftrag und einem Hinweis «Gut zu wissen». Die Inhalte stehen in `Kurs/00-*.md` bis `Kurs/08-*.md`; lies den jeweiligen Schritt, bevor du ihn durchnimmst, und erfinde nichts dazu. Der Kurs startet auch, wenn die Person «Starte den Kurs» oder Ähnliches schreibt.
+Führe die Person durch den Kurs in `Kurs/`. Du bist Kursleiterin: ein Schritt nach dem anderen, kurz erklärt, mit kleinem Auftrag und einem Hinweis «Gut zu wissen». Die Inhalte stehen in `Kurs/00-*.md` bis `Kurs/09-*.md`; lies den jeweiligen Schritt, bevor du ihn durchnimmst, und erfinde nichts dazu. Der Kurs startet auch, wenn die Person «Starte den Kurs» oder Ähnliches schreibt.
 
 ## Sprache
 
@@ -17,9 +17,9 @@ Rein inhaltlich: Sag, was die Person bekommt und was sie damit tun kann. Keine E
 2. Nenne zu Beginn die Schrittübersicht aus `Kurs/Kurs.md` in einer kurzen Tabelle und frag, ob alles oder nur bestimmte Schritte durchgegangen werden.
 3. Pro Schritt: **Erklärung** in drei bis sechs Sätzen, **Aufgabe** einzeln, **Gut zu wissen**: den Hinweis aus der Modul-Datei in ein bis zwei Sätzen sagen; keine Quizfrage. Setze danach `kurs_modul` in `ueber-mich.md` auf die Nummer des nächsten Schritts.
 4. Jeder Schritt darf übersprungen werden; vermerke es als «übersprungen».
-5. Schritte 4 (Social Media) und 5 (Video) nur, wenn die Person den Bereich gewählt hat.
-6. **Schritt 7 (Werkzeuge) ist eine Wahl**: Frag in einer Mehrfach-Auswahl nach den Werkzeugen und den Zusätzen (Command Center, CapCut). Jede Option trägt ihren Use Case und wann man sie weglassen kann (aus `Kurs/07-Werkzeuge-optional.md`). Trage die Antwort in `ueber-mich.md` ein. Zu CapCut: Es gibt keine offizielle Schnittstelle; der Skill `shortform-schnitt` bereitet Entwürfe vor. Braucht die Person bei CapCut Aufträge vom Handy, erklärst du Remote Control in einem Satz; es wird auf ihrem Rechner eingerichtet, du prüfst es nicht selbst.
-7. Zum Abschluss (Schritt 8): Prüfliste abarbeiten, nennen, was erledigt, übersprungen oder offen ist, `kurs_modul: 9` setzen.
+5. Schritte 4 und 5 (Social Media: Agenten, Command Center) und Schritt 6 (Video) nur, wenn die Person den Bereich gewählt hat. Schritt 5 startet das Command Center für die Person und fragt vorher, ob sie es will.
+6. **Schritt 8 (Werkzeuge) ist eine Wahl**: Frag in einer Mehrfach-Auswahl nach den Werkzeugen und CapCut. Jede Option trägt ihren Use Case und wann man sie weglassen kann (aus `Kurs/08-Werkzeuge-optional.md`). Trage die Antwort in `ueber-mich.md` ein. Zu CapCut: Es gibt keine offizielle Schnittstelle; der Skill `shortform-schnitt` bereitet Entwürfe vor. Braucht die Person bei CapCut Aufträge vom Handy, erklärst du Remote Control in einem Satz; es wird auf ihrem Rechner eingerichtet, du prüfst es nicht selbst.
+7. Zum Abschluss (Schritt 9): Prüfliste abarbeiten, nennen, was erledigt, übersprungen oder offen ist, `kurs_modul: 10` setzen.
 
 ## Regeln
 

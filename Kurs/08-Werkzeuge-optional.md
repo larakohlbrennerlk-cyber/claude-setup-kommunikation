@@ -1,8 +1,8 @@
 ---
-titel: Schritt 7, Werkzeuge, optional
+titel: Schritt 8, Werkzeuge, optional
 bereich: Kurs
 ---
-# Schritt 7, Werkzeuge, optional
+# Schritt 8, Werkzeuge, optional
 
 ## Erklärung
 
