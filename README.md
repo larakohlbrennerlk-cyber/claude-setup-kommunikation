@@ -1,0 +1,109 @@
+# Claude-Setup für Kommunikation und Marketing
+
+*Ein Setup von [Communicated by L](https://communicated-by-l.pages.dev), Lara Kohlbrenner. Your voice, but louder.*
+
+Ein Arbeitsplatz für [Claude Code](https://claude.com/claude-code) für Leute, die in der Kommunikation und im Marketing arbeiten: Inhouse, in der Agentur oder selbständig. Das Repo ist zugleich ein Obsidian-Vault. Es enthält Regeln, Agenten, Befehle und Skills, die zusammen Strategie, Social Media, Video und Assistenz abdecken, und eine Einrichtung, die Schritt für Schritt durch alles führt.
+
+Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/start` ein oder gehst `/kurs` Modul für Modul durch. Dabei entsteht pro Marke ein Steckbrief (Brandbook) mit Ton, Wörtern, Verboten und Look, damit Texte und Pläne klingen wie die Marke.
+
+## Was drin ist
+
+| Bereich | Was Claude dafür mitbringt |
+|---|---|
+| Kurs | `/kurs` ist ein geführter Kurs in zehn Modulen: Ordner, Connectoren, Wahl der Zusätze (Command Center, Notion, CapCut, Remote Control), Steckbrief, alle Skills, alle Agenten, Social Media, Video. Die Module stehen auch als Notizen in `Kurs/`. |
+| Einrichtung | `/start` führt durch Profil, Marken, Bereiche, Werkzeuge, Steckbrief und Probelauf. `/brandbook <Marke>` erstellt den Steckbrief und den Stil-Agenten der Marke. |
+| Kommunikationsstrategie | Agent `kommunikationsstrategie` (Ziele aus der Organisation ableiten, Zielgruppen-Ziele nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling), Agent `marke-benennen`, Skill `pitch-design` für Kundenpitches |
+| Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`, `social-sekretaerin`; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |
+| Video | Agent `video-berater` (Werkzeug, Ablauf, Prompt, Kosten, Recht), Schnitt-Agenten, Skills `shortform-schnitt` und `film-pipeline`, Effekte-Galerie |
+| Wissen | `/notiz`, `/meeting`, `/takeaways` legen Notizen nach Vorlage an, ein Hook legt passende Notizen vor jede Antwort |
+| Assistenz | `/assistentin` nimmt Aufgaben, Termine, Mails und Notizen entgegen und legt sie ab; Mails senden und Termine zusagen nur nach deinem Okay |
+| Lernen | `/fehler-merken` trägt eine Korrektur als Regel ein, damit sie in jeder künftigen Session gilt |
+
+## Voraussetzungen
+
+- Claude Code (Terminal, Desktop-App oder IDE) und ein Claude-Konto
+- Git
+- Python 3.9 oder neuer (für Hooks und das Command Center)
+- Optional: [Obsidian](https://obsidian.md) zum Lesen und Bearbeiten des Vaults
+- Optional, je nach Bereich: Connectoren für Notion, Google Drive, Gmail, Kalender, und kostenpflichtige Dienste für Video (Higgsfield, ElevenLabs, HyperFrames, vidIQ). Preise stehen beim Anbieter. Ohne sie funktionieren die Bereiche Strategie, Wissen, Social-Media-Planung und Assistenz im Vault.
+
+## Einrichten
+
+1. Auf GitHub «Use this template» wählen und ein **privates** Repo anlegen. Der Vault enthält später deine Marken und Notizen.
+2. Das neue Repo klonen und im Ordner Claude Code starten:
+
+   ```bash
+   git clone <URL-deines-Repos> kommunikation
+   cd kommunikation
+   claude
+   ```
+
+3. `/kurs` eingeben für den geführten Kurs, oder `/start` für die schnelle Einrichtung. Beide führen durch Fragen. Jeder Schritt lässt sich überspringen und später fortsetzen. Die Einrichtung dauert etwa 15 Minuten ohne Steckbriefe, danach etwa 20 Minuten pro Marke.
+4. Optional öffentliche Skills holen (Namenssuche, Logo-Varianten, Slides, Design-Prüfung):
+
+   ```bash
+   ./skills-installieren.sh
+   ```
+
+   Das Skript zeigt zuerst, was es von GitHub holt, und fragt nach. Quellen und Lizenzen: `.claude/skills/SOURCES.md`.
+
+## Der Steckbrief einer Marke
+
+`/brandbook <Marke>` stellt 15 Fragen in drei Blöcken: Das Business (Name, Angebot, Zielgruppe, Besonderes, Preise, Buchung), Der Ton (Anrede, oft genutzte Wörter, Verbotswörter, drei Textbeispiele, ein Gegenbeispiel) und Look und Regeln (Farben und Schriften, Fotos, Standardzeilen unter Beiträgen, was die KI nie tun darf). Auf Wunsch liest Claude Website und Profile und füllt vor, was dort belegt ist. Jede vorbefüllte Antwort bekommt eine Quelle und wird von dir geprüft.
+
+Das Ergebnis ist `Marken/<Marke>/Steckbrief.md` und ein Agent `.claude/agents/stil-<marke>.md`. Der wichtigste Teil sind die drei Textbeispiele. In den Steckbrief gehört nur, was auch auf der Website stehen dürfte: keine Passwörter, keine Kundendaten, keine privaten Angaben.
+
+## Command Center (Social Media)
+
+Eine lokale Web-App für Inspo, Redaktionsplan, Trends, Signale, Kompass und Effekte. Die Daten sind Markdown-Dateien unter `command-center/Daten/`, die auch Obsidian anzeigt und in denen die Agenten lesen und schreiben.
+
+```bash
+python3 command-center/server.py
+```
+
+Der Server nennt die Adresse im Terminal (lokal, im Browser). Unter Windows genügt ein Doppelklick auf `command-center/Starten.bat`. Der Schlüssel `ANTHROPIC_API_KEY` ist nur für den Chat in der App und «Link ablegen» nötig und gehört in eine Umgebungsvariable. Die Beispiel-Einträge der «Beispiel-Bäckerei» dürfen gelöscht werden. Details: `command-center/README.md`.
+
+## Aufbau
+
+```
+CLAUDE.md                 Regeln für jede Session, kurz gehalten
+.claude/
+├── regeln/               ausführliche Regeln, bei Bedarf gelesen (ueber-mich.md, schreibregeln.md, …)
+├── agents/               Fach- und Social-Media-Agenten, dazu die Stil-Agenten deiner Marken
+├── commands/             Slash-Befehle
+├── skills/               eigene Skills, öffentliche kommen per Skript dazu
+├── hooks/                Vorlagenschutz, Frontmatter-Prüfung, Wissensabruf, Einrichtungshinweis
+└── settings.json         wann welcher Hook läuft
+Marken/<Marke>/           Steckbrief und Notizen pro Marke
+Arbeit/  Wissen/          Projekte, Aufgaben, Fachwissen, Methoden
+Vorlagen/                 Vorlagen für neue Notizen, werden nicht verändert
+Kurs/                     die zehn Module des Kurses (`/kurs`)
+command-center/           lokale Web-App und ihre Daten
+00-Eingang/               Unsortiertes
+```
+
+Obsidian: den Ordner als Vault öffnen. Empfohlene Plugins sind Git, Homepage und Notebook Navigator; mitgeliefert ist keines.
+
+## Sicherheit und Datenschutz
+
+- Lege das Repo privat an, solange Marken, Kundennamen oder Notizen darin stehen. Veröffentliche nur eine bereinigte Kopie.
+- Keine Passwörter, API-Keys und Tokens in Dateien. Keys kommen über Umgebungsvariablen.
+- Hooks führen Python-Skripte aus. Lies `.claude/hooks/` und `.claude/settings.json`, bevor du ein fremdes Setup benutzt, auch dieses.
+- Ein Skill ist eine Anweisung an Claude. Lies fremde Skills, bevor du sie einsetzt.
+- Schreibzugriffe auf Mail, Kalender und Drive laufen nur nach deinem Okay.
+
+## Nicht enthalten
+
+Geplante Routinen (zum Beispiel ein täglicher Aufräumlauf in Notion), Notion-Datenbanken und Marken- oder Kundendaten des Autors. Notion ist optional; ohne Notion liegt alles im Vault.
+
+## Anpassen
+
+Das Setup lernt durch Korrekturen. Sagst du, dass etwas nicht passt, schreibt `/fehler-merken` die Regel an den richtigen Ort: in `CLAUDE.md`, in eine Regeldatei, in den Steckbrief einer Marke oder in einen Agenten. Neue Marke: `/brandbook <Name>`. Neuer Agent oder Skill: erst in `.claude/` suchen, ob es das schon gibt, dann bauen und in `.claude/regeln/vault-struktur.md` eintragen.
+
+## Von Communicated by L
+
+Das Setup stammt aus der täglichen Arbeit von Communicated by L: Kommunikation planen, Trends recherchieren, Posts und Reels in der Stimme der Marke machen. Der Business-Steckbrief, auf dem `/brandbook` aufbaut, ist als PDF und Word-Datei kostenlos auf [communicated-by-l.pages.dev](https://communicated-by-l.pages.dev) erhältlich. Wer das Setup nicht allein einrichten will, findet dort den Gratis-Check und die Angebote für Einrichtung und Begleitung.
+
+## Lizenz
+
+MIT für die Dateien dieses Repos (`LICENSE`). Öffentliche Skills, die `skills-installieren.sh` holt, behalten ihre eigene Lizenz.

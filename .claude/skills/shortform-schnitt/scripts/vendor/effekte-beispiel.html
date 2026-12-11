@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Beispiel: Effekte aus effekte.js ohne Wort-Plan in einer eigenen HyperFrames-Komposition. Dateien gsap.min.js, effekte.js, Schriften und Bilder liegen beim Rendern unter assets/. -->
+<html lang="de" data-resolution="portrait">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<script src="assets/effekte.js"></script>
+<style>
+@font-face{font-family:"Archivo";src:url(assets/archivo-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:"Archivo";src:url(assets/archivo-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:"Satisfy";src:url(assets/satisfy-latin-400-normal.woff2)}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.62) saturate(.9); }
+.clip { position:absolute; }
+.label { left:0; right:0; bottom:150px; text-align:center; font-family:Archivo,sans-serif; font-weight:800; font-size:44px;
+  letter-spacing:.06em; text-transform:uppercase; color:#F6F0EA; opacity:.85; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="1920">
+  <img id="bg" class="clip" data-start="0" data-duration="13" src="assets/hintergrund.png" alt="">
+  <div id="fx" style="position:absolute;inset:0;pointer-events:none"></div>
+  <div id="l1" class="clip label" data-start="0.2" data-duration="2.8">Foto-Fächer</div>
+  <div id="l2" class="clip label" data-start="3.1" data-duration="1.7">Marken-Wort</div>
+  <div id="l3" class="clip label" data-start="4.9" data-duration="2.7">Zahl mit Durchstreichen</div>
+  <div id="l4" class="clip label" data-start="7.7" data-duration="3.4">Rahmen um die Auswahl</div>
+  <div id="l5" class="clip label" data-start="11.2" data-duration="1.7">Marken-Wort, zweite Nennung</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const fx = document.getElementById("fx");
+FX.faecher(tl, { ziel: fx, bilder: ["assets/kuchen.png","assets/kirschen.png","assets/tulpe.png","assets/telefon.png","assets/discokugel.png","assets/kaffee-herz.png","assets/croissant.png"],
+  x: 540, y: 1000, breite: 220, winkel: 130, at: 0.3, dauer: 2.7 });
+FX.markenwort(tl, { ziel: fx, text: "Claude", x: 540, y: 420, groesse: 170, at: 3.1, dauer: 1.6, seed: 3 });
+FX.zahl(tl, { ziel: fx, text: "8 STUNDEN", x: 540, y: 820, groesse: 160, tippen: 0.6, streichen: 1.3, at: 4.9, dauer: 2.6 });
+FX.auswahl(tl, { ziel: fx, bilder: ["assets/notizbuch.png","assets/teddy.png","assets/croissant.png"], y: 900, breite: 250, wahl: 1,
+  titel: "best take", at: 7.7, dauer: 3.3 });
+FX.markenwort(tl, { ziel: fx, text: "Claude", x: 540, y: 420, groesse: 170, at: 11.2, dauer: 1.6, seed: 8 });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

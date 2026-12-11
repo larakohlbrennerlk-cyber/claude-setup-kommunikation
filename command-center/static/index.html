@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Navigation">
+    <div class="brand-mark" id="mark">CC</div>
+    <nav class="views" id="views">
+      <a href="#heute" data-view="heute">Heute</a>
+      <a href="#inspo" data-view="inspo">Inspo</a>
+      <a href="#board" data-view="board">Board</a>
+      <a href="#trends" data-view="trends">Trends</a>
+      <a href="#plan" data-view="plan">Plan</a>
+      <a href="#effekte" data-view="effekte">Effekte</a>
+    </nav>
+    <div class="rail-foot" id="source"></div>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="brands" id="brands" role="tablist" aria-label="Marke"></div>
+      <button class="theme" id="newbtn" type="button">Neu</button>
+      <a class="theme" href="#link">Link ablegen</a>
+      <button class="theme" id="chatbtn" type="button" aria-pressed="false">Chat</button>
+      <button class="theme" id="theme" type="button" aria-label="Hell oder dunkel wechseln">Hell / Dunkel</button>
+    </header>
+    <section id="app" aria-live="polite"></section>
+  </main>
+  <aside class="chat" id="chat" aria-label="Chat mit Claude">
+    <div class="chathead"><b>Claude</b><button type="button" id="chatclear" class="lnk">Neu beginnen</button></div>
+    <div class="chatlog" id="chatlog" aria-live="polite"></div>
+    <form id="chatform" class="chatform"><textarea id="chatin" rows="2" placeholder="Nachricht an Claude" aria-label="Nachricht an Claude"></textarea><button class="btn" type="submit">Senden</button></form>
+  </aside>
+</div>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
+</body>
+</html>

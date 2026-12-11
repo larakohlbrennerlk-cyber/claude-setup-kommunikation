@@ -1,0 +1,23 @@
+# Lokale Zustände
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Command Center: lokaler Schnappschuss, Browserprofil liegt ausserhalb des Repos
+command-center/Daten/snapshot.json
+
+# Öffentliche Fremd-Skills: werden mit ./skills-installieren.sh geholt, nicht eingecheckt
+.claude/skills/INSTALLIERT.txt
+.claude/skills/grill-me/
+.claude/skills/grilling/
+.claude/skills/naming/
+.claude/skills/brand-identity/
+.claude/skills/brand/
+.claude/skills/banner-design/
+.claude/skills/logo-design/
+.claude/skills/frontend-slides/
+.claude/skills/impeccable/

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude-Setup für Kommunikation und Marketing</title>
+<meta name="description" content="Ein Claude-Code-Setup für Leute in der Kommunikation: Marken-Steckbrief, Agenten, Social-Media-Team, Video und Command Center. Von Communicated by L.">
+<style>
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--bg:#f3f6f9;--ink:#141b24;--mute:#4d5b6b;--line:#d6e2ec;--soft:#d6e2ec;--wine:#701a35;--white:#fff;
+ --mono:"DM Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif;--hand:"Reenie Beanie",cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.65}
+a{color:var(--wine);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1}
+h1{font-size:clamp(56px,10vw,132px);letter-spacing:-.015em}
+h2{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.01em;margin-bottom:20px}
+h3{font-size:28px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:62ch}
+nav.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:22px 0;font-size:13px}
+nav.top .logo{font-family:var(--serif);font-size:24px;text-decoration:none;color:var(--ink)}
+nav.top .logo em{color:var(--wine)}
+nav.top div{display:flex;gap:6px 18px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none}
+nav.top a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:5px}
+.hero{padding:clamp(40px,8vw,110px) 0 clamp(48px,7vw,96px)}
+.hero h1 em{font-style:italic;color:var(--wine)}
+.hero .lead{font-size:17px;max-width:54ch;margin:28px 0 30px}
+.hand{font-family:var(--hand);font-size:34px;color:var(--wine);line-height:1;transform:rotate(-2deg);display:inline-block}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--wine);color:#fff;text-decoration:none;font-size:14px;border:1px solid var(--wine);transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--wine)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start;margin:26px 0 10px}
+@media(max-width:860px){.split2{grid-template-columns:1fr}}
+.split2 .code{margin:0}
+table.conn th{font-family:var(--mono);font-size:13px;width:34%;line-height:1.4}
+table.conn th,table.conn td{padding:10px 14px 10px 0;font-size:13px}
+.small{font-size:12.5px;color:var(--mute)}
+.picks{border:1px solid var(--line);background:#fff;padding:14px 18px;margin:0 0 10px;display:flex;gap:10px 28px;flex-wrap:wrap}
+.picks legend{font-size:12px;color:var(--mute);padding:0 6px}
+.picks label{cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center}
+.picks input{accent-color:var(--wine);width:16px;height:16px}
+.q{border:1px solid var(--ink);margin-top:14px;padding:12px 16px;font-size:13.5px}
+.q button{all:unset;cursor:pointer;color:var(--wine);text-decoration:underline;text-underline-offset:4px;font-size:13px;margin-top:6px;display:inline-block}
+.q button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.q .a{margin-top:8px;color:var(--mute)}
+.pane ol{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.pane ol li{margin-bottom:4px}
+.steps button.off{opacity:.45}
+.steps button.off:hover{opacity:1}
+/* Stepper */
+.stepper{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);background:var(--white)}
+@media(max-width:760px){.stepper{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;border-right:1px solid var(--line);background:var(--bg)}
+@media(max-width:760px){.steps{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;gap:6px;width:100%;padding:12px 16px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line);color:var(--mute);transition:background .15s,color .15s}
+@media(max-width:760px){.steps button{white-space:nowrap;border-bottom:0;border-right:1px solid var(--line);width:auto}}
+.steps button:hover{background:#fff;color:var(--ink)}
+.steps button[aria-selected="true"]{background:var(--wine);color:#fff}
+.steps button:focus-visible{outline:2px solid var(--wine);outline-offset:-3px}
+.steps b{font-weight:500}
+.pane{padding:clamp(18px,3vw,32px);min-height:420px}
+.pane[hidden]{display:none}
+.pane h3{font-size:34px}
+.chat{display:grid;gap:12px;margin:18px 0}
+.msg{padding:12px 16px;font-size:13.5px;max-width:58ch}
+.msg.c{background:var(--bg);border:1px solid var(--line)}
+.msg.u{background:var(--ink);color:#fff;justify-self:end}
+.msg small{display:block;font-size:11px;opacity:.65;margin-bottom:3px}
+.files{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.files code{color:var(--wine)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opts span{border:1px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:12.5px}
+.opts span.rec{background:var(--soft);border-color:var(--soft)}
+/* Steckbrief */
+.sheet{background:var(--white);border:1px solid var(--line);padding:clamp(20px,3vw,36px);position:relative}
+.sheet .tag{position:absolute;top:-16px;right:18px;font-family:var(--hand);font-size:30px;color:var(--wine);transform:rotate(3deg);background:var(--bg);padding:0 8px}
+.sheet dl{margin:0}
+.sheet dt{font-size:12px;color:var(--mute);margin-top:16px}
+.sheet dt:first-child{margin-top:0}
+.sheet dd{margin:2px 0 0;font-size:14px}
+.sheet dd.big{font-family:var(--serif);font-size:30px;line-height:1.1}
+.sw{display:flex;gap:0;margin-top:6px}
+.sw i{width:44px;height:28px;display:block}
+.agent{background:var(--ink);color:#dbe6ef;padding:20px 22px;font-size:12.5px;line-height:1.7;margin-top:18px;overflow-x:auto}
+.agent b{color:#fff;font-weight:500}
+.agent .m{color:#e7a9bd}
+/* shots */
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:34px}
+@media(max-width:700px){.shots{grid-template-columns:1fr}}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.shots figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+.shots figure.wide{grid-column:1/-1}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:16px 18px 16px 0;border-top:1px solid var(--line)}
+th{font-family:var(--serif);font-weight:400;font-size:26px;width:30%;line-height:1.1}
+td code{font-size:12.5px;color:var(--wine)}
+@media(max-width:700px){th,td{display:block;width:auto;padding:6px 0}th{padding-top:18px}td:last-child{padding-bottom:14px}}
+.code{background:var(--ink);color:#e9f0f6;padding:18px 22px;font-size:13.5px;overflow-x:auto;margin:0 0 12px;white-space:pre}
+.code span{color:#e7a9bd}
+/* brand block */
+.brand{background:var(--wine);color:#fff;border-top:0;padding:clamp(56px,8vw,110px) 0}
+.brand h2{color:#fff}
+.brand a{color:#fff}
+.brand .hand{color:var(--soft);font-size:42px}
+.brand p{max-width:56ch}
+footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){
+ .pane{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+ @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Seitennavigation">
+ <a class="logo" href="#top">Communicated by <em>L</em></a>
+ <div><a href="#start">Von vorn</a><a href="#einrichtung">Kurs</a><a href="#steckbrief">Steckbrief</a><a href="#command-center">Command Center</a><a href="#inhalt">Inhalt</a></div>
+</nav>
+<header class="hero" id="top">
+ <h1>Dein Claude,<br><em>mit deiner Stimme.</em></h1>
+ <p class="lead">Ein Claude-Code-Setup für Leute in der Kommunikation und im Marketing. Claude fragt dich beim ersten Start Schritt für Schritt nach deinem Business, deinem Ton und deinen Regeln und schreibt danach so, dass es nach dir klingt.</p>
+ <div class="btns"><a class="btn" href="#einrichtung">Einrichtung ansehen</a><a class="btn ghost" href="#command-center">Command Center ansehen</a><span class="hand">your voice, but louder</span></div>
+</header>
+</div>
+
+<section id="start"><div class="wrap">
+ <h2>Von vorn: Ordner, Konten, Connectoren.</h2>
+ <p>Der Kurs setzt nichts voraus ausser einem Claude-Konto. Modul 0 und 1 erklären, was du installierst, welche Ordner es gibt und welche Connectoren du brauchst. Das Gerüst unten zeigt, was nach dem Klonen im Ordner liegt.</p>
+ <div class="split2">
+  <pre class="code" aria-label="Ordnerstruktur">kommunikation-setup/
+  CLAUDE.md          Kurzregeln, jede Session
+  .claude/           Regeln, Hooks, Agenten,
+                     Befehle, Skills
+  Marken/&lt;Marke&gt;/    Steckbrief.md pro Marke
+  Arbeit/            Projekte, Aufgaben
+  Wissen/            Social, Video, Strategie
+  00-Eingang/        Unsortiertes
+  Vorlagen/          nicht verändern
+  command-center/    nur wenn gewählt
+  Kurs/              die zehn Module</pre>
+  <table class="conn">
+   <tr><th>Connector</th><td>Wofür</td><td>Nötig?</td></tr>
+   <tr><th>Firecrawl</th><td>Websites lesen, Steckbrief vorfüllen</td><td>empfohlen</td></tr>
+   <tr><th>Notion</th><td>Aufgaben, Plan</td><td>Zusatz</td></tr>
+   <tr><th>Drive, Gmail, Kalender</th><td>Assistentin</td><td>optional</td></tr>
+   <tr><th>vidIQ, Consensus</th><td>Social-Beispiele, Studien</td><td>optional</td></tr>
+   <tr><th>Higgsfield, ElevenLabs, HyperFrames</th><td>Video generieren, Ton, Titel</td><td>optional, Credits</td></tr>
+  </table>
+ </div>
+ <p class="small">Verbinden: claude.ai, Einstellungen, Connectoren, oder <code>/mcp</code> in Claude Code; danach eine neue Session öffnen. Preise stehen beim Anbieter.</p>
+</div></section>
+
+<section id="einrichtung"><div class="wrap">
+ <h2>Der Kurs, Modul für Modul.</h2>
+ <p>Du tippst <code>/kurs</code>. Jedes Modul hat Erklärung, Aufgabe und Kontrollfrage; der Stand wird gemerkt. Wähle zuerst, welche Zusätze du willst; Claude trägt die Wahl ein und lässt Nicht-Gewähltes aus. Die Module sind eine Vorschau, keine Aufzeichnung.</p>
+ <fieldset class="picks"><legend>Zusätze (Modul 2)</legend>
+  <label><input type="checkbox" id="z-cc" checked> Command Center</label>
+  <label><input type="checkbox" id="z-no"> Notion</label>
+  <label><input type="checkbox" id="z-cap"> CapCut</label>
+  <label><input type="checkbox" id="z-rc"> Remote Control</label>
+ </fieldset>
+ <p class="small" id="zsum" aria-live="polite"></p>
+ <div class="stepper" id="stepper">
+  <ul class="steps" role="tablist" aria-label="Kursmodule" id="steps"></ul>
+  <div id="panes"></div>
+ </div>
+</div></section>
+
+<section id="steckbrief"><div class="wrap">
+ <div class="split">
+  <div>
+   <h2>Der Steckbrief ist die Basis.</h2>
+   <p>15 Fragen in drei Blöcken: dein Business, dein Ton, dein Look und deine Regeln. Aus den Antworten entstehen eine Datei pro Marke und ein eigener Stil-Agent, den die anderen Agenten benutzen. So bleiben Marken getrennt, auch wenn du mehrere betreust.</p>
+   <p>Die Vorlage stammt aus dem Business-Steckbrief von Communicated by L. Claude füllt vor, was auf Website und Profilen steht, markiert die Quelle und erfindet nichts.</p>
+  </div>
+  <div>
+   <div class="sheet"><span class="tag">Beispiel, erfunden</span>
+    <dl>
+     <dt>Marke</dt><dd class="big">Beispiel-Bäckerei</dd>
+     <dt>1 · Was machst du, für wen?</dt><dd>Quartierbäckerei mit eigenem Sauerteig. Kundschaft: Stammpublikum aus dem Quartier, dazu Leute, die am Wochenende Brot und Zopf holen.</dd>
+     <dt>7 · Dein Ton in drei Wörtern</dt><dd>Warm, direkt, mit Mehl an den Händen.</dd>
+     <dt>9 · Wörter, die du nie benutzt</dt><dd>«Backkunst», «Genussmomente», «handverlesen»</dd>
+     <dt>12 · Farben</dt>
+     <dd><div class="sw" role="img" aria-label="Fünf Farbfelder: Krustenbraun, Mehlweiss, Ofenrot, Teigbeige, Kohle"><i style="background:#8a5a34"></i><i style="background:#f6f1e8"></i><i style="background:#b23a2a"></i><i style="background:#e4d3b8"></i><i style="background:#2a2420"></i></div></dd>
+     <dt>15 · Was die KI nie tun darf</dt><dd>Preise erfinden. Menschen im Team ohne Freigabe nennen. Ausrufezeichen-Ketten.</dd>
+    </dl>
+   </div>
+   <div class="agent" aria-label="Auszug aus dem erzeugten Stil-Agent"><b>.claude/agents/stil-beispiel-baeckerei.md</b><br><span class="m">---</span><br>name: stil-beispiel-baeckerei<br>description: Kennt Ton, Wörter und Verbote der Beispiel-Bäckerei …<br><span class="m">---</span><br>Schreibe warm und direkt. Kurze Sätze. Nenne Zutaten und Handgriffe statt Adjektive.<br>Nie: «Backkunst», «Genussmomente». Preise nur aus dem Steckbrief.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="command-center"><div class="wrap">
+ <h2>Command Center für Social Media.</h2>
+ <p>Eine lokale Web-App, die du mit <code>python3 command-center/server.py</code> startest. Inspo, Redaktionsplan, Trends, Signale und Kompass liegen als Markdown-Dateien im Repo; die Agenten lesen und schreiben dieselben Dateien. Marken kommen aus deinen Steckbriefen. Die Bilder zeigen die Beispiel-Bäckerei mit erfundenen Daten.</p>
+ <div class="shots">
+  <figure class="wide"><img src="vorschau/command-center-heute.png" width="1440" height="900" loading="lazy" alt="Command Center, Ansicht Heute: Wochenleiste, Richtung der Marke, nächster Beitrag und Kompass"><figcaption>Heute: die Woche, die Richtung der Marke, der nächste Beitrag.</figcaption></figure>
+  <figure><img src="vorschau/command-center-board.png" width="1440" height="900" loading="lazy" alt="Command Center, Board mit Spalten Inspo, Idee, Geplant, In Bearbeitung, Fertig, Gepostet"><figcaption>Board: Karten per Drag and Drop durch den Ablauf ziehen.</figcaption></figure>
+  <figure><img src="vorschau/command-center-inspo.png" width="1440" height="900" loading="lazy" alt="Command Center, Inspo-Sammlung"><figcaption>Inspo: Videos und Ideen mit Nachbau-Skizze.</figcaption></figure>
+  <figure class="wide"><img src="vorschau/command-center-trends.png" width="1440" height="900" loading="lazy" alt="Command Center, Trends mit Momentum"><figcaption>Trends: Gruppen aus Signalen, mit Momentum.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="inhalt"><div class="wrap">
+ <h2>Was drin ist.</h2>
+ <table>
+  <tr><th>Kurs und Einrichtung</th><td><code>/kurs</code>: zehn Module von Ordnern und Connectoren bis zum ersten Auftrag, mit Wahl der Zusätze (Command Center, Notion, CapCut, Remote Control). <code>/start</code> für die schnelle Einrichtung, <code>/brandbook</code> für den Steckbrief.</td></tr>
+  <tr><th>Gerüst und Arbeitsweise</th><td>Kurze <code>CLAUDE.md</code>, Regeln für Schreiben, Wissen und Ablage, vier Hooks (Einrichtungshinweis, Vorlagenschutz, Frontmatter-Prüfung, Vault-Abruf), Obsidian-Vault.</td></tr>
+  <tr><th>Kommunikationsstrategie</th><td>Agent <code>kommunikationsstrategie</code> für Pitches, Angebote und Kanalstrategien nach dem FHNW-Modell: Ziele ableiten, Zielgruppen, Botschaften, Leit- und Zielmedium, Controlling.</td></tr>
+  <tr><th>Social-Media-Team</th><td>Agenten <code>redaktion</code>, <code>redaktionsplan</code>, <code>trends</code>, <code>auswertung</code> und <code>social-sekretaerin</code>, dazu <code>/trendrunde</code> und <code>/signalrunde</code>.</td></tr>
+  <tr><th>Video-Setup</th><td>Agent <code>video-berater</code>, Schnitt-Agenten, Skills <code>shortform-schnitt</code> und <code>film-pipeline</code>, Effekte-Galerie, Content-Regelwerk.</td></tr>
+  <tr><th>Weitere Agenten</th><td>Assistentin (<code>/assistentin</code>), Namen und Slogans (<code>marke-benennen</code>), <code>/notiz</code>, <code>/meeting</code>, <code>/takeaways</code>, <code>/fehler-merken</code>.</td></tr>
+  <tr><th>Nicht enthalten</th><td>Studiums- und Persönliches, API-Keys, Fremd-Skills. Öffentliche Skills holt <code>./skills-installieren.sh</code> und trägt Quelle und Stand ein. Bezahlte Dienste (Video- und Stimmengeneratoren) sind optional.</td></tr>
+ </table>
+ <h3 style="margin-top:44px">Start in drei Schritten</h3>
+ <pre class="code"><span>#</span> 1. «Use this template» auf GitHub, privates Repo anlegen
+git clone &lt;dein-repo&gt; &amp;&amp; cd &lt;dein-repo&gt;
+claude
+<span>/kurs</span></pre>
+</div></section>
+
+<section class="brand" id="von"><div class="wrap">
+ <span class="hand">von Lara</span>
+ <h2>Von Communicated by L.</h2>
+ <p>Communicated by L macht Kommunikation für kleine Marken und Organisationen. Dieses Setup ist das Arbeitsgerüst dahinter, zum Weiterverwenden und Anpassen (MIT-Lizenz).</p>
+ <p><a href="https://communicated-by-l.pages.dev">communicated-by-l.pages.dev</a></p>
+</div></section>
+<footer><div class="wrap">Vorschau mit erfundenen Beispieldaten. Schriften: Instrument Serif, DM Mono, Reenie Beanie (SIL Open Font License, Lizenzen in docs/fonts).</div></footer>
+
+<script>
+const M=[
+ ["Vorbereitung","Konto, Claude Code, Git, Repo aus dem Template, Ordner.",["Auf GitHub «Use this template», privat","<code>git clone &lt;dein-repo&gt;</code> und <code>cd</code> hinein","<code>claude</code> starten, <code>/kurs</code> tippen"],"Wo liegt der Steckbrief einer Marke?","Unter Marken/&lt;Marke&gt;/Steckbrief.md. Videodateien liegen ausserhalb des Repos.",null],
+ ["Connectoren","Was Claude mit anderen Programmen verbindet und wie.",["<code>/mcp</code> öffnen und lesen, was verbunden ist","Gewünschte Connectoren in claude.ai verbinden","Neue Session öffnen, Claude prüft die Erreichbarkeit"],"Was passiert ohne Connector?","Das Setup läuft mit Vault und Webrecherche; Notion, Mail, Kalender und Video-Werkzeuge fehlen.",null],
+ ["Zusätze wählen","Command Center, Notion, CapCut, Remote Control: du entscheidest.",["Zusätze oben auswählen (in Claude als Mehrfach-Auswahl)","Claude trägt die Wahl in ueber-mich.md ein","Module 7 und 8 entfallen, wenn der Bereich nicht gewählt ist"],"Weg zu CapCut ohne MCP-Server?","Der Skill shortform-schnitt schreibt CapCut-Drafts über pycapcut. Offizielle MCP-Schnittstelle gibt es nicht, inoffizielle Server sind hier nicht getestet.",null],
+ ["Marke und Steckbrief","15 Fragen in drei Blöcken, vorgefüllt aus Website und Profilen.",["<code>/brandbook &lt;Marke&gt;</code>","Block für Block beantworten, Vorbefüllung korrigieren","Steckbrief und Stil-Agent prüfen"],"Was verhindert Sätze, die die Marke nie sagen würde?","«Was die KI nie tun darf» und die Liste verbotener Wörter im Steckbrief.",null],
+ ["Arbeitsweise","Regeln, vier Hooks, Vault, Korrekturen.",["Kleinen Auftrag geben, etwas korrigieren","<code>/fehler-merken</code>","Neuen Auftrag geben: die Regel gilt"],"Wo landet eine Korrektur?","In schreibregeln.md, ueber-mich.md oder im Steckbrief; Claude nennt die Stelle.",null],
+ ["Skills","Vier eigene und acht öffentliche Skills, jeweils mit Beispielauftrag.",["<code>./skills-installieren.sh --liste</code>, dann ohne Option","INSTALLIERT.txt prüfen","Je Gruppe einen Beispielauftrag geben"],"Warum liegen öffentliche Skills nicht im Repo?","Sie gehören anderen, behalten ihre Lizenz und werden aktuell aus der Quelle geholt.",null],
+ ["Agenten und Befehle","Zwölf Agenten und zehn Befehle, wer wofür.",["Strategiefrage stellen","Reel-Link schicken","Namensfrage stellen und beobachten, wer antwortet"],"Wann handelt die Assistentin?","Mails senden, Termine zusagen, Löschen und Teilen nur nach deinem Okay.",null],
+ ["Social Media","Team und Command Center.",["Kompass füllen, Inspo ablegen","<code>/trendrunde</code>, Monatsplan über redaktion","Command Center starten: <code>python3 command-center/server.py</code>"],"Wo liegen die Daten ohne App?","Als Markdown-Dateien in command-center/Daten/.","social"],
+ ["Video","Berater, Schnitt, Effekte, Kosten.",["<code>/video</code>: echte Frage zum nächsten Video","Rohmaterial sichten, Rohschnitt, Text und Ton","Effekte wählt Claude selbst und nennt sie"],"Wann ein Generator statt HyperFrames?","Nur für Fotos, fotorealistische Szenen und Darstellende, die Code nicht liefert.","video"],
+ ["Abschluss","Erster echter Auftrag, Pflege, Prüfliste.",["Echten Auftrag mit Marke geben","Korrigieren, Regel festhalten","Prüfliste abhaken"],"Was gehört dir beim Template-Update?","Marken/ und ueber-mich.md.",null]
+];
+const st=document.getElementById('steps'),pn=document.getElementById('panes');
+M.forEach((m,i)=>{
+ const li=document.createElement('li');li.setAttribute('role','presentation');
+ li.innerHTML=`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i==0}" tabindex="${i==0?0:-1}"><b>${i}</b><span>${m[0]}</span></button>`;st.appendChild(li);
+ const p=document.createElement('div');p.className='pane';p.id='p'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t'+i);p.hidden=i!=0;
+ p.innerHTML=`<h3>Modul ${i}: ${m[0]}</h3><p>${m[1]}</p><ol>${m[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="q"><b>Kontrollfrage:</b> ${m[3]}<br><button aria-expanded="false">Antwort zeigen</button><div class="a" hidden>${m[4]}</div></div>`;
+ pn.appendChild(p);
+ const bt=p.querySelector('.q button'),an=p.querySelector('.a');
+ bt.onclick=()=>{const o=an.hidden;an.hidden=!o;bt.setAttribute('aria-expanded',o);bt.textContent=o?'Antwort verbergen':'Antwort zeigen'};
+});
+const tabs=[...st.querySelectorAll('button')];
+function sel(i,f){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;document.getElementById('p'+k).hidden=k!=i});if(f)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length;if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%n,1)}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+n)%n,1)}}});
+const Z={cc:'Command Center',no:'Notion',cap:'CapCut',rc:'Remote Control'};
+function upd(){
+ const on=Object.keys(Z).filter(k=>document.getElementById('z-'+k).checked);
+ const off=Object.keys(Z).filter(k=>!on.includes(k));
+ document.getElementById('zsum').textContent=(on.length?'Gewählt: '+on.map(k=>Z[k]).join(', ')+'. ':'Nichts gewählt. ')+(off.length?'Nicht gewählt, bleibt ungenutzt: '+off.map(k=>Z[k]).join(', ')+'.':'');
+ const cc=document.getElementById('z-cc').checked;
+ tabs[7].querySelector('span').textContent=cc?'Social Media':'Social Media (ohne Command Center)';
+}
+Object.keys(Z).forEach(k=>document.getElementById('z-'+k).onchange=upd);upd();
+</script>
+</body>
+</html>

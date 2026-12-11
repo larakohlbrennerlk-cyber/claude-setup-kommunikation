@@ -1,0 +1,127 @@
+{
+  "titel": "Beispiel Beratungsszene (erfunden)",
+  "fps": 24,
+  "format": [
+    1920,
+    1080
+  ],
+  "kennzeichnung": "KI-generiert",
+  "lautheit": -14,
+  "figuren": {
+    "beraterin": {
+      "blatt": "media/figurenblatt.png",
+      "beschreibung": "fiktive Frau um 35, dunkelblonder tiefer Pferdeschwanz, Sommersprossen, Navy-Blazer, weisses T-Shirt, beige Hose, braune Ledertasche"
+    }
+  },
+  "shots": [
+    {
+      "id": "S1",
+      "clip": "clips/S1.mp4",
+      "von": 0,
+      "dauer": 5,
+      "figur": "beraterin",
+      "modell": "nano_banana_2_1 > kling-3-pro",
+      "bild": "Wide, Wohnstrasse, die Beraterin geht zum Haus, von schräg hinten",
+      "bewegung": "Die Beraterin geht ruhig zum Eingang, langsame Kamerafahrt hinterher"
+    },
+    {
+      "id": "S2",
+      "clip": "clips/S2.mp4",
+      "von": 0,
+      "dauer": 5,
+      "figur": "beraterin",
+      "modell": "nano_banana_2_1 > kling-3-pro",
+      "bild": "Medium, Wohnungstür, junges Paar begrüsst die Beraterin, Kamera über die Schultern des Paars",
+      "bewegung": "Paar öffnet die Tür, die Beraterin lächelt, nickt und tritt ein"
+    },
+    {
+      "id": "S3",
+      "clip": "clips/S3.mp4",
+      "von": 0,
+      "dauer": 5,
+      "figur": "beraterin",
+      "modell": "nano_banana_2_1 > kling-3-pro",
+      "bild": "Medium, Esstisch mit Umzugskartons, die Beraterin zeigt dem Paar ein Tablet",
+      "bewegung": "Die Beraterin erklärt am Tablet, Paar beugt sich vor, langsamer Push-in"
+    },
+    {
+      "id": "S4",
+      "clip": "clips/S4.mp4",
+      "von": 0,
+      "dauer": 5,
+      "figur": "beraterin",
+      "modell": "nano_banana_2_1 > kling-3-pro",
+      "bild": "Close-up Hände am Tablet, kein lesbarer Bildschirmtext",
+      "bewegung": "Finger gleitet über das Tablet, Mann nimmt einen Schluck Kaffee"
+    },
+    {
+      "id": "S5",
+      "clip": "clips/S5.mp4",
+      "von": 0,
+      "dauer": 5,
+      "figur": "beraterin",
+      "modell": "nano_banana_2_1 > kling-3-pro",
+      "bild": "Close-up Beraterin erklärt und lächelt, Blick knapp neben die Kamera",
+      "bewegung": "kleine Gesten, hört zu, lächelt, sehr langsamer Push-in"
+    },
+    {
+      "id": "S6",
+      "clip": "clips/S6.mp4",
+      "von": 0,
+      "dauer": 5,
+      "figur": "beraterin",
+      "modell": "nano_banana_2_1 > kling-3-pro",
+      "bild": "Wide, Haustür, Handschlag mit dem Paar",
+      "bewegung": "Handschlag endet, die Beraterin winkt kurz und geht"
+    }
+  ],
+  "voiceover": {
+    "datei": "media/vo.mp3",
+    "tempo": 1.0,
+    "pegel_db": 0,
+    "segmente": [
+      {
+        "text": "Ein neues Zuhause … und plötzlich viele Fragen.",
+        "von": 0.0,
+        "bis": 3.35,
+        "start": 0.6
+      },
+      {
+        "text": "Was muss ich jetzt klären, was hat Zeit?",
+        "von": 3.75,
+        "bis": 5.9,
+        "start": 4.2
+      },
+      {
+        "text": "Die Beraterin kommt vorbei und nimmt sich Zeit.",
+        "von": 6.1,
+        "bis": 8.7,
+        "start": 6.9
+      },
+      {
+        "text": "Sie schaut mit Ihnen gemeinsam hin, ohne Fachchinesisch und Schritt für Schritt …",
+        "von": 8.9,
+        "bis": 13.9,
+        "start": 10.5
+      },
+      {
+        "text": "bis alles klar ist.",
+        "von": 14.1,
+        "bis": 15.35,
+        "start": 21.0
+      },
+      {
+        "text": "Gute Beratung beginnt mit einem Gespräch.",
+        "von": 15.6,
+        "bis": 18.68,
+        "start": 25.6
+      }
+    ]
+  },
+  "musik": {
+    "datei": "media/musik.mp3",
+    "start": 0,
+    "pegel_db": -12,
+    "ausblenden": 1.5
+  }
+}
