@@ -284,3 +284,34 @@ details.tg.over{background:color-mix(in srgb,var(--accent) 8%,transparent);outli
 .cell.s-gepostet::after{height:4px}
 @media (max-width:860px){.rail{background:#141b24}.wordmark{white-space:nowrap}}
 :root[data-theme="dark"] .richtung,:root:not([data-theme="light"]) .richtung{background:#701a35}
+
+/* Bausteine: Pill-Navigation oben, runde Karten, eigenes Branding (Bordeaux, Blaugrau, DM Mono, Instrument Serif) */
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+  --r:14px;--bg:#eef2f6;--panel:#ffffff;--ink:#141b24;--mute:#556272;--line:#d6e2ec;--soft:#d6e2ec;
+  --accent:#701a35;--on-accent:#fff;
+}
+html{color-scheme:light}
+body{background:var(--bg);font-size:14px}
+#theme{display:none}
+.shell{grid-template-columns:minmax(0,1fr)}
+.rail{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:16px clamp(16px,4vw,48px) 0;background:transparent;color:var(--ink);border:0}
+.wordmark{font-family:"Instrument Serif",Georgia,serif;font-size:26px;color:var(--ink)}
+.wordmark em{display:inline;margin:0 0 0 4px;color:var(--accent)}
+.brand-mark,.rail-foot{display:none}
+.views{flex-direction:row;flex-wrap:wrap;gap:8px}
+.views a{padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:13px}
+.views a:hover{background:var(--soft);color:var(--ink)}
+.views a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;text-decoration:none}
+.top{border:0;padding-bottom:0;margin:18px 0 22px}
+.brands button{background:#fff;color:var(--ink);border-radius:999px}
+.brands button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.theme{background:#fff;color:var(--ink)}
+.richtung{background:var(--accent);border-color:var(--accent);color:#fff;border-radius:var(--r)}
+.richtung h2{color:#e6bfd1}
+.richtung .rx{color:#f3dde6}
+.day.now{background:var(--soft);border-color:var(--accent);color:var(--ink)}
+.day.now .dn{color:var(--accent)}
+.tile,.cell,.bcol,.panel,.day,.nextpost,.card,.eform{border-radius:var(--r);background:var(--panel);border-color:var(--line)}
+.nextpost{border-left:1px solid var(--line)}
+button.primary,.btn-primary,.eform button[type="submit"]{background:var(--accent);color:#fff;border-color:var(--accent);border-radius:999px}
+@media (max-width:860px){.rail{background:transparent}.wordmark{white-space:nowrap}}

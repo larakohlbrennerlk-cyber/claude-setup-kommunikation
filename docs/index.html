@@ -223,6 +223,24 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 .flow .go .cmd{flex:1 0 100%;font-size:12.5px;color:var(--mute);background:var(--bg);border-left:2px solid var(--wine);padding:8px 12px;line-height:1.5}
 .flow .tip{margin-top:22px;background:var(--bg);padding:14px 18px;font-size:13.5px;line-height:1.6}
 .flow .tip b{display:block;font-family:var(--hand);font-weight:400;font-size:26px;line-height:1;color:var(--wine);margin-bottom:4px}
+
+/* Bausteine: Pill-Schrittleiste, runde Karten, klare Gliederung; Branding bleibt */
+.btn.ghost{background:transparent}
+nav.top div a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px}
+nav.top div a:hover{background:var(--soft);text-decoration:none}
+.sheet,.cc-card,.reel,.shots img,.picks label,.tip,.flow article{border-radius:18px}
+.stepbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:30px 0 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.stepbar a{flex:none;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.stepbar a:hover{background:var(--soft)}
+.stepbar a.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.flow{margin-top:12px}
+.flow article{background:#fff;border:1px solid var(--line);box-shadow:0 6px 22px rgba(20,27,36,.06)}
+.flow .why{background:var(--bgl);border:1px solid var(--line);border-radius:14px}
+.flow .tip{background:var(--bgl);border:1px solid var(--line)}
+.flow .go .cmd{border-radius:10px}
+.picks label{background:#fff;border:1px solid var(--line)}
+.picks label:has(input:checked){background:var(--soft);border-color:var(--wine)}
+.picks legend,.sheet dt{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
 </style>
 </head>
 <body>
@@ -253,6 +271,7 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 <section id="kurs"><div class="wrap">
  <h2>Der Kurs, Schritt für Schritt.</h2>
  <p class="lead2">Bei jedem Schritt startest du mit einem Klick in Claude: Der passende Befehl ist schon eingetragen, du schickst ihn nur ab. Claude führt dich durch alle neun Schritte, auch durch die Einrichtung. Bei jedem steht, warum du ihn brauchst, was du tust und was du sonst noch wissen solltest. Beispiele auf dieser Seite sind erfunden.</p>
+ <nav class="stepbar" id="stepbar" aria-label="Kursschritte"></nav>
  <ol class="flow" id="flow"></ol>
  <template id="x-marke"><div class="sheet"><span class="tag">Beispiel, erfunden</span>
     <dl>
@@ -298,18 +317,20 @@ const M=[
  ["Werkzeuge, optional","Du brauchst keines davon, um den Kurs abzuschliessen. Jedes macht etwas Bestimmtes besser.","Damit du nur einrichtest und bezahlst, wofür du einen Einsatz hast.",["<b>Higgsfield:</b> Bilder und Clips, die du weder zeichnen noch filmen kannst, zum Beispiel ein Produktfoto ohne Shooting. Kostet Credits.","<b>ElevenLabs:</b> Voiceover, Geräusche und Musik, wenn du nicht selbst sprichst.","<b>HyperFrames:</b> Titel, Untertitel, Zahlen und Grafik als Video, ohne Kosten pro Clip.","<b>vidIQ:</b> Reels und Trends anderer ansehen und zerlegen.","<b>Firecrawl und Consensus:</b> Webseiten lesen, Studien finden."],"Ohne diese Werkzeuge gehen Strategie, Texte, Planung und Schnitt mit Titeln und Grafik. Es fehlen nur generierte Bilder, Stimme und Trenddaten.","","x-werkzeuge"],
  ["Dein erster Auftrag","Jetzt arbeitest du mit deiner Marke an etwas Echtem.","Erst an einem echten Auftrag siehst du, ob es zu deiner Arbeit passt.",["Einen echten Auftrag geben","Korrigieren, Claude hält die Regel fest","Prüfliste durchgehen: Steckbrief, Regeln, ein Text, ein Plan"],"Deine Marken und Angaben gehören dir. Bei Updates kommen neue Assistenten und Effekte dazu, ohne sie zu überschreiben.","",null]
 ];
-const flow=document.getElementById('flow');
+const flow=document.getElementById('flow');const bar=document.getElementById('stepbar');
 const ARROW='<svg viewBox="0 0 40 90" width="40" height="90" aria-hidden="true"><path d="M20 2 C 4 24, 36 46, 20 80" fill="none" stroke="#701A35" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/><path d="M11 68 L20 82 L30 69" fill="none" stroke="#701A35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 M.forEach((m,i)=>{
  const li=document.createElement('li');li.className='step';
  li.innerHTML=`<article><div class="num">${i}</div><div class="body"><h3>${m[0]}</h3><p class="what">${m[1]}</p><div class="why"><span>Warum du das brauchst</span>${m[2]}</div><ol>${m[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="extra"></div><div class="go"><a class="btn" target="_blank" rel="noopener">In Claude starten →</a><button type="button" class="cp">Befehl kopieren</button><code class="cmd"></code></div><div class="tip"><b>Gut zu wissen</b>${m[4]}</div></div></article>`+(i<M.length-1?`<div class="arrow">${ARROW}</div>`:'');
- flow.appendChild(li);
+ li.id='s'+i;flow.appendChild(li);
+ const tab=document.createElement('a');tab.href='#s'+i;tab.textContent=i+' '+m[0];bar.appendChild(tab);
  const prompt=m[7]||('Starte den Kurs bei Schritt '+i+': '+m[0]+'.');
  li.querySelector('.go .btn').href='https://claude.ai/new?q='+encodeURIComponent(prompt);
  li.querySelector('.go .cmd').textContent=prompt;
  const cp=li.querySelector('.go .cp');cp.onclick=()=>{try{navigator.clipboard.writeText(prompt).then(()=>{cp.textContent='Kopiert'},()=>{cp.textContent='Markieren und kopieren'})}catch(e){cp.textContent='Markieren und kopieren'}};
  if(m[6]){li.querySelector('.extra').appendChild(document.getElementById(m[6]).content.cloneNode(true))}
 });
+if('IntersectionObserver' in window){const tabs=[...bar.children];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')=='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.flow .step').forEach(x=>io.observe(x));}
 const Z={cc:'Command Center',cap:'CapCut'};
 function upd(){
  const el=document.getElementById('zsum');if(!el)return;
