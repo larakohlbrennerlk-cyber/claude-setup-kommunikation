@@ -20,7 +20,7 @@ Siehe [[Arbeit/Aufgaben|Aufgaben]]. Wer Notion nutzt, führt Aufgaben dort (Anga
 
 ## Termine
 
-Termine stehen im Kalender, falls er verbunden ist. Sonst trägt die Assistentin sie hier ein, ein Termin pro Zeile mit Datum, Uhrzeit, Titel und Ort.
+Termine stehen im Kalender, falls er verbunden ist. Sonst trägt Claude sie hier ein, ein Termin pro Zeile mit Datum, Uhrzeit, Titel und Ort.
 
 | Datum | Uhrzeit | Termin | Ort |
 |---|---|---|---|

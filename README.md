@@ -10,14 +10,12 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 
 | Bereich | Was Claude dafür mitbringt |
 |---|---|
-| Kurs | `/kurs` ist ein geführter Kurs in zehn Modulen: Ordner, Connectoren, Wahl der Zusätze (Command Center, Notion, CapCut, Remote Control), Steckbrief, alle Skills, alle Agenten, Social Media, Video. Die Module stehen auch als Notizen in `Kurs/`. |
-| Notion-Kurs | `/kurs notion`: Dashboard, Datenbanken, Drive- und Gmail-Ordnung und Routinen (Tagesroutine, Drive Watcher, Meeting-Zuordnung, Wissen nach Obsidian), in zwei Spuren: Studium oder Arbeit in der Organisation. Prompts in `Routinen/`. |
+| Kurs | `/kurs` ist ein geführter Kurs in zehn Modulen: Ordner, Connectoren, Wahl der Zusätze (Command Center, CapCut, Remote Control), Steckbrief, alle Skills, alle Agenten, Social Media, Video. Die Module stehen auch als Notizen in `Kurs/`. |
 | Einrichtung | `/start` führt durch Profil, Marken, Bereiche, Werkzeuge, Steckbrief und Probelauf. `/brandbook <Marke>` erstellt den Steckbrief und den Stil-Agenten der Marke. |
 | Kommunikationsstrategie | Agent `kommunikationsstrategie` (Ziele aus der Organisation ableiten, Zielgruppen-Ziele nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling), Agent `marke-benennen`, Skill `pitch-design` für Kundenpitches |
 | Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`, `social-sekretaerin`; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |
 | Video | Agent `video-berater` (Werkzeug, Ablauf, Prompt, Kosten, Recht), Schnitt-Agenten, Skills `shortform-schnitt` und `film-pipeline`, Effekte-Galerie |
 | Wissen | `/notiz`, `/meeting`, `/takeaways` legen Notizen nach Vorlage an, ein Hook legt passende Notizen vor jede Antwort |
-| Assistenz | `/assistentin` nimmt Aufgaben, Termine, Mails und Notizen entgegen und legt sie ab; Mails senden und Termine zusagen nur nach deinem Okay |
 | Lernen | `/fehler-merken` trägt eine Korrektur als Regel ein, damit sie in jeder künftigen Session gilt |
 
 ## Voraussetzungen
@@ -78,8 +76,7 @@ CLAUDE.md                 Regeln für jede Session, kurz gehalten
 Marken/<Marke>/           Steckbrief und Notizen pro Marke
 Arbeit/  Wissen/          Projekte, Aufgaben, Fachwissen, Methoden
 Vorlagen/                 Vorlagen für neue Notizen, werden nicht verändert
-Kurs/                     die zehn Module des Kurses (`/kurs`) und der Notion-Kurs
-Routinen/                 Prompts der Routinen für Notion, Drive und Gmail
+Kurs/                     die zehn Module des Kurses (`/kurs`)
 command-center/           lokale Web-App und ihre Daten
 00-Eingang/               Unsortiertes
 ```
@@ -96,7 +93,7 @@ Obsidian: den Ordner als Vault öffnen. Empfohlene Plugins sind Git, Homepage un
 
 ## Nicht enthalten
 
-Geplante Routinen (zum Beispiel ein täglicher Aufräumlauf in Notion), Notion-Datenbanken und Marken- oder Kundendaten des Autors. Notion ist optional; ohne Notion liegt alles im Vault.
+Marken- oder Kundendaten des Autors. Notion, Drive- und Gmail-Ordnung, Routinen und die persönliche Assistentin gehören zum Schwesterrepo «Claude-Setup für Organisation»; hier ist Notion nur optional für den Redaktionsplan, ohne Notion liegt alles im Vault.
 
 ## Anpassen
 

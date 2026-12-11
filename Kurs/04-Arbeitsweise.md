@@ -11,7 +11,7 @@ Claude arbeitet nach Regeln, die im Repo stehen. Du musst sie nicht jedes Mal wi
 | Baustein | Wo | Was er tut |
 |---|---|---|
 | `CLAUDE.md` | Hauptordner | Kurzregeln, in jeder Session geladen |
-| Regeldateien | `.claude/regeln/` | Details, werden bei Bedarf gelesen (über dich, Schreiben, Wissen, Ablage, Assistentin) |
+| Regeldateien | `.claude/regeln/` | Details, werden bei Bedarf gelesen (über dich, Schreiben, Wissen, Ablage) |
 | Hook Einrichtung | `.claude/hooks/session-start.py` | weist auf `/start` hin, solange das Setup nicht eingerichtet ist |
 | Hook Vorlagenschutz | `vorlagen-schutz.py` | verhindert Änderungen in `Vorlagen/` |
 | Hook Frontmatter | `frontmatter-pruefen.py` | verlangt `titel:` und `bereich:` in neuen Notizen |

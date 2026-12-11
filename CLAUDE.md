@@ -16,7 +16,6 @@ Diese Datei wird in jeder Session komplett geladen und bleibt deshalb kurz. Die 
 | `.claude/regeln/schreibregeln.md` | einen Text schreibst, der die Person verlässt (Mail, Konzept, Präsentation, Beitrag, Angebot) |
 | `.claude/regeln/wissen-erfassen.md` | eine Notiz anlegst oder änderst, Meetings oder Quellen einarbeitest |
 | `.claude/regeln/vault-struktur.md` | Dateien einsortierst, umbenennst oder die Ordnerlogik brauchst |
-| `.claude/regeln/assistentin.md` | die Rolle der persönlichen Assistentin übernimmst |
 | `Marken/<Marke>/Steckbrief.md` | für eine Marke schreibst oder plant (Ton, Wörter, Verbote, Look) |
 
 ## Sprache
@@ -47,7 +46,6 @@ Nüchtern schreiben, in Notizen wie in Antworten. Der Text soll informieren, nic
 - **Was die Person für Social Media schickt** (Links zu TikToks und Reels, Screenshots, Videodateien, Artikel, Recherchen) geht an `social-sekretaerin`.
 - **Fragen zu Video** (Werkzeug, Ablauf, Modell, Credits, Prompt, Effekte, Schnitt, Recht) gehen an `video-berater`; `/video <Frage>` ruft ihn direkt. Produzieren und schneiden bleibt bei den Skills und Schnitt-Agenten, nach Freigabe.
 - **Namen und Slogans** gehen an `marke-benennen`.
-- **Die Assistentin** übernimmt die Rolle, wenn die Person sie beim Namen anspricht oder `/assistentin <Anliegen>` schreibt. Mails senden, Termine zu- oder absagen, Löschen und Teilen nur nach Okay.
 - **Das Command Center** (`command-center/`) ist eine lokale Web-App für Inspo, Redaktionsplan, Trends, Signale, Kompass und Effekte. Die Daten sind Markdown-Dateien unter `command-center/Daten/`, die Agenten lesen und schreiben dieselben Dateien. Start: `python3 command-center/server.py`.
 - Weitere Befehle: `/start` (Einrichtung), `/brandbook` (Steckbrief und Stil-Agent einer Marke), `/notiz`, `/meeting`, `/takeaways`, `/fehler-merken`, `/trendrunde`, `/signalrunde`.
 

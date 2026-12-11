@@ -26,9 +26,8 @@ Bei jeder Auswahl steht in der Optionsbeschreibung der Use Case: wofür die Opti
 - Kommunikationsstrategie. Use Case: Pitch oder Angebot für Kundschaft, Kommunikationskonzept, Kanal- und Themenstrategie. Weglassen, wenn du nur ausführst und nicht konzipierst.
 - Social Media mit Command Center. Use Case: Monatsplan, Inspo sammeln, Trends, Auswertung für einen oder mehrere Kanäle. Weglassen, wenn du kaum Social Media machst.
 - Video. Use Case: Reels und TikToks schneiden, Effekte, Untertitel, Werkzeug- und Kostenberatung. Weglassen, wenn du keine Videos machst.
-- Persönliche Assistentin. Use Case: Mails vorbereiten, Termine, alles Unsortierte ablegen, Wochenüberblick. Weglassen, wenn du das lieber selbst machst.
 
-Trage die Wahl in `ueber-mich.md` ein. Frage bei der Assistentin nach dem Namen, den sie tragen soll. Lege nur die Ordner an, die zur Wahl passen: `Arbeit/Projekte/`, `Wissen/Kommunikation/` (Strategie), `Wissen/Social-Media/` (Social), `Wissen/Video/` (Video), `00-Eingang/` immer. Nicht gewählte Agenten bleiben im Repo liegen und werden nicht benutzt.
+Trage die Wahl in `ueber-mich.md` ein. Lege nur die Ordner an, die zur Wahl passen: `Arbeit/Projekte/`, `Wissen/Kommunikation/` (Strategie), `Wissen/Social-Media/` (Social), `Wissen/Video/` (Video), `00-Eingang/` immer. Nicht gewählte Agenten bleiben im Repo liegen und werden nicht benutzt.
 
 **Schritt 4: Werkzeuge (3 Minuten).** Frag nach den Connectoren, mit ja oder nein: Notion, Google Drive, Gmail, Google Kalender, vidIQ, Higgsfield, ElevenLabs, HyperFrames, Consensus. Prüfe, was in dieser Session tatsächlich verfügbar ist (`/mcp` zeigt die verbundenen Server), und trage nur «ja» ein, wo das Werkzeug erreichbar ist. Bei einem fehlenden Werkzeug sag, wie es hinzukommt (Connector in den Einstellungen von claude.ai, bei Claude Code `/mcp`), und trag «nein» ein. Kostenpflichtige Dienste (Higgsfield, ElevenLabs, HyperFrames, vidIQ) sind optional; Preise stehen beim Anbieter.
 

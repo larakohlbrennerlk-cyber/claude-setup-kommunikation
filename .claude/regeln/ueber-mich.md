@@ -4,7 +4,6 @@ bereich: Arbeit
 status: nicht-eingerichtet
 einrichtung_schritt: 0
 kurs_modul: 0
-notion_modul: 0
 ---
 
 # Über mich
@@ -32,8 +31,6 @@ Gewählt in `/start`. Nicht gewählte Bereiche bleiben leer oder werden nicht an
 - Kommunikationsstrategie: nein
 - Social Media und Command Center: nein
 - Video: nein
-- Assistentin: nein
-- Assistentin-Name: Assistentin
 
 ## Werkzeuge
 
@@ -58,7 +55,7 @@ Freiwillige Bausteine, gewählt in `/kurs` Modul 2. Nicht Gewähltes bleibt im R
 | Zusatz | Gewählt |
 |---|---|
 | Command Center | offen |
-| Notion (Spur Studium, Arbeit oder beide; Kurs `/kurs notion`) | offen |
+| Notion (nur für den Redaktionsplan) | offen |
 | CapCut (Draft über `pycapcut`; MCP-Server nicht offiziell, nicht getestet) | offen |
 | Remote Control (`claude remote-control`) | offen |
 
@@ -68,10 +65,6 @@ Eine Zeile pro Marke: Name, Art (eigene Marke, Arbeitgeber, Kundschaft), Pfad zu
 
 | Marke | Art | Steckbrief | Stil-Agent |
 |---|---|---|---|
-
-## Vorlieben der Assistentin
-
-Je ein Satz mit Datum und Anlass. Die Assistentin trägt hier ein, was sie über Vorlieben lernt.
 
 ## Korrekturen und Vorlieben
 

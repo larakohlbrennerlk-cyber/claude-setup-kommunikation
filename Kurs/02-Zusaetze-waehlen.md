@@ -19,10 +19,10 @@ Vier Dinge sind freiwillig. Du entscheidest hier, was du aktivierst. Alles Nicht
 
 ## 2. Notion
 
-- **Use Case:** Dein Team oder deine Kundschaft arbeitet schon in Notion und Aufgaben mit Frist sollen dort liegen, zum Beispiel «Leg die Aufgaben aus dem Kundenmeeting in unserer Notion-Datenbank an». Nicht nötig, wenn du allein arbeitest und der Vault reicht.
-- Wozu: Aufgaben, Projekte und Redaktionsplan in Notion statt im Vault. Hintergrundwissen bleibt im Vault.
+- **Use Case:** Team oder Kundschaft arbeitet schon in Notion und der Redaktionsplan soll dort liegen, zum Beispiel «Leg den Monatsplan als Einträge in unserer Notion-Datenbank an». Weglassen, wenn der Plan im Command Center bleibt.
+- Wozu: Redaktionsplan in Notion statt im Command Center. Hintergrundwissen bleibt im Vault.
 - Voraussetzung: Notion-Connector (Modul 1) und eine Zielseite oder Datenbank, die du Claude nennst.
-- Dazu gibt es einen eigenen Kurs, `/kurs notion`: Dashboard, Datenbanken, Drive, Gmail und Routinen, in zwei Spuren (Studium oder Arbeit). Siehe [[Kurs/Notion/Notion-Kurs]].
+- Ein ganzes Notion-System mit Dashboard, Drive- und Gmail-Ordnung und Routinen steht nicht in diesem Repo, sondern im Schwesterrepo «Claude-Setup für Organisation».
 - Nicht gewählt: Aufgaben liegen in `Arbeit/Aufgaben.md`, der Redaktionsplan im Command Center.
 - Hinweis: Agenten wie `redaktionsplan`, `trends`, `auswertung` und `social-sekretaerin` können Notion nutzen, laufen aber auch ohne.
 

@@ -31,7 +31,6 @@ Ein Agent ist eine Spezialistin mit eigenem Auftrag und eigener Werkzeugauswahl.
 | `/kurs` | dieser Kurs |
 | `/start` | Ersteinrichtung |
 | `/brandbook <Marke>` | Steckbrief und Stil-Agent |
-| `/assistentin <Anliegen>` | Assistentin übernimmt (Ablage, Überblick, Mails, Termine) |
 | `/notiz`, `/meeting`, `/takeaways` | Wissen ablegen |
 | `/fehler-merken` | Korrektur als Regel festhalten |
 | `/trendrunde <Marke>`, `/signalrunde` | Trendrecherchen |
@@ -43,4 +42,4 @@ Gib drei Aufträge, ohne den Agenten zu nennen: eine Strategiefrage, einen Link 
 
 ## Kontrollfrage
 
-Mails senden, Termine zu- oder absagen, Löschen und Teilen: wann macht die Assistentin das? Antwort: nur nach deinem Okay.
+Wer stellt die Frage an den Video-Berater, wenn du sie nicht selbst stellst? Antwort: Claude gibt Video-Fragen von sich aus an `video-berater`; mit `/video <Frage>` rufst du ihn direkt.

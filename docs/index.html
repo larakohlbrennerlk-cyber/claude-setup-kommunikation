@@ -108,32 +108,6 @@ table.conn th,table.conn td{padding:10px 14px 10px 0;font-size:13px}
 .shots img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
 .shots figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
 .shots figure.wide{grid-column:1/-1}
-/* Notion */
-.spur{display:flex;gap:0;margin:20px 0 18px;border:1px solid var(--ink);width:max-content;max-width:100%}
-.spur button{all:unset;cursor:pointer;padding:9px 20px;font-size:13.5px;border-right:1px solid var(--ink)}
-.spur button:last-child{border-right:0}
-.spur button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.spur button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
-.dash{background:#fff;border:1px solid var(--line);padding:clamp(18px,3vw,34px);position:relative}
-.dash .tag{position:absolute;top:-16px;right:18px;font-family:var(--hand);font-size:30px;color:var(--wine);transform:rotate(3deg);background:var(--bg);padding:0 8px}
-.dash h3{font-size:40px;margin-bottom:14px}
-.callout{background:var(--bg);border:1px solid var(--line);padding:14px 18px;margin-bottom:22px;font-size:13.5px}
-.callout b{display:block;font-weight:500;margin-bottom:4px}
-.callout ul{margin:0;padding-left:18px}
-.dgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}
-@media(max-width:760px){.dgrid{grid-template-columns:1fr}}
-.dash h4{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--mute);margin:0 0 8px}
-.dash table{font-size:13px}
-.dash td,.dash th{padding:8px 10px 8px 0;font-family:var(--mono);font-size:13px;width:auto;line-height:1.4;border-top:1px solid var(--line)}
-.dash th{font-weight:500}
-.dash .late{color:var(--wine)}
-.dash ul.areas{list-style:none;margin:0;padding:0;font-size:13.5px}
-.dash ul.areas li{padding:8px 0;border-top:1px solid var(--line)}
-.dash ul.areas span{color:var(--mute);display:block;font-size:12px}
-.dbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.dbs span{border:1px solid var(--ink);border-radius:999px;padding:3px 14px;font-size:12.5px}
-.rt{width:100%;margin-top:34px}
-.rt th{font-family:var(--serif);font-size:24px;width:22%}
 /* table */
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;vertical-align:top;padding:16px 18px 16px 0;border-top:1px solid var(--line)}
@@ -159,7 +133,7 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 <div class="wrap">
 <nav class="top" aria-label="Seitennavigation">
  <a class="logo" href="#top">Communicated by <em>L</em></a>
- <div><a href="#start">Von vorn</a><a href="#einrichtung">Kurs</a><a href="#steckbrief">Steckbrief</a><a href="#notion">Notion</a><a href="#command-center">Command Center</a><a href="#inhalt">Inhalt</a></div>
+ <div><a href="#start">Von vorn</a><a href="#einrichtung">Kurs</a><a href="#steckbrief">Steckbrief</a><a href="#command-center">Command Center</a><a href="#inhalt">Inhalt</a></div>
 </nav>
 <header class="hero" id="top">
  <h1>Dein Claude,<br><em>mit deiner Stimme.</em></h1>
@@ -186,8 +160,8 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
   <table class="conn">
    <tr><th>Connector</th><td>Wofür</td><td>Nötig?</td></tr>
    <tr><th>Firecrawl</th><td>Websites lesen, Steckbrief vorfüllen</td><td>empfohlen</td></tr>
-   <tr><th>Notion</th><td>Aufgaben, Plan</td><td>Zusatz</td></tr>
-   <tr><th>Drive, Gmail, Kalender</th><td>Assistentin</td><td>optional</td></tr>
+   <tr><th>Notion</th><td>Redaktionsplan</td><td>Zusatz</td></tr>
+   <tr><th>Drive, Gmail, Kalender</th><td>Dokumente, Mails, Termine</td><td>optional</td></tr>
    <tr><th>vidIQ, Consensus</th><td>Social-Beispiele, Studien</td><td>optional</td></tr>
    <tr><th>Higgsfield, ElevenLabs, HyperFrames</th><td>Video generieren, Ton, Titel</td><td>optional, Credits</td></tr>
   </table>
@@ -200,7 +174,7 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
  <p>Du tippst <code>/kurs</code>. Jedes Modul hat Erklärung, Aufgabe und Kontrollfrage; der Stand wird gemerkt. Wähle zuerst, welche Zusätze du willst; Claude trägt die Wahl ein und lässt Nicht-Gewähltes aus. Die Module sind eine Vorschau, keine Aufzeichnung.</p>
  <fieldset class="picks"><legend>Zusätze (Modul 2)</legend>
   <label><input type="checkbox" id="z-cc" checked><span><b>Command Center</b><i>Du betreust Social-Media-Kanäle und willst Ideen, Plan, Trends und Auswertung an einem Ort sehen. Weglassen, wenn du nur gelegentlich einen Beitrag schreibst.</i></span></label>
-  <label><input type="checkbox" id="z-no"><span><b>Notion</b><i>Dein Team oder deine Kundschaft arbeitet in Notion und Aufgaben mit Frist sollen dort liegen. Weglassen, wenn du allein arbeitest und der Vault reicht.</i></span></label>
+  <label><input type="checkbox" id="z-no"><span><b>Notion</b><i>Dein Redaktionsplan soll in Notion liegen, weil Team oder Kundschaft dort mitarbeitet. Weglassen, wenn der Plan im Command Center bleibt.</i></span></label>
   <label><input type="checkbox" id="z-cap"><span><b>CapCut</b><i>Du schneidest Reels in CapCut und willst Draft, Untertitel und Sticker vorbereiten lassen. Weglassen, wenn du nicht oder anderswo schneidest.</i></span></label>
   <label><input type="checkbox" id="z-rc"><span><b>Remote Control</b><i>Du willst unterwegs vom Handy Aufträge geben, die auf deinem Rechner laufen. Weglassen, wenn du immer am Rechner arbeitest.</i></span></label>
  </fieldset>
@@ -209,28 +183,6 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
   <ul class="steps" role="tablist" aria-label="Kursmodule" id="steps"></ul>
   <div id="panes"></div>
  </div>
-</div></section>
-
-<section id="notion"><div class="wrap">
- <h2>Notion-Kurs: Dashboard, Drive, Mail, Routinen.</h2>
- <p>Wer Notion wählt, bekommt einen zweiten Kurs, <code>/kurs notion</code>, in acht Modulen. Er baut ein Notion-System auf, das Claude per Routine aktuell hält: Aufgaben, Projekte oder Module, Sitzungen und ein Dashboard als Einstieg. Wähle die Spur.</p>
- <div class="spur" role="group" aria-label="Spur"><button id="sp-st" aria-pressed="true">Studium</button><button id="sp-ar" aria-pressed="false">Arbeit in der Organisation</button></div>
- <div class="dash"><span class="tag">Beispiel, erfunden</span>
-  <h3 id="d-title">Dashboard</h3>
-  <div class="callout"><b>Was gerade läuft</b><ul id="d-run"></ul></div>
-  <div class="dgrid">
-   <div><h4>Aufgaben, fällig in den nächsten 7 Tagen</h4><table id="d-tasks"></table></div>
-   <div><h4 id="d-areas-h">Bereiche</h4><ul class="areas" id="d-areas"></ul></div>
-  </div>
-  <div class="dbs" id="d-dbs" aria-label="Datenbanken"></div>
- </div>
- <table class="rt">
-  <tr><th>Tagesroutine</th><td><b>Use Case:</b> morgens ein aufgeräumtes Postfach, geordnete Ablage und ein aktuelles Dashboard, ohne etwas zu tun. Zweimal täglich. <i>Weglassen, wenn du Mail und Ablage selbst pflegst.</i></td></tr>
-  <tr><th>Drive Watcher</th><td><b>Use Case:</b> <span id="rt-dw"></span> Mehrmals täglich. <i>Weglassen, wenn kaum neue Dateien kommen.</i></td></tr>
-  <tr><th>Meeting-Zuordnung</th><td><b>Use Case:</b> nach einem Meeting oder einer Vorlesung mit KI-Notizen entstehen Sitzung, Aufgaben und Projektstand von selbst. <i>Weglassen, wenn du keine Meeting-Notizen aufnimmst.</i></td></tr>
-  <tr><th>Wissen nach Obsidian</th><td><b>Use Case:</b> aus Notion werden Themennotizen im Vault, durchsuchbar und verlinkt. Einmal nachts. <i>Weglassen, wenn du Obsidian nicht nutzt.</i></td></tr>
- </table>
- <p class="small" style="margin-top:14px">Routinen sind geplante Sessions. Repo und Connectoren müssen an der Routine selbst gesetzt sein; das prüft Modul N5. Die Routinen-Prompts liegen in <code>Routinen/</code>. Preise und Limits stehen beim Anbieter.</p>
 </div></section>
 
 <section id="steckbrief"><div class="wrap">
@@ -276,7 +228,7 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
   <tr><th>Kommunikationsstrategie</th><td>Agent <code>kommunikationsstrategie</code> für Pitches, Angebote und Kanalstrategien nach dem FHNW-Modell: Ziele ableiten, Zielgruppen, Botschaften, Leit- und Zielmedium, Controlling.</td></tr>
   <tr><th>Social-Media-Team</th><td>Agenten <code>redaktion</code>, <code>redaktionsplan</code>, <code>trends</code>, <code>auswertung</code> und <code>social-sekretaerin</code>, dazu <code>/trendrunde</code> und <code>/signalrunde</code>.</td></tr>
   <tr><th>Video-Setup</th><td>Agent <code>video-berater</code>, Schnitt-Agenten, Skills <code>shortform-schnitt</code> und <code>film-pipeline</code>, Effekte-Galerie, Content-Regelwerk.</td></tr>
-  <tr><th>Weitere Agenten</th><td>Assistentin (<code>/assistentin</code>), Namen und Slogans (<code>marke-benennen</code>), <code>/notiz</code>, <code>/meeting</code>, <code>/takeaways</code>, <code>/fehler-merken</code>.</td></tr>
+  <tr><th>Weitere Agenten</th><td>Namen und Slogans (<code>marke-benennen</code>), <code>/notiz</code>, <code>/meeting</code>, <code>/takeaways</code>, <code>/fehler-merken</code>.</td></tr>
   <tr><th>Nicht enthalten</th><td>Studiums- und Persönliches, API-Keys, Fremd-Skills. Öffentliche Skills holt <code>./skills-installieren.sh</code> und trägt Quelle und Stand ein. Bezahlte Dienste (Video- und Stimmengeneratoren) sind optional.</td></tr>
  </table>
  <h3 style="margin-top:44px">Start in drei Schritten</h3>
@@ -302,7 +254,7 @@ const M=[
  ["Marke und Steckbrief","15 Fragen in drei Blöcken, vorgefüllt aus Website und Profilen.",["<code>/brandbook &lt;Marke&gt;</code>","Block für Block beantworten, Vorbefüllung korrigieren","Steckbrief und Stil-Agent prüfen"],"Was verhindert Sätze, die die Marke nie sagen würde?","«Was die KI nie tun darf» und die Liste verbotener Wörter im Steckbrief.",null],
  ["Arbeitsweise","Regeln, vier Hooks, Vault, Korrekturen.",["Kleinen Auftrag geben, etwas korrigieren","<code>/fehler-merken</code>","Neuen Auftrag geben: die Regel gilt"],"Wo landet eine Korrektur?","In schreibregeln.md, ueber-mich.md oder im Steckbrief; Claude nennt die Stelle.",null],
  ["Skills","Vier eigene und acht öffentliche Skills, jeweils mit Beispielauftrag.",["<code>./skills-installieren.sh --liste</code>, dann ohne Option","INSTALLIERT.txt prüfen","Je Gruppe einen Beispielauftrag geben"],"Warum liegen öffentliche Skills nicht im Repo?","Sie gehören anderen, behalten ihre Lizenz und werden aktuell aus der Quelle geholt.",null],
- ["Agenten und Befehle","Zwölf Agenten und zehn Befehle, wer wofür.",["Strategiefrage stellen","Reel-Link schicken","Namensfrage stellen und beobachten, wer antwortet"],"Wann handelt die Assistentin?","Mails senden, Termine zusagen, Löschen und Teilen nur nach deinem Okay.",null],
+ ["Agenten und Befehle","Elf Agenten und neun Befehle, wer wofür.",["Strategiefrage stellen","Reel-Link schicken","Namensfrage stellen und beobachten, wer antwortet"],"Wann handelt die Assistentin?","Mails senden, Termine zusagen, Löschen und Teilen nur nach deinem Okay.",null],
  ["Social Media","Team und Command Center.",["Kompass füllen, Inspo ablegen","<code>/trendrunde</code>, Monatsplan über redaktion","Command Center starten: <code>python3 command-center/server.py</code>"],"Wo liegen die Daten ohne App?","Als Markdown-Dateien in command-center/Daten/.","social"],
  ["Video","Berater, Schnitt, Effekte, Kosten.",["<code>/video</code>: echte Frage zum nächsten Video","Rohmaterial sichten, Rohschnitt, Text und Ton","Effekte wählt Claude selbst und nennt sie"],"Wann ein Generator statt HyperFrames?","Nur für Fotos, fotorealistische Szenen und Darstellende, die Code nicht liefert.","video"],
  ["Abschluss","Erster echter Auftrag, Pflege, Prüfliste.",["Echten Auftrag mit Marke geben","Korrigieren, Regel festhalten","Prüfliste abhaken"],"Was gehört dir beim Template-Update?","Marken/ und ueber-mich.md.",null]
@@ -330,28 +282,6 @@ function upd(){
 }
 Object.keys(Z).forEach(k=>document.getElementById('z-'+k).onchange=upd);upd();
 
-const SP={
- st:{t:'Dashboard Studium',run:['Nächste Abgabe: Essay Medienrecht, Fr 12.12.','Lektüre Kapitel 3 offen, Termin am Mi','Prüfung Statistik: Anmeldung bis 20.12.'],
-  tasks:[['Essay Medienrecht abgeben','Fr'],['Kapitel 3 lesen','<span class="late">überfällig</span>'],['Gruppe für Projektarbeit eintragen','Fr'],['Prüfung Statistik anmelden','20.12.']],
-  ah:'Module',areas:[['Medienrecht','Essay, 2 Termine offen'],['Statistik','Prüfung 14.01.'],['Projektarbeit','Gruppe offen']],
-  dbs:['Aufgaben','Module','Sitzungen (Vorlesungen)','Notizen & Wissen'],
-  dw:'du lädst Folien und Lektüre in Drive und findest sie als kurze Terminnotiz in Notion und als Themennotiz im Vault wieder.'},
- ar:{t:'Dashboard Arbeit',run:['Kampagne Frühling: Freigabe wartet auf Leitung','Intranet-Seite: Texte bis Do','Newsletter 4: Entwurf liegt vor'],
-  tasks:[['Texte Intranet-Seite liefern','<span class="late">überfällig</span>'],['Newsletter 4 freigeben lassen','Mi'],['Budget Kampagne klären','Fr'],['Rückmeldung Agentur','Mo']],
-  ah:'Projekte',areas:[['Kampagne Frühling','wartet auf Freigabe'],['Intranet-Relaunch','aktiv'],['Newsletter','laufend']],
-  dbs:['Aufgaben','Projekte','Sitzungen (Meetings)','Notizen & Wissen'],
-  dw:'du legst Projektunterlagen in Drive ab und findest sie mit Kurzfassung beim Projekt in Notion wieder.'}
-};
-function spur(k){const d=SP[k];
- document.getElementById('d-title').textContent=d.t;
- document.getElementById('d-run').innerHTML=d.run.map(x=>`<li>${x}</li>`).join('');
- document.getElementById('d-tasks').innerHTML=d.tasks.map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join('');
- document.getElementById('d-areas-h').textContent=d.ah;
- document.getElementById('d-areas').innerHTML=d.areas.map(x=>`<li>${x[0]}<span>${x[1]}</span></li>`).join('');
- document.getElementById('d-dbs').innerHTML=d.dbs.map(x=>`<span>${x}</span>`).join('');
- document.getElementById('rt-dw').textContent=d.dw;
- document.getElementById('sp-st').setAttribute('aria-pressed',k=='st');document.getElementById('sp-ar').setAttribute('aria-pressed',k=='ar');}
-document.getElementById('sp-st').onclick=()=>spur('st');document.getElementById('sp-ar').onclick=()=>spur('ar');spur('st');
 </script>
 </body>
 </html>

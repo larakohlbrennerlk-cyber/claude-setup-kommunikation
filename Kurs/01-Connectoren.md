@@ -12,8 +12,8 @@ Connectoren (MCP-Server) geben Claude Zugriff auf andere Programme. Das Setup l�
 
 | Connector | Wofür im Setup | Nötig? | Kosten |
 |---|---|---|---|
-| Notion | Aufgaben, Projekte, Redaktionsplan statt Vault | optional, Modul 2 | je nach Notion-Plan |
-| Google Drive, Gmail, Kalender | Assistentin: Dokumente suchen, Mails vorbereiten, Termine | optional | kostenlos mit Google-Konto |
+| Notion | Redaktionsplan und Aufgaben statt Vault | optional | je nach Notion-Plan |
+| Google Drive, Gmail, Kalender | Dokumente suchen, Mails vorbereiten, Termine (ausgebaut im Schwesterrepo Organisation) | optional | kostenlos mit Google-Konto |
 | Consensus | Studien und Forschungsstand für Fachfragen | optional | Konto bei Consensus |
 | Firecrawl | Webseiten lesen, Recherche, Steckbrief vorfüllen | empfohlen | nach Verbrauch |
 | vidIQ | Social-Beispiele ansehen, Trends, Auswertung | optional, Social | Konto bei vidIQ |
