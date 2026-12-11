@@ -11,6 +11,7 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 | Bereich | Was Claude dafür mitbringt |
 |---|---|
 | Kurs | `/kurs` ist ein geführter Kurs in zehn Modulen: Ordner, Connectoren, Wahl der Zusätze (Command Center, Notion, CapCut, Remote Control), Steckbrief, alle Skills, alle Agenten, Social Media, Video. Die Module stehen auch als Notizen in `Kurs/`. |
+| Notion-Kurs | `/kurs notion`: Dashboard, Datenbanken, Drive- und Gmail-Ordnung und Routinen (Tagesroutine, Drive Watcher, Meeting-Zuordnung, Wissen nach Obsidian), in zwei Spuren: Studium oder Arbeit in der Organisation. Prompts in `Routinen/`. |
 | Einrichtung | `/start` führt durch Profil, Marken, Bereiche, Werkzeuge, Steckbrief und Probelauf. `/brandbook <Marke>` erstellt den Steckbrief und den Stil-Agenten der Marke. |
 | Kommunikationsstrategie | Agent `kommunikationsstrategie` (Ziele aus der Organisation ableiten, Zielgruppen-Ziele nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling), Agent `marke-benennen`, Skill `pitch-design` für Kundenpitches |
 | Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`, `social-sekretaerin`; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |
@@ -77,7 +78,8 @@ CLAUDE.md                 Regeln für jede Session, kurz gehalten
 Marken/<Marke>/           Steckbrief und Notizen pro Marke
 Arbeit/  Wissen/          Projekte, Aufgaben, Fachwissen, Methoden
 Vorlagen/                 Vorlagen für neue Notizen, werden nicht verändert
-Kurs/                     die zehn Module des Kurses (`/kurs`)
+Kurs/                     die zehn Module des Kurses (`/kurs`) und der Notion-Kurs
+Routinen/                 Prompts der Routinen für Notion, Drive und Gmail
 command-center/           lokale Web-App und ihre Daten
 00-Eingang/               Unsortiertes
 ```

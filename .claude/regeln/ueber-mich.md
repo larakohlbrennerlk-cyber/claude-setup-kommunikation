@@ -4,6 +4,7 @@ bereich: Arbeit
 status: nicht-eingerichtet
 einrichtung_schritt: 0
 kurs_modul: 0
+notion_modul: 0
 ---
 
 # Über mich
@@ -57,7 +58,7 @@ Freiwillige Bausteine, gewählt in `/kurs` Modul 2. Nicht Gewähltes bleibt im R
 | Zusatz | Gewählt |
 |---|---|
 | Command Center | offen |
-| Notion | offen |
+| Notion (Spur Studium, Arbeit oder beide; Kurs `/kurs notion`) | offen |
 | CapCut (Draft über `pycapcut`; MCP-Server nicht offiziell, nicht getestet) | offen |
 | Remote Control (`claude remote-control`) | offen |
 

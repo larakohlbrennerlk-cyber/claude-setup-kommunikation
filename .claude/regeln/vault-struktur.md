@@ -76,3 +76,7 @@ Den Ordner dieses Repos in Obsidian als Vault öffnen («Ordner als Vault öffne
 - **Notebook Navigator** (johansan/notebook-navigator): Zwei-Spalten-Ansicht mit Ordnernotizen. Ein Klick auf einen Ordner öffnet die gleichnamige Übersichtsdatei.
 
 `.claude/` und `CLAUDE.md` lassen sich in den Obsidian-Einstellungen unter «Dateien und Links, Ausgeschlossene Dateien» ausblenden.
+
+## Ordner der Notion-Spuren
+
+Wer den Notion-Kurs (`/kurs notion`) durchgeht, bekommt Themennotizen aus den Routinen: Spur Studium unter `Wissen/Studium/`, Spur Arbeit unter `Arbeit/Fachwissen/`. Die Ordner legt Claude beim ersten Schreiben an. Die Routinen-Prompts liegen in `Routinen/`, die Notion-Struktur in `.claude/regeln/notion-struktur.md`.

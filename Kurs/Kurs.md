@@ -18,3 +18,7 @@ Der Kurs führt durch das ganze Setup, vom leeren Rechner bis zum ersten fertige
 | 7 | [[Kurs/07-Social-Media]]: Team und Command Center | 20 Min. | nach Wahl |
 | 8 | [[Kurs/08-Video]]: Berater, Schnitt, Effekte | 20 Min. | nach Wahl |
 | 9 | [[Kurs/09-Abschluss]]: erster echter Auftrag, Pflege | 10 Min. | ja |
+
+## Zusatzkurs Notion
+
+Wer Notion gewählt hat, geht zusätzlich den Notion-Kurs durch: `/kurs notion`, Übersicht in [[Kurs/Notion/Notion-Kurs]]. Er baut Dashboard, Datenbanken, Drive- und Gmail-Ordnung und die Routinen auf, in zwei Spuren (Studium oder Arbeit).
