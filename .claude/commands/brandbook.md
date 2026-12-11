@@ -42,6 +42,10 @@ Regeln:
 
 Frag, ob zusätzlich eine visuelle Brandbook-Seite entstehen soll (HTML mit Farben, Schriften, Tonbeispielen, Dos und Don'ts). Wenn ja, nutze die Skills `brand-identity` und `design-taste-frontend`, falls installiert, und schreibe nach `Marken/<Marke>/Brandbook.html`. Die Inhalte kommen ausschliesslich aus dem Steckbrief. Prüfe die Seite im Browser (Screenshot) und sag, was du angesehen hast.
 
+## Video-Kit (wenn die Marke Videos bekommt)
+
+Frag, ob die Marke Videos macht. Wenn ja, lege `Marken/<Marke>/Brand-Kit.md` an, aus dem Steckbrief vorbefüllt, offene Felder als Auswahlfrage nachfragen und nichts erfinden. Aufbau, eine Tabelle «Bereich | Stand»: Farben (mit Codes), Schriften (und verbotene), Logo (Datei, Position, Dauer im Video), Feste Bausteine (Intro, Rahmen, Abspann), Besondere Effekte, Ton (Musik, Geräusche, Lautheit, Voiceover), Sprache und Verbote, Offen. Der Video-Ablauf (`.claude/regeln/video-ablauf.md`) macht seine Vorschläge nach diesem Kit.
+
 ## Prüfen, bevor du abgibst
 
 - Alle 15 Fragen stehen im Steckbrief, Wortlaut unverändert, jede mit Antwort oder «offen».

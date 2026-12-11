@@ -6,7 +6,7 @@ bereich: Kurs
 
 ## Erklärung
 
-Zuerst Idee und Hook, dann Bildauswahl und Schnittauswahl. Claude arbeitet in Stationen, und du gibst an den Stellen frei, die Geschmack brauchen. Agenten: `video-sichtung` (Bildauswahl), `video-schnittplan` (Schnittauswahl). Fragen zu Werkzeug, Ablauf und Kosten beantwortet `video-berater` (`/video <Frage>`). Dieser Schritt und der nächste entfallen, wenn du kein Video machst.
+Zuerst Idee und Hook, dann Bildauswahl und Schnittauswahl. Claude arbeitet in Stationen nach `.claude/regeln/video-ablauf.md`: Er macht pro Station zwei bis drei Vorschläge nach Steckbrief und Brand-Kit der Marke (`Marken/<Marke>/Brand-Kit.md`, entsteht mit `/brandbook`), zeigt sie im Chat und du wählst aus. Agenten: `video-sichtung` (Bildauswahl), `video-schnittplan` (Schnittauswahl). Fragen zu Werkzeug, Ablauf und Kosten beantwortet `video-berater` (`/video <Frage>`). Dieser Schritt und der nächste entfallen, wenn du kein Video machst.
 
 ## Aufgabe
 

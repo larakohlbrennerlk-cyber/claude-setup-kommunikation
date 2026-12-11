@@ -6,7 +6,7 @@ bereich: Kurs
 
 ## Erklärung
 
-Auf den fertigen Schnitt legt Claude Schrift, Effekte und Ton (Agent `video-typo-ton`). Bei jedem Video liest er `Wissen/Video/Effekte-Galerie.md`, wählt pro Moment passende Effekte, Übergänge, Sticker und Geräusche selbst und sagt danach, welche wo sitzen und warum. Du korrigierst, nicht davor. Wo ein Effekt nicht zur Marke passt, lässt er ihn weg. Zu Schrift, Effekten und Ton zeigt er dir je eine Vorschau. Danach trägt er das Projekt in CapCut ein; dein Voiceover nimmst du direkt in CapCut auf. Dieser Schritt entfällt, wenn du kein Video machst oder anderswo schneidest.
+Auf den fertigen Schnitt legt Claude Schrift, Effekte und Ton (Agent `video-typo-ton`). Bei jedem Video liest er `Wissen/Video/Effekte-Galerie.md`, wählt pro Moment passende Effekte, Übergänge, Sticker und Geräusche selbst und sagt danach, welche wo sitzen und warum. Du korrigierst, nicht davor. Wo ein Effekt nicht zur Marke passt, lässt er ihn weg. Zu Schrift, Effekten und Ton macht er je zwei bis drei Vorschläge aus dem Brand-Kit der Marke, zeigt eine Vorschau im Chat, und du wählst aus (`.claude/regeln/video-ablauf.md`). Danach trägt er das Projekt in CapCut ein; dein Voiceover nimmst du direkt in CapCut auf. Dieser Schritt entfällt, wenn du kein Video machst oder anderswo schneidest.
 
 ## Aufgabe
 

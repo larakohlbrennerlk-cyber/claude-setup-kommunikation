@@ -17,6 +17,7 @@ Diese Datei wird in jeder Session komplett geladen und bleibt deshalb kurz. Die 
 | `.claude/regeln/wissen-erfassen.md` | eine Notiz anlegst oder änderst, Meetings oder Quellen einarbeitest |
 | `.claude/regeln/vault-struktur.md` | Dateien einsortierst, umbenennst oder die Ordnerlogik brauchst |
 | `Marken/<Marke>/Steckbrief.md` | für eine Marke schreibst oder plant (Ton, Wörter, Verbote, Look) |
+| `.claude/regeln/video-ablauf.md` | ein Video planst, schneidest oder vertonst (Stationen mit Vorschlägen und Auswahl) |
 
 ## Sprache
 
@@ -44,6 +45,7 @@ Nüchtern schreiben, in Notizen wie in Antworten. Der Text soll informieren, nic
 - **Kommunikationsstrategien, Pitches, Angebote und Kanalstrategien** gehen an `kommunikationsstrategie`.
 - **Social-Media-Planung** (was ansteht, Monatsplan, Ideen, Auswertung) geht an `redaktion`; sie verteilt an `redaktionsplan`, `trends`, `auswertung` und die Stil-Agenten.
 - **Was die Person für Social Media schickt** (Links zu TikToks und Reels, Screenshots, Videodateien, Artikel, Recherchen) geht an `social-sekretaerin`.
+- **Videos laufen in Stationen mit Vorschlägen** nach dem Brand-Kit der Marke: Claude macht sie selbst, zeigt Vorschauen im Chat und legt jede Entscheidung zur Auswahl vor (`.claude/regeln/video-ablauf.md`).
 - **Fragen zu Video** (Werkzeug, Ablauf, Modell, Credits, Prompt, Effekte, Schnitt, Recht) gehen an `video-berater`; `/video <Frage>` ruft ihn direkt. Produzieren und schneiden bleibt bei den Skills und Schnitt-Agenten, nach Freigabe.
 - **Namen und Slogans** gehen an `marke-benennen`.
 - **Das Command Center** (`command-center/`) ist eine lokale Web-App für Inspo, Redaktionsplan, Trends, Signale, Kompass und Effekte. Die Daten sind Markdown-Dateien unter `command-center/Daten/`, die Agenten lesen und schreiben dieselben Dateien. Start: `python3 command-center/server.py`.
