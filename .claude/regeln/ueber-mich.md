@@ -54,8 +54,7 @@ Freiwillige Bausteine, gewählt in `/kurs` Schritt 7. Nicht Gewähltes bleibt im
 | Zusatz | Gewählt |
 |---|---|
 | Command Center | offen |
-| CapCut (Draft über `pycapcut`; MCP-Server nicht offiziell, nicht getestet) | offen |
-| Remote Control (`claude remote-control`) | offen |
+| CapCut (Draft über `pycapcut`; MCP-Server nicht offiziell, nicht getestet; Remote Control nur hierfür) | offen |
 
 ## Marken
 

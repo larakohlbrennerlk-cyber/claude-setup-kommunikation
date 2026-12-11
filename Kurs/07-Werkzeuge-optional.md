@@ -18,7 +18,7 @@ Du brauchst keines davon, um den Kurs abzuschliessen. Claude fragt nach dem Eins
 | Consensus | Studien und Forschungsstand zu einer Frage. | die Frage keine Studienlage hat. |
 | Drive, Gmail, Kalender | Dokumente suchen, Mails vorbereiten, Termine. | du nichts davon mit Claude nutzen willst. |
 
-Zusätze: **Command Center** (eine Übersicht für Social Media), **CapCut** (Entwürfe für den Schnitt in CapCut vorbereiten lassen), **Remote Control** (Aufträge vom Handy geben). Frag in einer Mehrfach-Auswahl, welche gelten, und trage die Antwort in `.claude/regeln/ueber-mich.md` ein.
+Zusätze: **Command Center** (eine Übersicht für Social Media), **CapCut** (Entwürfe für den Schnitt in CapCut vorbereiten lassen; wer dabei vom Handy aus Aufträge geben will, richtet dafür Remote Control ein, Claude sagt in einem Satz, wie). Frag in einer Mehrfach-Auswahl, welche gelten, und trage die Antwort in `.claude/regeln/ueber-mich.md` ein.
 
 ## Aufgabe
 

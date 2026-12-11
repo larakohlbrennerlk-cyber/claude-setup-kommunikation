@@ -229,8 +229,7 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
  <p>Du öffnest Claude und schreibst «Starte den Kurs». Jeder Schritt erklärt, was du bekommst, gibt dir einen kleinen Auftrag und stellt eine Frage zum Prüfen. Claude merkt sich, wo du bist. Die Schritte unten sind eine Vorschau mit erfundenen Beispielen.</p>
  <fieldset class="picks"><legend>Optional: was willst du dazunehmen?</legend>
   <label><input type="checkbox" id="z-cc" checked><span><b>Command Center</b><i>Du betreust Social-Media-Kanäle und willst Ideen, Plan, Trends und Auswertung an einem Ort sehen. Weglassen, wenn du nur gelegentlich einen Beitrag schreibst.</i></span></label>
-  <label><input type="checkbox" id="z-cap"><span><b>CapCut</b><i>Du schneidest Reels in CapCut und willst Draft, Untertitel und Sticker vorbereiten lassen. Weglassen, wenn du nicht oder anderswo schneidest.</i></span></label>
-  <label><input type="checkbox" id="z-rc"><span><b>Remote Control</b><i>Du willst unterwegs vom Handy Aufträge geben. Weglassen, wenn du immer am Rechner arbeitest.</i></span></label>
+  <label><input type="checkbox" id="z-cap"><span><b>CapCut</b><i>Du schneidest Reels in CapCut und willst Draft, Untertitel und Sticker vorbereiten lassen. Wer dabei vom Handy aus Aufträge geben will, richtet dafür Remote Control ein. Weglassen, wenn du nicht oder anderswo schneidest.</i></span></label>
  </fieldset>
  <p class="small" id="zsum" aria-live="polite"></p>
  <div class="journey" id="journey"><div class="in">
@@ -311,7 +310,7 @@ const tabs=[...st.querySelectorAll('button')];
 function sel(i,f){tabs.forEach((t,k)=>{const li=t.parentElement;li.classList.toggle('on',k==i);li.classList.toggle('done',k<i);t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;document.getElementById('p'+k).hidden=k!=i});if(f)tabs[i].focus()}
 tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length;if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%n,1)}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+n)%n,1)}}});
 sel(0);
-const Z={cc:'Command Center',cap:'CapCut',rc:'Remote Control'};
+const Z={cc:'Command Center',cap:'CapCut'};
 function upd(){
  const on=Object.keys(Z).filter(k=>document.getElementById('z-'+k).checked);
  const off=Object.keys(Z).filter(k=>!on.includes(k));

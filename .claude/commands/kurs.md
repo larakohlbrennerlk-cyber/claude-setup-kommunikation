@@ -16,7 +16,7 @@ Rein inhaltlich: Sag, was die Person bekommt und was sie damit tun kann. Keine E
 3. Pro Schritt: **Erklärung** in drei bis sechs Sätzen, **Aufgabe** einzeln, **Kontrollfrage** als Auswahlfrage mit drei Antworten (eine richtig; bei falscher Antwort einmal kurz erklären, nicht nachfragen). Setze danach `kurs_modul` in `ueber-mich.md` auf die Nummer des nächsten Schritts.
 4. Jeder Schritt darf übersprungen werden; vermerke es als «übersprungen».
 5. Schritte 4 (Social Media) und 5 (Video) nur, wenn die Person den Bereich gewählt hat.
-6. **Schritt 7 (Werkzeuge) ist eine Wahl**: Frag in einer Mehrfach-Auswahl nach den Werkzeugen und den Zusätzen (Command Center, CapCut, Remote Control). Jede Option trägt ihren Use Case und wann man sie weglassen kann (aus `Kurs/07-Werkzeuge-optional.md`). Trage die Antwort in `ueber-mich.md` ein. Zu CapCut: Es gibt keine offizielle Schnittstelle; der Skill `shortform-schnitt` bereitet Entwürfe vor. Remote Control wird auf dem Rechner der Person eingerichtet; du prüfst es nicht selbst.
+6. **Schritt 7 (Werkzeuge) ist eine Wahl**: Frag in einer Mehrfach-Auswahl nach den Werkzeugen und den Zusätzen (Command Center, CapCut). Jede Option trägt ihren Use Case und wann man sie weglassen kann (aus `Kurs/07-Werkzeuge-optional.md`). Trage die Antwort in `ueber-mich.md` ein. Zu CapCut: Es gibt keine offizielle Schnittstelle; der Skill `shortform-schnitt` bereitet Entwürfe vor. Braucht die Person bei CapCut Aufträge vom Handy, erklärst du Remote Control in einem Satz; es wird auf ihrem Rechner eingerichtet, du prüfst es nicht selbst.
 7. Zum Abschluss (Schritt 8): Prüfliste abarbeiten, nennen, was erledigt, übersprungen oder offen ist, `kurs_modul: 9` setzen.
 
 ## Regeln
