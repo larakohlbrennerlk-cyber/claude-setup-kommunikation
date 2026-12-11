@@ -14,6 +14,6 @@ Der Strategie-Assistent (`kommunikationsstrategie`) arbeitet nach dem FHNW-Model
 2. Claude fragt in Runden nach, bis ihr dasselbe Bild habt.
 3. Prüfe den Entwurf: Ziele, Zielgruppen, Botschaften, Kanäle, Controlling.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Wann schreibt Claude sofort, wann fragt es nach? Antwort: Bei einer offenen Idee fragt es zuerst. Geschrieben wird erst nach deinem Okay.
+Bei einer offenen Idee fragt Claude zuerst nach. Geschrieben wird erst nach deinem Okay.

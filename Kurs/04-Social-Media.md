@@ -21,6 +21,6 @@ Ein Team aus Assistenten: `redaktion` leitet, `social-sekretaerin` legt ab, was 
 
 Zu jedem Anlass zuerst Recherche. Jeder Hook wird gegen belegte Mechanismen geprüft, pro Video höchstens zwei Hooks mit Begründung. Zu jedem Video-Konzept gehört eine Drehliste.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Wie prüft Claude einen Hook? Antwort: gegen belegte Mechanismen (Überraschung, Gegensatz, Ich-Perspektive, direkte Ansprache, letztes Wort). Ein Satz, der nur beschreibt, was man sieht, ist kein Hook.
+Einen Hook prüft Claude gegen belegte Mechanismen: Überraschung, Gegensatz, Ich-Perspektive, direkte Ansprache, letztes Wort. Ein Satz, der nur beschreibt, was man sieht, ist kein Hook.

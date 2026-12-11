@@ -14,6 +14,6 @@ Jetzt arbeitest du mit deiner Marke an etwas Echtem.
 2. Korrigiere, und Claude hält die Regel fest.
 3. Prüfliste: Steckbrief da, Regeln eingetragen, ein Text geschrieben, ein Plan erstellt. Claude nennt, was erledigt, übersprungen oder offen ist.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Was gehört dir, wenn es Updates gibt? Antwort: deine Marken und Angaben. Neue Assistenten und Effekte kommen dazu, ohne sie zu überschreiben.
+Deine Marken und Angaben gehören dir. Bei Updates kommen neue Assistenten und Effekte dazu, ohne sie zu überschreiben.

@@ -14,6 +14,6 @@ Der Video-Berater (`video-berater`) beantwortet Fragen zu Werkzeug, Ablauf und K
 2. Gib Rohmaterial: Claude sichtet es und baut einen Rohschnitt.
 3. Claude ergänzt Text und Ton und nennt die eingesetzten Effekte.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Wann ein Generator statt Code? Antwort: nur für Fotos, fotorealistische Szenen und Darstellende, die man weder zeichnen noch filmen kann.
+Ein Generator kommt nur für Fotos, fotorealistische Szenen und Darstellende, die man weder zeichnen noch filmen kann. Alles andere baut Claude aus Code.

@@ -15,6 +15,6 @@ Claude merkt sich Regeln, Korrekturen und Wissen, damit du nichts zweimal erklä
 3. Sag `/fehler-merken`. Claude trägt die Korrektur als Regel ein und nennt, wo.
 4. Gib einen neuen Auftrag und prüfe, ob die Regel gilt.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Wo landet eine Korrektur? Antwort: in den Regeln oder im Steckbrief; Claude nennt die Stelle.
+Eine Korrektur landet in den Regeln oder im Steckbrief. Claude sagt dir, wo.

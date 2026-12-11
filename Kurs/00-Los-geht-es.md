@@ -16,6 +16,6 @@ Du bekommst einen Assistenten, der Kommunikation so schreibt, wie deine Marke kl
 
 Du kannst jederzeit «weiter», «noch mal» oder «Pause» sagen. Claude merkt sich den Stand.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Was passiert, wenn ich eine Pause mache? Antwort: Claude merkt sich den Schritt und macht dort weiter.
+Machst du eine Pause, merkt sich Claude den Schritt und macht dort weiter.

@@ -15,6 +15,6 @@ Der Steckbrief ist die Grundlage für alles, was Claude für eine Marke schreibt
 3. Lege fest, welche Wörter nie vorkommen und was Claude nie tun darf (zum Beispiel Preise erfinden).
 4. Mit `/brandbook <Marke>` startest du den Steckbrief jederzeit neu.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Was verhindert Sätze, die die Marke nie sagen würde? Antwort: die Liste verbotener Wörter (Frage 9) und «Was die KI nie tun darf» (Frage 15).
+Sätze, die die Marke nie sagen würde, verhindern die Liste verbotener Wörter und der Punkt «Was die KI nie tun darf» im Steckbrief.

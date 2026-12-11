@@ -14,6 +14,6 @@ Videos, Podcasts und Meetings werden zu Notizen im Vault. Bei späteren Aufträg
 2. Halte ein Meeting als kurze Notiz fest (`/meeting`).
 3. Frag danach etwas, wozu die Notiz passt.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Wozu die Notizen? Antwort: Claude findet sie bei späteren Aufträgen selbst und nennt, welche es genutzt hat.
+Claude zieht Notizen bei späteren Aufträgen von selbst heran und nennt, welche.

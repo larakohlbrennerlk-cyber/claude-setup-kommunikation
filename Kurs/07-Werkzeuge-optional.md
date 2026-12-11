@@ -25,6 +25,6 @@ Zusätze: **Command Center** (eine Übersicht für Social Media), **CapCut** (En
 1. Sag, welche Werkzeuge du nutzen willst. Claude prüft, welche erreichbar sind, und sagt dir, wie du fehlende verbindest.
 2. Wähle die Zusätze.
 
-## Kontrollfrage
+## Gut zu wissen
 
-Was geht ohne diese Werkzeuge? Antwort: Strategie, Texte, Planung und Schnitt mit Titeln und Grafik. Es fehlen nur generierte Bilder, Stimme und Trenddaten.
+Ohne diese Werkzeuge gehen Strategie, Texte, Planung und Schnitt mit Titeln und Grafik. Es fehlen nur generierte Bilder, Stimme und Trenddaten.
