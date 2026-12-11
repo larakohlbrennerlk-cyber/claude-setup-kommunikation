@@ -10,7 +10,7 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 
 | Bereich | Was Claude dafür mitbringt |
 |---|---|
-| Kurs | `/kurs` ist ein geführter Kurs in zehn Schritten, rein inhaltlich: Marke, Arbeitsweise, Strategie, Social Media (Agenten und Command Center), Video, Wissen, Wahl der Werkzeuge und CapCut. Die Schritte stehen auch als Notizen in `Kurs/`. |
+| Kurs | `/kurs` ist ein geführter Kurs in elf Schritten, rein inhaltlich: Marke, Arbeitsweise, Strategie, Social Media (Agenten und Command Center), Video (Schnitt, Effekte und CapCut), Wissen, Wahl der Werkzeuge. Die Schritte stehen auch als Notizen in `Kurs/`. |
 | Einrichtung | `/start` führt durch Profil, Marken, Bereiche, Werkzeuge, Steckbrief und Probelauf. `/brandbook <Marke>` erstellt den Steckbrief und den Stil-Agenten der Marke. |
 | Kommunikationsstrategie | Agent `kommunikationsstrategie` (Ziele aus der Organisation ableiten, Zielgruppen-Ziele nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling), Agent `marke-benennen`, Skill `pitch-design` für Kundenpitches |
 | Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`, `social-sekretaerin`; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |

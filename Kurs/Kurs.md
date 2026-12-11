@@ -14,7 +14,8 @@ Der Kurs führt durch das ganze Setup bis zum ersten echten Auftrag. Er startet,
 | 3 | [[Kurs/03-Strategie-und-Pitches]] | 15 Min. | ja |
 | 4 | [[Kurs/04-Social-Media-Agenten]] | 15 Min. | nach Wahl |
 | 5 | [[Kurs/05-Social-Media-Center]] | 10 Min. | nach Wahl |
-| 6 | [[Kurs/06-Video]] | 20 Min. | nach Wahl |
-| 7 | [[Kurs/07-Wissen-sammeln]] | 10 Min. | ja |
-| 8 | [[Kurs/08-Werkzeuge-optional]] | 10 Min. | optional |
-| 9 | [[Kurs/09-Erster-Auftrag]] | 10 Min. | ja |
+| 6 | [[Kurs/06-Video-Schnitt]] | 20 Min. | nach Wahl |
+| 7 | [[Kurs/07-Video-Effekte-CapCut]] | 15 Min. | nach Wahl |
+| 8 | [[Kurs/08-Wissen-sammeln]] | 10 Min. | ja |
+| 9 | [[Kurs/09-Werkzeuge-optional]] | 10 Min. | optional |
+| 10 | [[Kurs/10-Erster-Auftrag]] | 10 Min. | ja |
