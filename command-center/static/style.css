@@ -256,3 +256,31 @@ details.tg.over{background:color-mix(in srgb,var(--accent) 8%,transparent);outli
 .eform textarea[name^="x:"]{min-height:90px}
 .board{grid-template-columns:repeat(var(--n,5),minmax(158px,1fr))}
 @media (max-width:860px){.board{grid-template-columns:repeat(var(--n,5),200px)}}
+
+/* Branding Communicated by L: dunkle Seitenleiste, Bordeaux als Markierung, Serife für Zahlen und Überschriften */
+.rail{background:#141b24;color:#eef3f7;border-right:0}
+.wordmark{font-family:var(--serif);font-size:24px;line-height:1;letter-spacing:-.01em}
+.wordmark em{display:block;font-style:italic;color:#e6bfd1;margin-top:2px}
+.brand-mark{width:34px;height:34px;font-size:11px;background:#701a35;color:#fff}
+.views a{color:#9eb3c7}
+.views a:hover{background:#1e2833;color:#fff}
+.views a[aria-current="page"]{background:#701a35;color:#fff;text-decoration:none}
+.rail-foot{color:#6f8296}
+:root[data-theme="dark"] .rail,:root:not([data-theme="light"]) .rail{border-right:1px solid var(--line)}
+.top{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+.brands button[aria-selected="true"]{background:#701a35;border-color:#701a35;color:#fff}
+.stat b,.pipe b{font-size:56px;color:var(--ink)}
+.richtung{background:#701a35;border-color:#701a35;color:#fff}
+.richtung h2{color:#e6bfd1}
+.richtung .rt{font-size:34px}
+.richtung .rx{color:#f3dde6}
+.nextpost{background:var(--panel);border-left:1px solid var(--line)}
+.nextpost .hook{font-size:28px}
+.day.now{background:#701a35;border-color:#701a35;color:#fff}
+.day.now .dn{color:#e6bfd1}
+.day.now .pill{background:#fff;color:#701a35}
+.dd{font-size:32px}
+.tile,.cell,.bcol,.panel,.day{box-shadow:none}
+.cell.s-gepostet::after{height:4px}
+@media (max-width:860px){.rail{background:#141b24}.wordmark{white-space:nowrap}}
+:root[data-theme="dark"] .richtung,:root:not([data-theme="light"]) .richtung{background:#701a35}
