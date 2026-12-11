@@ -11,7 +11,7 @@
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--bg:#f3f6f9;--ink:#141b24;--mute:#4d5b6b;--line:#d6e2ec;--soft:#d6e2ec;--wine:#701a35;--white:#fff;
+:root{--bg:#e9eef3;--ink:#141b24;--mute:#4d5b6b;--line:#d6e2ec;--soft:#d6e2ec;--wine:#701a35;--white:#fff;--pale:#e6bfd1;--bgl:#f3f6f9;
  --mono:"DM Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif;--hand:"Reenie Beanie",cursive}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -62,19 +62,7 @@ table.conn th,table.conn td{padding:10px 14px 10px 0;font-size:13px}
 .q .a{margin-top:8px;color:var(--mute)}
 .pane ol{margin:8px 0 0;padding-left:20px;font-size:13.5px}
 .pane ol li{margin-bottom:4px}
-.steps button.off{opacity:.45}
-.steps button.off:hover{opacity:1}
 /* Stepper */
-.stepper{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);background:var(--white)}
-@media(max-width:760px){.stepper{grid-template-columns:1fr}}
-.steps{list-style:none;margin:0;padding:0;border-right:1px solid var(--line);background:var(--bg)}
-@media(max-width:760px){.steps{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}}
-.steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;gap:6px;width:100%;padding:12px 16px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line);color:var(--mute);transition:background .15s,color .15s}
-@media(max-width:760px){.steps button{white-space:nowrap;border-bottom:0;border-right:1px solid var(--line);width:auto}}
-.steps button:hover{background:#fff;color:var(--ink)}
-.steps button[aria-selected="true"]{background:var(--wine);color:#fff}
-.steps button:focus-visible{outline:2px solid var(--wine);outline-offset:-3px}
-.steps b{font-weight:500}
 .pane{padding:clamp(18px,3vw,32px);min-height:420px}
 .pane[hidden]{display:none}
 .pane h3{font-size:34px}
@@ -127,19 +115,112 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
  .pane{animation:in .35s cubic-bezier(.2,.7,.2,1)}
  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+
+/* ===== E: Collage-Hero ===== */
+.collage{position:relative;height:720px;margin-bottom:8px}
+.collage>*{position:absolute}
+.collage h1{left:0;top:24px;margin:0;font-size:clamp(56px,7.6vw,108px);line-height:.95;letter-spacing:-.02em;max-width:56%}
+.collage h1 em{font-style:italic;color:var(--wine);position:relative;white-space:nowrap}
+.collage h1 em svg{position:absolute;left:-6%;top:-14%;width:112%;height:134%;pointer-events:none}
+.collage .lead{left:0;top:410px;width:min(500px,44%);margin:0;color:var(--mute);font-size:16px;line-height:1.65}
+.collage .btns{left:0;top:540px}
+.collage .hand{left:0;top:630px;font-size:38px;transform:rotate(-2deg)}
+.cc-card{right:0;top:10px;width:380px;background:#fff;padding:28px;transform:rotate(3deg);box-shadow:0 10px 24px -6px rgba(20,27,36,.2)}
+.cc-card .tape{position:absolute;left:36%;top:-14px;width:100px;height:30px;background:var(--pale);opacity:.85;transform:rotate(-4deg)}
+.cc-card .k{font-size:11px;letter-spacing:.1em;color:var(--wine);font-weight:500;margin:0 0 4px}
+.cc-card h3{font-size:40px;margin:0 0 14px}
+.cc-card dt{font-size:11px;color:var(--mute);margin-top:10px}
+.cc-card dd{margin:0;font-size:13px}
+.cc-card .sw{display:flex;margin-top:14px}.cc-card .sw i{width:44px;height:26px}
+.cc-card .row{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.cc-card .row i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+.cc-card .row.late{color:var(--wine)}.cc-card .row.late i{border-color:var(--wine)}
+.reel{right:0;top:290px;width:230px;height:400px;background:var(--ink);border-radius:18px;transform:rotate(-5deg);box-shadow:0 10px 24px -6px rgba(20,27,36,.3);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.reel small{font-size:11px;color:var(--pale)}.reel q{font-family:var(--serif);font-size:30px;line-height:1;quotes:none}.reel span{font-size:11px;color:#9eb3c7}
+.reel.term{width:400px;height:auto;right:30px;top:340px;border-radius:0;transform:rotate(-3deg);justify-content:flex-start;gap:10px}
+.reel.term b{font-weight:500}.reel.term .o{border:1px solid #4d5b6b;padding:9px 12px;font-size:12px}.reel.term .o i{display:block;font-style:normal;font-size:11px;color:#9eb3c7}
+.reel.term .o.on{background:var(--wine);border-color:var(--wine)}.reel.term .o.on i{color:var(--pale)}
+.sticker{left:56%;top:370px;width:130px;height:130px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 10px 24px -6px rgba(20,27,36,.3)}
+.sticker b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1}.sticker span{font-size:12px}
+.chips{left:46%;top:480px;display:flex;flex-direction:column;gap:8px;transform:rotate(2deg);align-items:flex-start}
+.chips span{background:#fff;border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:12px}
+@media(max-width:1000px){
+ .collage h1{max-width:none}
+ .collage{height:auto;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+ .collage>*{position:static}.collage>.cc-card{position:relative}.collage .lead{width:auto}
+ .cc-card,.reel,.reel.term,.sticker,.chips{transform:none;width:100%;max-width:420px}
+ .reel{height:240px}.sticker{width:120px;height:120px}
+}
+.zusatz{background:#fff;border-top:0;padding:clamp(40px,5vw,64px) 0}
+.zusatz .wrap{display:grid;grid-template-columns:1fr minmax(0,440px);gap:48px;align-items:center}
+@media(max-width:860px){.zusatz .wrap{grid-template-columns:1fr}}
+.zusatz .tag{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 12px;font-size:11px;letter-spacing:.1em;font-weight:500;margin-bottom:14px}
+.zusatz h2{font-size:clamp(38px,5vw,56px);line-height:.96}
+.mini{background:var(--bgl);border:1px solid var(--line);padding:22px}
+.mini h3{font-size:30px;margin-bottom:8px}
+.mini .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
+.mini .row i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+.mini .row.late{color:var(--wine)}.mini .row.late i{border-color:var(--wine)}
+/* ===== B: Kurs als Reise ===== */
+.picks{border:0;background:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0 10px}
+.picks legend{font-size:12px;color:var(--mute);padding:0;margin-bottom:4px;grid-column:1/-1}
+.picks label{display:block;position:relative;background:var(--bgl);border:1px solid var(--line);padding:22px 22px 20px;cursor:pointer;transition:background .2s,color .2s}
+.picks label::after{content:"";position:absolute;right:18px;top:20px;width:18px;height:18px;border:1.5px solid var(--ink)}
+.picks label b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05;padding-right:34px;margin-bottom:10px}
+.picks label i{font-size:13px;line-height:1.6;color:var(--ink)}
+.picks label:has(input:checked){background:var(--wine);border-color:var(--wine);color:#fff}
+.picks label:has(input:checked) i{color:#fff}.picks label:has(input:checked)::after{background:#fff;border-color:#fff}
+.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.picks label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.journey{position:relative;margin:36px 0 10px;overflow-x:auto;padding-bottom:6px}
+.journey .in{position:relative;min-width:820px}
+.route{position:absolute;left:0;top:0;width:100%;height:120px;pointer-events:none}
+.route path{fill:none;stroke:var(--wine);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.stations{display:flex;list-style:none;margin:0;padding:0;position:relative}
+.stations li{flex:1;position:relative;text-align:center}
+.stations button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:0 4px 8px}
+.stations button:focus-visible .dot{outline:2px solid var(--wine);outline-offset:3px}
+.dotwrap{height:64px;display:flex;align-items:center;justify-content:center;margin-top:28px}
+.dot{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:grid;place-content:center;font-family:var(--serif);font-size:22px;transition:all .25s cubic-bezier(.2,.7,.2,1)}
+.stations li.done .dot{background:var(--ink);color:#fff}
+.stations li.on .dot{width:64px;height:64px;background:var(--wine);border-color:var(--wine);color:#fff;font-size:32px}
+.stations .lab{display:block;font-size:12px;margin-top:10px;line-height:1.35}
+.stations li.on .lab{color:var(--wine);font-weight:500}
+.stations .here{display:none;position:absolute;left:50%;top:-6px;transform:translateX(-50%) rotate(-5deg);font-family:var(--hand);font-size:34px;color:var(--wine);white-space:nowrap;line-height:1}
+.stations li.on .here{display:block}
+.stations li.off{opacity:.45}
+.module{background:#fff;border:1px solid var(--line);margin-top:22px}
+.module .pane{padding:clamp(22px,4vw,44px);min-height:0}
+.module .pane h3{font-size:clamp(34px,4.4vw,52px)}
+.module .nav2{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.module .nav2 button{all:unset;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:11px 24px;font-size:13px}
+.module .nav2 button.pri{background:var(--wine);border-color:var(--wine);color:#fff}
+.module .nav2 button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.module .nav2 button[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="top" aria-label="Seitennavigation">
  <a class="logo" href="#top">Communicated by <em>L</em></a>
- <div><a href="#start">Von vorn</a><a href="#einrichtung">Kurs</a><a href="#steckbrief">Steckbrief</a><a href="#command-center">Command Center</a><a href="#inhalt">Inhalt</a></div>
+ <div><a href="#start">Von vorn</a><a href="#einrichtung">Kurs</a><a href="#steckbrief">Steckbrief</a><a href="#command-center">Command Center</a><a href="#inhalt">Inhalt</a><a href="#zusatz">Zusatz</a></div>
 </nav>
-<header class="hero" id="top">
- <h1>Dein Claude,<br><em>mit deiner Stimme.</em></h1>
- <p class="lead">Ein Claude-Code-Setup für Leute in der Kommunikation und im Marketing. Claude fragt dich beim ersten Start Schritt für Schritt nach deinem Business, deinem Ton und deinen Regeln und schreibt danach so, dass es nach dir klingt.</p>
- <div class="btns"><a class="btn" href="#einrichtung">Einrichtung ansehen</a><a class="btn ghost" href="#command-center">Command Center ansehen</a><span class="hand">your voice, but louder</span></div>
-</header>
+<header class="hero collage-wrap" id="top">
+ <div class="collage">
+  <h1>Dein Claude schreibt <em>wie du.<svg viewBox="0 0 330 150" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M300 30 C 250 4, 120 0, 50 28 C 6 48, 10 112, 90 128 C 170 144, 300 126, 318 80 C 328 48, 292 20, 230 14" stroke="#701A35" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></em></h1>
+  <p class="lead">Ein Claude-Code-Setup für Kommunikation und Marketing. Claude fragt nach deiner Marke, deinem Ton und deinen Regeln und schreibt danach so, dass es nach dir klingt.</p>
+  <div class="btns"><a class="btn" href="#einrichtung">Kurs ansehen</a><a class="btn ghost" href="#command-center">Command Center</a></div>
+  <span class="hand">your voice, but louder</span>
+  <div class="cc-card"><span class="tape"></span><p class="k">STECKBRIEF</p><h3>Beispiel-Bäckerei</h3><dl style="margin:0">
+   <dt>7 · Ton in drei Wörtern</dt><dd>warm, direkt, mit Mehl an den Händen</dd>
+   <dt>9 · Nie benutzt</dt><dd>«Backkunst», «Genussmomente»</dd>
+   <dt>15 · Die KI darf nie</dt><dd>Preise erfinden</dd></dl>
+   <div class="sw" role="img" aria-label="Fünf Farbfelder"><i style="background:#8a5a34"></i><i style="background:#f6f1e8"></i><i style="background:#b23a2a"></i><i style="background:#e4d3b8"></i><i style="background:#2a2420"></i></div></div>
+  <div class="reel"><small>Hook</small><q>«Das Brot, das wir um 4 Uhr anschneiden.»</q><span>Reel · 18 Sek. · Beispiel, erfunden</span></div>
+  <div class="sticker"><b>15</b><span>Fragen</span></div>
+  <div class="chips"><span>@kommunikationsstrategie</span><span>@redaktion</span><span>@trends</span><span>@video-berater</span></div>
+ </div>
+</header></header>
 </div>
 
 <section id="start"><div class="wrap">
@@ -179,10 +260,11 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
   <label><input type="checkbox" id="z-rc"><span><b>Remote Control</b><i>Du willst unterwegs vom Handy Aufträge geben, die auf deinem Rechner laufen. Weglassen, wenn du immer am Rechner arbeitest.</i></span></label>
  </fieldset>
  <p class="small" id="zsum" aria-live="polite"></p>
- <div class="stepper" id="stepper">
-  <ul class="steps" role="tablist" aria-label="Kursmodule" id="steps"></ul>
-  <div id="panes"></div>
- </div>
+ <div class="journey" id="journey"><div class="in">
+  <svg class="route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 62 C 90 36, 170 36, 230 62 S 360 88, 440 62 S 570 36, 650 62 S 790 88, 860 62 S 960 40, 985 62"/></svg>
+  <ol class="stations" id="steps" role="tablist" aria-label="Kursmodule"></ol></div></div>
+ <div class="module" id="panes"></div>
+</div>
 </div></section>
 
 <section id="steckbrief"><div class="wrap">
@@ -238,6 +320,13 @@ claude
 <span>/kurs</span></pre>
 </div></section>
 
+<section class="zusatz" id="zusatz"><div class="wrap">
+ <div><span class="tag">ZUSATZ</span><h2>Auch fürs Studium und die Arbeit im Team.</h2>
+ <p style="margin-top:14px;color:var(--mute)">Ein zweites Setup mit Notion-Dashboard, vier Routinen und persönlicher Assistentin. Eigene Seite, eigenes Repo: «Claude-Setup für Organisation».</p>
+ <p><a href="#zusatz"><b>Zum Zusatz →</b></a></p></div>
+ <div class="mini" aria-label="Beispiel Dashboard"><h3>Dashboard Studium</h3><div class="row"><i></i>Essay Medienrecht abgeben · Fr</div><div class="row late"><i></i>Kapitel 3 lesen · überfällig</div><div class="row"><i></i>Prüfung anmelden · 20.12.</div><p class="small" style="margin:10px 0 0">Beispiel, erfunden</p></div>
+</div></section>
+
 <section class="brand" id="von"><div class="wrap">
  <span class="hand">von Lara</span>
  <h2>Von Communicated by L.</h2>
@@ -254,7 +343,7 @@ const M=[
  ["Marke und Steckbrief","15 Fragen in drei Blöcken, vorgefüllt aus Website und Profilen.",["<code>/brandbook &lt;Marke&gt;</code>","Block für Block beantworten, Vorbefüllung korrigieren","Steckbrief und Stil-Agent prüfen"],"Was verhindert Sätze, die die Marke nie sagen würde?","«Was die KI nie tun darf» und die Liste verbotener Wörter im Steckbrief.",null],
  ["Arbeitsweise","Regeln, vier Hooks, Vault, Korrekturen.",["Kleinen Auftrag geben, etwas korrigieren","<code>/fehler-merken</code>","Neuen Auftrag geben: die Regel gilt"],"Wo landet eine Korrektur?","In schreibregeln.md, ueber-mich.md oder im Steckbrief; Claude nennt die Stelle.",null],
  ["Skills","Vier eigene und acht öffentliche Skills, jeweils mit Beispielauftrag.",["<code>./skills-installieren.sh --liste</code>, dann ohne Option","INSTALLIERT.txt prüfen","Je Gruppe einen Beispielauftrag geben"],"Warum liegen öffentliche Skills nicht im Repo?","Sie gehören anderen, behalten ihre Lizenz und werden aktuell aus der Quelle geholt.",null],
- ["Agenten und Befehle","Elf Agenten und neun Befehle, wer wofür.",["Strategiefrage stellen","Reel-Link schicken","Namensfrage stellen und beobachten, wer antwortet"],"Wann handelt die Assistentin?","Mails senden, Termine zusagen, Löschen und Teilen nur nach deinem Okay.",null],
+ ["Agenten und Befehle","Zwölf Agenten und zehn Befehle, wer wofür.",["Strategiefrage stellen","Reel-Link schicken","Namensfrage stellen und beobachten, wer antwortet"],"Welcher Agent nimmt Links zu Reels und TikToks entgegen?","Die social-sekretaerin: sie legt Videos in Inspo ab, Beobachtungen in Signale und Wissen als Themennotiz.",null],
  ["Social Media","Team und Command Center.",["Kompass füllen, Inspo ablegen","<code>/trendrunde</code>, Monatsplan über redaktion","Command Center starten: <code>python3 command-center/server.py</code>"],"Wo liegen die Daten ohne App?","Als Markdown-Dateien in command-center/Daten/.","social"],
  ["Video","Berater, Schnitt, Effekte, Kosten.",["<code>/video</code>: echte Frage zum nächsten Video","Rohmaterial sichten, Rohschnitt, Text und Ton","Effekte wählt Claude selbst und nennt sie"],"Wann ein Generator statt HyperFrames?","Nur für Fotos, fotorealistische Szenen und Darstellende, die Code nicht liefert.","video"],
  ["Abschluss","Erster echter Auftrag, Pflege, Prüfliste.",["Echten Auftrag mit Marke geben","Korrigieren, Regel festhalten","Prüfliste abhaken"],"Was gehört dir beim Template-Update?","Marken/ und ueber-mich.md.",null]
@@ -262,23 +351,25 @@ const M=[
 const st=document.getElementById('steps'),pn=document.getElementById('panes');
 M.forEach((m,i)=>{
  const li=document.createElement('li');li.setAttribute('role','presentation');
- li.innerHTML=`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i==0}" tabindex="${i==0?0:-1}"><b>${i}</b><span>${m[0]}</span></button>`;st.appendChild(li);
+ li.innerHTML=`<span class="here">du bist hier</span><button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i==0}" tabindex="${i==0?0:-1}"><span class="dotwrap"><span class="dot">${i}</span></span><span class="lab">${m[0]}</span></button>`;st.appendChild(li);
  const p=document.createElement('div');p.className='pane';p.id='p'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t'+i);p.hidden=i!=0;
- p.innerHTML=`<h3>Modul ${i}: ${m[0]}</h3><p>${m[1]}</p><ol>${m[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="q"><b>Kontrollfrage:</b> ${m[3]}<br><button aria-expanded="false">Antwort zeigen</button><div class="a" hidden>${m[4]}</div></div>`;
+ p.innerHTML=`<h3>Modul ${i}: ${m[0]}</h3><p>${m[1]}</p><ol>${m[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="q"><b>Kontrollfrage:</b> ${m[3]}<br><button aria-expanded="false">Antwort zeigen</button><div class="a" hidden>${m[4]}</div></div><div class="nav2"><button class="prev" ${i==0?'hidden':''}>← ${i>0?M[i-1][0]:''}</button><button class="pri next" ${i==M.length-1?'hidden':''}>Weiter zu ${i<M.length-1?M[i+1][0]:''} →</button></div>`;
  pn.appendChild(p);
  const bt=p.querySelector('.q button'),an=p.querySelector('.a');
  bt.onclick=()=>{const o=an.hidden;an.hidden=!o;bt.setAttribute('aria-expanded',o);bt.textContent=o?'Antwort verbergen':'Antwort zeigen'};
+ p.querySelector('.prev').onclick=()=>sel(i-1);p.querySelector('.next').onclick=()=>sel(i+1);
 });
 const tabs=[...st.querySelectorAll('button')];
-function sel(i,f){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;document.getElementById('p'+k).hidden=k!=i});if(f)tabs[i].focus()}
+function sel(i,f){tabs.forEach((t,k)=>{const li=t.parentElement;li.classList.toggle('on',k==i);li.classList.toggle('done',k<i);t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;document.getElementById('p'+k).hidden=k!=i});if(f)tabs[i].focus()}
 tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length;if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%n,1)}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+n)%n,1)}}});
+sel(0);
 const Z={cc:'Command Center',no:'Notion',cap:'CapCut',rc:'Remote Control'};
 function upd(){
  const on=Object.keys(Z).filter(k=>document.getElementById('z-'+k).checked);
  const off=Object.keys(Z).filter(k=>!on.includes(k));
  document.getElementById('zsum').textContent=(on.length?'Gewählt: '+on.map(k=>Z[k]).join(', ')+'. ':'Nichts gewählt. ')+(off.length?'Nicht gewählt, bleibt ungenutzt: '+off.map(k=>Z[k]).join(', ')+'.':'');
  const cc=document.getElementById('z-cc').checked;
- tabs[7].querySelector('span').textContent=cc?'Social Media':'Social Media (ohne Command Center)';
+ tabs[7].querySelector('.lab').textContent=cc?'Social Media':'Social Media (ohne Command Center)';
 }
 Object.keys(Z).forEach(k=>document.getElementById('z-'+k).onchange=upd);upd();
 
