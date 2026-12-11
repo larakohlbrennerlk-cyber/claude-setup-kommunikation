@@ -48,9 +48,13 @@ section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
 table.conn th{font-family:var(--mono);font-size:13px;width:34%;line-height:1.4}
 table.conn th,table.conn td{padding:10px 14px 10px 0;font-size:13px}
 .small{font-size:12.5px;color:var(--mute)}
-.picks{border:1px solid var(--line);background:#fff;padding:14px 18px;margin:0 0 10px;display:flex;gap:10px 28px;flex-wrap:wrap}
+.picks{border:1px solid var(--line);background:#fff;padding:16px 18px;margin:0 0 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+@media(max-width:760px){.picks{grid-template-columns:1fr}}
 .picks legend{font-size:12px;color:var(--mute);padding:0 6px}
-.picks label{cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center}
+.picks label{cursor:pointer;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.picks label b{display:block;font-weight:500}
+.picks label i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.55}
+.picks input{margin-top:3px;flex:none}
 .picks input{accent-color:var(--wine);width:16px;height:16px}
 .q{border:1px solid var(--ink);margin-top:14px;padding:12px 16px;font-size:13.5px}
 .q button{all:unset;cursor:pointer;color:var(--wine);text-decoration:underline;text-underline-offset:4px;font-size:13px;margin-top:6px;display:inline-block}
@@ -169,10 +173,10 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
  <h2>Der Kurs, Modul für Modul.</h2>
  <p>Du tippst <code>/kurs</code>. Jedes Modul hat Erklärung, Aufgabe und Kontrollfrage; der Stand wird gemerkt. Wähle zuerst, welche Zusätze du willst; Claude trägt die Wahl ein und lässt Nicht-Gewähltes aus. Die Module sind eine Vorschau, keine Aufzeichnung.</p>
  <fieldset class="picks"><legend>Zusätze (Modul 2)</legend>
-  <label><input type="checkbox" id="z-cc" checked> Command Center</label>
-  <label><input type="checkbox" id="z-no"> Notion</label>
-  <label><input type="checkbox" id="z-cap"> CapCut</label>
-  <label><input type="checkbox" id="z-rc"> Remote Control</label>
+  <label><input type="checkbox" id="z-cc" checked><span><b>Command Center</b><i>Du betreust Social-Media-Kanäle und willst Ideen, Plan, Trends und Auswertung an einem Ort sehen. Weglassen, wenn du nur gelegentlich einen Beitrag schreibst.</i></span></label>
+  <label><input type="checkbox" id="z-no"><span><b>Notion</b><i>Dein Team oder deine Kundschaft arbeitet in Notion und Aufgaben mit Frist sollen dort liegen. Weglassen, wenn du allein arbeitest und der Vault reicht.</i></span></label>
+  <label><input type="checkbox" id="z-cap"><span><b>CapCut</b><i>Du schneidest Reels in CapCut und willst Draft, Untertitel und Sticker vorbereiten lassen. Weglassen, wenn du nicht oder anderswo schneidest.</i></span></label>
+  <label><input type="checkbox" id="z-rc"><span><b>Remote Control</b><i>Du willst unterwegs vom Handy Aufträge geben, die auf deinem Rechner laufen. Weglassen, wenn du immer am Rechner arbeitest.</i></span></label>
  </fieldset>
  <p class="small" id="zsum" aria-live="polite"></p>
  <div class="stepper" id="stepper">

@@ -16,15 +16,17 @@ Führe die Person durch die Einrichtung dieses Setups. Du bist dabei Begleiterin
 
 ## Schritte
 
+Bei jeder Auswahl steht in der Optionsbeschreibung der Use Case: wofür die Option gut ist und wann man sie weglassen kann.
+
 **Schritt 1: Person und Rolle (2 Minuten).** Frage nach Rolle (Inhouse-Kommunikation, Agentur, selbständig, Social-Media-Management, anderes), Organisation oder Business, Schreibweise (Schweizer «ss» oder deutsche «ß») und Anrede in Texten an andere. Schreibe die Antworten in die Abschnitte «Person und Rolle» und «Schreiben».
 
 **Schritt 2: Marken (3 Minuten).** Frage, für welche Marken Claude arbeiten soll: die eigene, der Arbeitgeber, Kundschaft. Eine Marke pro Zeile, mit Art. Lege für jede `Marken/<Marke>/` an (Name ohne Sonderzeichen, Wörter mit Bindestrich) und trage sie in die Markentabelle ein. Der Steckbrief folgt in Schritt 6.
 
 **Schritt 3: Bereiche wählen (1 Minute).** Mehrfachauswahl:
-- Kommunikationsstrategie (Pitches, Konzepte, Kanal- und Themenstrategien)
-- Social Media mit Command Center (Plan, Inspo, Trends, Auswertung)
-- Video (Berater, Schnitt, Effekte)
-- Persönliche Assistentin (Mails, Termine, Ablage)
+- Kommunikationsstrategie. Use Case: Pitch oder Angebot für Kundschaft, Kommunikationskonzept, Kanal- und Themenstrategie. Weglassen, wenn du nur ausführst und nicht konzipierst.
+- Social Media mit Command Center. Use Case: Monatsplan, Inspo sammeln, Trends, Auswertung für einen oder mehrere Kanäle. Weglassen, wenn du kaum Social Media machst.
+- Video. Use Case: Reels und TikToks schneiden, Effekte, Untertitel, Werkzeug- und Kostenberatung. Weglassen, wenn du keine Videos machst.
+- Persönliche Assistentin. Use Case: Mails vorbereiten, Termine, alles Unsortierte ablegen, Wochenüberblick. Weglassen, wenn du das lieber selbst machst.
 
 Trage die Wahl in `ueber-mich.md` ein. Frage bei der Assistentin nach dem Namen, den sie tragen soll. Lege nur die Ordner an, die zur Wahl passen: `Arbeit/Projekte/`, `Wissen/Kommunikation/` (Strategie), `Wissen/Social-Media/` (Social), `Wissen/Video/` (Video), `00-Eingang/` immer. Nicht gewählte Agenten bleiben im Repo liegen und werden nicht benutzt.
 
