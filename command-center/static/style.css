@@ -66,7 +66,7 @@ h2{font-size:13px;font-family:var(--mono);letter-spacing:.06em;text-transform:up
 .filters button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
 .masonry{columns:4 220px;column-gap:14px}
 .tile{break-inside:avoid;margin:0 0 14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);overflow:hidden;display:block;text-decoration:none;transition:transform .18s cubic-bezier(.2,.7,.2,1),border-color .18s ease}
-.tile:hover{transform:translateY(-2px);border-color:var(--mute)}
+@media (hover:hover) and (pointer:fine){.tile:hover{transform:translateY(-2px);border-color:var(--mute)}}
 .tile:active{transform:scale(.99)}
 .tile img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;background:var(--line)}
 .tile .noimg{aspect-ratio:16/6;display:flex;align-items:flex-end;padding:10px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--mute);background:linear-gradient(160deg,var(--line),transparent 80%)}
@@ -315,3 +315,13 @@ body{background:var(--bg);font-size:14px}
 .nextpost{border-left:1px solid var(--line)}
 button.primary,.btn-primary,.eform button[type="submit"]{background:var(--accent);color:#fff;border-color:var(--accent);border-radius:999px}
 @media (max-width:860px){.rail{background:transparent}.wordmark{white-space:nowrap}}
+
+/* Bewegung: Ansicht kommt von unten, Karten folgen gestaffelt, Druck gibt nach (Vorbereitung), Ende ohne Hängen */
+@keyframes cc-hoch{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app>*{animation:cc-hoch .28s cubic-bezier(.23,1,.32,1) backwards}
+#app>:nth-child(2){animation-delay:30ms}#app>:nth-child(3){animation-delay:60ms}#app>:nth-child(n+4){animation-delay:90ms}
+.masonry>*,.grid3>*{animation:cc-hoch .3s cubic-bezier(.23,1,.32,1) backwards}
+.masonry>:nth-child(2),.grid3>:nth-child(2){animation-delay:40ms}.masonry>:nth-child(3),.grid3>:nth-child(3){animation-delay:80ms}
+.masonry>:nth-child(4),.grid3>:nth-child(4){animation-delay:120ms}.masonry>:nth-child(n+5),.grid3>:nth-child(n+5){animation-delay:160ms}
+.cell,.views a,.brands button,.filters button{transition:transform .14s cubic-bezier(.23,1,.32,1),background-color .15s,border-color .15s,color .15s}
+.cell:active,.brands button:active,.filters button:active{transform:scale(.97)}

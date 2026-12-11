@@ -112,9 +112,25 @@ td code{font-size:12.5px;color:var(--wine)}
 .brand p{max-width:56ch}
 footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){
- .pane{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+ .pane{animation:in .3s cubic-bezier(.23,1,.32,1)}
  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ /* Kursschritt: Karte kommt zuerst, der Inhalt folgt gestaffelt (30-50 ms), die Handschrift wird gezeichnet, die Nummer schwingt kurz nach */
+ @keyframes zeichnen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+ @keyframes nachschwingen{from{transform:scale(.7)}to{transform:scale(1)}}
+ .flow .step:not([hidden]) article{animation:in .3s cubic-bezier(.23,1,.32,1) backwards}
+ .flow .step:not([hidden]) .body>*{animation:in .3s cubic-bezier(.23,1,.32,1) backwards}
+ .flow .step:not([hidden]) .body>:nth-child(2){animation-delay:40ms}
+ .flow .step:not([hidden]) .body>:nth-child(3){animation-delay:80ms}
+ .flow .step:not([hidden]) .body>:nth-child(4){animation-delay:120ms}
+ .flow .step:not([hidden]) .body>:nth-child(n+5){animation-delay:160ms}
+ .flow .step:not([hidden]) .num{animation:nachschwingen .34s cubic-bezier(.34,1.56,.64,1) .05s backwards}
+ .flow .step:not([hidden]) .why span{animation:zeichnen .5s cubic-bezier(.23,1,.32,1) .25s backwards}
+ .stepbar a.on{animation:nachschwingen .26s cubic-bezier(.34,1.56,.64,1)}
 }
+.stepbar a{transition:background-color .2s,color .2s,border-color .2s,transform .14s cubic-bezier(.23,1,.32,1)}
+.stepbar a:active,.nav2 button:active,.btn:active{transform:scale(.97)}
+.nav2 button{transition:transform .14s cubic-bezier(.23,1,.32,1),background-color .2s}
+.btn{transition:background .2s,color .2s,transform .14s cubic-bezier(.23,1,.32,1)}
 
 /* ===== E: Collage-Hero ===== */
 .collage{position:relative;height:720px;margin-bottom:8px}
@@ -181,7 +197,7 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 .stations button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:0 4px 8px}
 .stations button:focus-visible .dot{outline:2px solid var(--wine);outline-offset:3px}
 .dotwrap{height:64px;display:flex;align-items:center;justify-content:center;margin-top:28px}
-.dot{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:grid;place-content:center;font-family:var(--serif);font-size:22px;transition:all .25s cubic-bezier(.2,.7,.2,1)}
+.dot{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:grid;place-content:center;font-family:var(--serif);font-size:22px;transition:width .25s cubic-bezier(.23,1,.32,1),height .25s cubic-bezier(.23,1,.32,1),background-color .2s,border-color .2s,color .2s,font-size .25s cubic-bezier(.23,1,.32,1)}
 .stations li.done .dot{background:var(--ink);color:#fff}
 .stations li.on .dot{width:64px;height:64px;background:var(--wine);border-color:var(--wine);color:#fff;font-size:32px}
 .stations .lab{display:block;font-size:12px;margin-top:10px;line-height:1.35}
