@@ -11,7 +11,7 @@ Ein Team aus Assistenten: `redaktion` leitet, `trends` sucht, was läuft, `redak
 ## Aufgabe
 
 1. **Richtung.** Sag in zwei Sätzen, wohin die Marke will. Nur du änderst die Richtung.
-2. **Inspiration ablegen.** Schick einen Reel- oder TikTok-Link. Claude legt ihn mit Nachbau-Skizze ab.
+2. **Inspiration ablegen.** Schick den Reel- oder TikTok-Link einfach in den Chat, ohne weitere Erklärung. Claude schaut das Video an, zerlegt es und legt es mit Nachbau-Skizze ab.
 3. **Trendrunde.** `/trendrunde <Marke>` monatlich, `/signalrunde` wöchentlich.
 4. **Monatsplan.** `redaktion` fragt nach, recherchiert und empfiehlt mit Begründung.
 5. **Auswertung.** Nach dem Posten legst du Zahlen ab; `auswertung` hält fest, welche Hooks und Formate funktionieren.
