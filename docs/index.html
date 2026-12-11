@@ -197,19 +197,37 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 .module .nav2 button.pri{background:var(--wine);border-color:var(--wine);color:#fff}
 .module .nav2 button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .module .nav2 button[hidden]{display:none}
+
+/* Kurs als durchgehender Weg */
+.lead2{max-width:62ch;margin:14px 0 0}
+.flow{list-style:none;margin:48px 0 0;padding:0;max-width:880px}
+.flow .step{display:block}
+.flow article{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 24px;background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+.flow .num{width:56px;height:56px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:400 30px/1 var(--serif)}
+.flow h3{font-size:clamp(28px,4vw,38px);margin:0 0 6px}
+.flow .what{margin:0 0 16px}
+.flow .why{border-left:2px solid var(--wine);padding:4px 0 4px 16px;margin:0 0 16px;font-size:14px}
+.flow .why span{display:block;font-family:var(--hand);font-size:26px;line-height:1;color:var(--wine);margin-bottom:4px}
+.flow ol{margin:0;padding-left:20px;font-size:13.5px}
+.flow ol li{margin-bottom:6px}
+.flow .extra{margin-top:22px}
+.flow .extra .shots{margin-top:0}
+.flow .extra .picks{margin-top:0}
+.flow .arrow{display:flex;justify-content:flex-start;padding-left:16px;height:90px}
+@media (max-width:640px){.flow article{grid-template-columns:1fr}.flow .num{margin-bottom:14px}.flow .arrow{padding-left:8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="top" aria-label="Seitennavigation">
  <a class="logo" href="#top">Communicated by <em>L</em></a>
- <div><a href="#einrichtung">Kurs</a><a href="#steckbrief">Steckbrief</a><a href="#command-center">Übersicht</a><a href="#von">Von L</a></div>
+ <div><a href="#kurs">Kurs</a><a href="#von">Von L</a></div>
 </nav>
 <header class="hero collage-wrap" id="top">
  <div class="collage">
   <h1>Dein Claude schreibt <em>wie du.<svg viewBox="0 0 330 150" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M300 30 C 250 4, 120 0, 50 28 C 6 48, 10 112, 90 128 C 170 144, 300 126, 318 80 C 328 48, 292 20, 230 14" stroke="#701A35" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></em></h1>
   <p class="lead">Ein Kurs in Claude für Kommunikationsberatung und Marketing: Strategie, Konzept, Social Media und Video. Du schreibst «Starte den Kurs», Claude führt dich Schritt für Schritt durch, fragt nach Marke, Ton und Regeln und arbeitet danach so, wie ihr klingt.</p>
-  <div class="btns"><a class="btn" href="#einrichtung">Kurs durchgehen</a><a class="btn ghost" href="#steckbrief">Steckbrief ansehen</a></div>
+  <div class="btns"><a class="btn" href="#kurs">Kurs durchgehen</a></div>
   <span class="hand">your voice, but louder</span>
   <div class="cc-card"><span class="tape"></span><p class="k">STECKBRIEF</p><h3>Beispiel-Bäckerei</h3><dl style="margin:0">
    <dt>7 · Ton in drei Wörtern</dt><dd>warm, direkt, mit Mehl an den Händen</dd>
@@ -224,30 +242,11 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 </div>
 
 
-<section id="einrichtung"><div class="wrap">
+<section id="kurs"><div class="wrap">
  <h2>Der Kurs, Schritt für Schritt.</h2>
- <p>Du öffnest Claude und schreibst «Starte den Kurs». Jeder Schritt erklärt, was du bekommst, gibt dir einen kleinen Auftrag und stellt eine Frage zum Prüfen. Claude merkt sich, wo du bist. Die Schritte unten sind eine Vorschau mit erfundenen Beispielen.</p>
- <fieldset class="picks"><legend>Optional: was willst du dazunehmen?</legend>
-  <label><input type="checkbox" id="z-cc" checked><span><b>Command Center</b><i>Du betreust Social-Media-Kanäle und willst Ideen, Plan, Trends und Auswertung an einem Ort sehen. Weglassen, wenn du nur gelegentlich einen Beitrag schreibst.</i></span></label>
-  <label><input type="checkbox" id="z-cap"><span><b>CapCut</b><i>Du schneidest Reels in CapCut und willst Draft, Untertitel und Sticker vorbereiten lassen. Wer dabei vom Handy aus Aufträge geben will, richtet dafür Remote Control ein. Weglassen, wenn du nicht oder anderswo schneidest.</i></span></label>
- </fieldset>
- <p class="small" id="zsum" aria-live="polite"></p>
- <div class="journey" id="journey"><div class="in">
-  <svg class="route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 62 C 90 36, 170 36, 230 62 S 360 88, 440 62 S 570 36, 650 62 S 790 88, 860 62 S 960 40, 985 62"/></svg>
-  <ol class="stations" id="steps" role="tablist" aria-label="Kursschritte"></ol></div></div>
- <div class="module" id="panes"></div>
-</div>
-</div></section>
-
-<section id="steckbrief"><div class="wrap">
- <div class="split">
-  <div>
-   <h2>Der Steckbrief ist die Basis.</h2>
-   <p>15 Fragen in drei Blöcken: dein Business, dein Ton, dein Look und deine Regeln. Aus den Antworten entstehen eine Datei pro Marke und ein eigener Stil-Agent, den die anderen Agenten benutzen. So bleiben Marken getrennt, auch wenn du mehrere betreust.</p>
-   <p>Die Vorlage stammt aus dem Business-Steckbrief von Communicated by L. Claude füllt vor, was auf Website und Profilen steht, markiert die Quelle und erfindet nichts.</p>
-  </div>
-  <div>
-   <div class="sheet"><span class="tag">Beispiel, erfunden</span>
+ <p class="lead2">Du öffnest Claude und schreibst «Starte den Kurs». Claude führt dich durch alle neun Schritte. Bei jedem steht, warum du ihn brauchst, was du tust und woran du merkst, dass es sitzt. Beispiele auf dieser Seite sind erfunden.</p>
+ <ol class="flow" id="flow"></ol>
+ <template id="x-marke"><div class="sheet"><span class="tag">Beispiel, erfunden</span>
     <dl>
      <dt>Marke</dt><dd class="big">Beispiel-Bäckerei</dd>
      <dt>1 · Was machst du, für wen?</dt><dd>Quartierbäckerei mit eigenem Sauerteig. Kundschaft: Stammpublikum aus dem Quartier, dazu Leute, die am Wochenende Brot und Zopf holen.</dd>
@@ -257,23 +256,19 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
      <dd><div class="sw" role="img" aria-label="Fünf Farbfelder: Krustenbraun, Mehlweiss, Ofenrot, Teigbeige, Kohle"><i style="background:#8a5a34"></i><i style="background:#f6f1e8"></i><i style="background:#b23a2a"></i><i style="background:#e4d3b8"></i><i style="background:#2a2420"></i></div></dd>
      <dt>15 · Was die KI nie tun darf</dt><dd>Preise erfinden. Menschen im Team ohne Freigabe nennen. Ausrufezeichen-Ketten.</dd>
     </dl>
-   </div>
-  </div>
- </div>
-</div></section>
-
-<section id="command-center"><div class="wrap">
- <h2>Übersicht für Social Media.</h2>
- <p>Wer Social Media betreut, sieht Ideen, Plan, Trends und Auswertung an einem Ort. Die Agenten tragen ein, was du ihnen schickst, und du ziehst Karten durch den Ablauf. Die Bilder zeigen die Beispielmarke.</p>
- <div class="shots">
+   </div></template>
+ <template id="x-social"><div class="shots">
   <figure class="wide"><img src="vorschau/command-center-heute.png" width="1440" height="900" loading="lazy" alt="Command Center, Ansicht Heute: Wochenleiste, Richtung der Marke, nächster Beitrag und Kompass"><figcaption>Heute: die Woche, die Richtung der Marke, der nächste Beitrag.</figcaption></figure>
   <figure><img src="vorschau/command-center-board.png" width="1440" height="900" loading="lazy" alt="Command Center, Board mit Spalten Inspo, Idee, Geplant, In Bearbeitung, Fertig, Gepostet"><figcaption>Board: Karten per Drag and Drop durch den Ablauf ziehen.</figcaption></figure>
   <figure><img src="vorschau/command-center-inspo.png" width="1440" height="900" loading="lazy" alt="Command Center, Inspo-Sammlung"><figcaption>Inspo: Videos und Ideen mit Nachbau-Skizze.</figcaption></figure>
   <figure class="wide"><img src="vorschau/command-center-trends.png" width="1440" height="900" loading="lazy" alt="Command Center, Trends mit Momentum"><figcaption>Trends: Gruppen aus Signalen, mit Momentum.</figcaption></figure>
- </div>
+ </div></template>
+ <template id="x-werkzeuge"><fieldset class="picks"><legend>Optional: was willst du dazunehmen?</legend>
+  <label><input type="checkbox" id="z-cc" checked><span><b>Command Center</b><i>Du betreust Social-Media-Kanäle und willst Ideen, Plan, Trends und Auswertung an einem Ort sehen. Weglassen, wenn du nur gelegentlich einen Beitrag schreibst.</i></span></label>
+  <label><input type="checkbox" id="z-cap"><span><b>CapCut</b><i>Du schneidest Reels in CapCut und willst Draft, Untertitel und Sticker vorbereiten lassen. Wer dabei vom Handy aus Aufträge geben will, richtet dafür Remote Control ein. Weglassen, wenn du nicht oder anderswo schneidest.</i></span></label>
+ </fieldset>
+ <p class="small" id="zsum" aria-live="polite"></p></template>
 </div></section>
-
-
 
 <section class="brand" id="von"><div class="wrap">
  <span class="hand">von Lara</span>
@@ -285,41 +280,34 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 
 <script>
 const M=[
- ["Los geht's","Du bekommst einen Assistenten, der Kommunikation so schreibt, wie deine Marke klingt.",["In Claude «Starte den Kurs» schreiben","Fragen beantworten, meist durch Anklicken","Jederzeit «weiter», «noch mal» oder «Pause» sagen; Claude merkt sich den Stand"],"Was passiert, wenn ich eine Pause mache?","Claude merkt sich, bei welchem Schritt du warst, und macht dort weiter.",null],
- ["Deine Marke","15 Fragen in drei Blöcken: Business, Ton, Look und Regeln.",["Claude liest Website und Profile und füllt vor, was dort steht","Du korrigierst, was nicht stimmt","Du legst fest, was Claude nie schreiben darf"],"Was verhindert Sätze, die die Marke nie sagen würde?","Die Liste verbotener Wörter und der Punkt «Was die KI nie tun darf» im Steckbrief.",null],
- ["Wie Claude für dich arbeitet","Claude merkt sich Regeln, Korrekturen und Wissen, damit du nichts zweimal erklären musst.",["Kleinen Auftrag geben, zum Beispiel eine Mail","Etwas korrigieren: «Nie wieder Ausrufezeichen»","Neuen Auftrag geben: die Regel gilt jetzt"],"Wo landet eine Korrektur?","In den Regeln oder im Steckbrief. Claude sagt dir, wo.",null],
- ["Strategie und Pitches","Der Strategie-Assistent leitet Ziele aus der Organisation ab und baut daraus Konzept, Botschaften und Kanäle.",["Auftrag geben: «Schreib mir eine Strategie für …»","Claude fragt in Runden nach, bis ihr dasselbe Bild habt","Entwurf prüfen: Ziele, Zielgruppen, Botschaften, Kanäle, Controlling"],"Wann schreibt Claude sofort, wann fragt es nach?","Bei einer offenen Idee fragt es zuerst. Geschrieben wird erst nach deinem Okay.",null],
- ["Social Media","Ein Team aus Assistenten: Planung, Trends, Auswertung und eine Sekretärin, die ablegt, was du schickst.",["Einen Reel-Link schicken: Claude legt ihn als Inspiration ab und skizziert den Nachbau","Eine Trendrunde für die Marke starten","Einen Monatsplan mit Hooks und Begründung bekommen"],"Wie prüft Claude einen Hook?","Gegen belegte Mechanismen: Überraschung, Gegensatz, Ich-Perspektive, direkte Ansprache, letztes Wort. Ein Satz, der nur beschreibt, was man sieht, ist kein Hook.","social"],
- ["Video","Ein Berater für Werkzeug, Ablauf und Kosten, dazu Schnitt mit Titeln, Untertiteln und Effekten.",["Eine echte Frage zum nächsten Video stellen","Rohmaterial sichten und einen Rohschnitt bekommen","Effekte wählt Claude selbst und sagt, wo und warum"],"Wann ein Generator statt Code?","Nur für Fotos, fotorealistische Szenen und Darstellende, die man weder zeichnen noch filmen kann.","video"],
- ["Wissen sammeln","Videos, Podcasts und Meetings werden zu Notizen, die Claude später selbst wiederfindet.",["Einen Link zu einem Video oder Podcast schicken","Die Kernaussagen mit Bezug zu deiner Marke lesen","Ein Meeting als kurze Notiz festhalten"],"Wozu die Notizen?","Claude zieht sie bei späteren Aufträgen von selbst heran und nennt, welche.",null],
- ["Werkzeuge, optional","Du brauchst keines davon, um den Kurs abzuschliessen. Jedes macht etwas Bestimmtes besser.",["<b>Higgsfield:</b> Bilder und Clips, die du weder zeichnen noch filmen kannst, zum Beispiel ein Produktfoto ohne Shooting. Kostet Credits.","<b>ElevenLabs:</b> Voiceover, Geräusche und Musik, wenn du nicht selbst sprichst.","<b>vidIQ:</b> Reels und Trends anderer ansehen und zerlegen.","<b>Firecrawl und Consensus:</b> Webseiten lesen, Studien finden.","<b>HyperFrames:</b> Titel, Untertitel, Zahlen und Grafik als Video, ohne Kosten pro Clip."],"Was geht ohne diese Werkzeuge?","Strategie, Texte, Planung und Schnitt mit Titeln und Grafik. Es fehlen nur generierte Bilder, Stimme und Trenddaten.",null],
- ["Dein erster Auftrag","Jetzt arbeitest du mit deiner Marke an etwas Echtem.",["Einen echten Auftrag geben","Korrigieren, Claude hält die Regel fest","Prüfliste durchgehen: Steckbrief, Regeln, ein Text, ein Plan"],"Was gehört dir, wenn es Updates gibt?","Deine Marken und Angaben. Neue Assistenten und Effekte kommen dazu, ohne sie zu überschreiben.",null]
+ ["Los geht's","Du bekommst einen Assistenten, der Kommunikation so schreibt, wie deine Marke klingt.","Damit du weisst, was dich erwartet. Ab hier musst du nichts mehr zweimal erklären.",["In Claude «Starte den Kurs» schreiben","Fragen beantworten, meist durch Anklicken","Jederzeit «weiter», «noch mal» oder «Pause» sagen; Claude merkt sich den Stand"],"Was passiert, wenn ich eine Pause mache?","Claude merkt sich, bei welchem Schritt du warst, und macht dort weiter.",null],
+ ["Deine Marke","15 Fragen in drei Blöcken: Business, Ton, Look und Regeln. Daraus entsteht der Steckbrief, die Grundlage für alles, was Claude schreibt.","Ohne Steckbrief schreibt Claude allgemein. Mit ihm klingt jeder Text nach deiner Marke, und es steht nichts darin, was sie nie sagen würde.",["Claude liest Website und Profile und füllt vor, was dort steht","Du korrigierst, was nicht stimmt","Du legst fest, was Claude nie schreiben darf"],"Was verhindert Sätze, die die Marke nie sagen würde?","Die Liste verbotener Wörter und der Punkt «Was die KI nie tun darf» im Steckbrief.","x-marke"],
+ ["Wie Claude für dich arbeitet","Claude merkt sich Regeln, Korrekturen und Wissen.","Eine Vorliebe erklärst du einmal. Danach gilt sie in jedem Auftrag, auch Wochen später.",["Kleinen Auftrag geben, zum Beispiel eine Mail","Etwas korrigieren: «Nie wieder Ausrufezeichen»","Neuen Auftrag geben: die Regel gilt jetzt"],"Wo landet eine Korrektur?","In den Regeln oder im Steckbrief. Claude sagt dir, wo.",null],
+ ["Strategie und Pitches","Der Strategie-Assistent leitet Ziele aus der Organisation ab und baut daraus Konzept, Botschaften und Kanäle.","Eine Strategie legt fest, was ihr erreichen wollt und für wen. Das spart Abstimmungsrunden, weil alle am selben Papier arbeiten.",["Auftrag geben: «Schreib mir eine Strategie für …»","Claude fragt in Runden nach, bis ihr dasselbe Bild habt","Entwurf prüfen: Ziele, Zielgruppen, Botschaften, Kanäle, Controlling"],"Wann schreibt Claude sofort, wann fragt es nach?","Bei einer offenen Idee fragt es zuerst. Geschrieben wird erst nach deinem Okay.",null],
+ ["Social Media","Ein Team aus Assistenten: Planung, Trends, Auswertung und eine Sekretärin, die ablegt, was du schickst. Dazu eine Übersicht (Command Center) für Ideen, Plan und Trends.","Social Media lebt von Wiederholung: Ideen sammeln, planen, auswerten. Das Team nimmt dir Ablage und Recherche ab. Dieser Schritt entfällt, wenn du kein Social Media betreust.",["Einen Reel-Link schicken: Claude legt ihn als Inspiration ab und skizziert den Nachbau","Eine Trendrunde für die Marke starten","Einen Monatsplan mit Hooks und Begründung bekommen"],"Wie prüft Claude einen Hook?","Gegen belegte Mechanismen: Überraschung, Gegensatz, Ich-Perspektive, direkte Ansprache, letztes Wort. Ein Satz, der nur beschreibt, was man sieht, ist kein Hook.","x-social"],
+ ["Video","Ein Berater für Werkzeug, Ablauf und Kosten, dazu Schnitt mit Titeln, Untertiteln und Effekten.","Video kostet Zeit und oft Geld. Der Berater nennt das günstigste Werkzeug, das reicht, und Claude setzt die Effekte selbst. Dieser Schritt entfällt, wenn du kein Video machst.",["Eine echte Frage zum nächsten Video stellen","Rohmaterial sichten und einen Rohschnitt bekommen","Effekte wählt Claude selbst und sagt, wo und warum"],"Wann ein Generator statt Code?","Nur für Fotos, fotorealistische Szenen und Darstellende, die man weder zeichnen noch filmen kann.",null],
+ ["Wissen sammeln","Videos, Podcasts und Meetings werden zu Notizen, die Claude später selbst wiederfindet.","Was du einmal gesehen oder gehört hast, steht beim nächsten Auftrag zur Verfügung, ohne dass du es wieder suchst.",["Einen Link zu einem Video oder Podcast schicken","Die Kernaussagen mit Bezug zu deiner Marke lesen","Ein Meeting als kurze Notiz festhalten"],"Wozu die Notizen?","Claude zieht sie bei späteren Aufträgen von selbst heran und nennt, welche.",null],
+ ["Werkzeuge, optional","Du brauchst keines davon, um den Kurs abzuschliessen. Jedes macht etwas Bestimmtes besser.","Damit du nur einrichtest und bezahlst, wofür du einen Einsatz hast.",["<b>Higgsfield:</b> Bilder und Clips, die du weder zeichnen noch filmen kannst, zum Beispiel ein Produktfoto ohne Shooting. Kostet Credits.","<b>ElevenLabs:</b> Voiceover, Geräusche und Musik, wenn du nicht selbst sprichst.","<b>HyperFrames:</b> Titel, Untertitel, Zahlen und Grafik als Video, ohne Kosten pro Clip.","<b>vidIQ:</b> Reels und Trends anderer ansehen und zerlegen.","<b>Firecrawl und Consensus:</b> Webseiten lesen, Studien finden."],"Was geht ohne diese Werkzeuge?","Strategie, Texte, Planung und Schnitt mit Titeln und Grafik. Es fehlen nur generierte Bilder, Stimme und Trenddaten.","x-werkzeuge"],
+ ["Dein erster Auftrag","Jetzt arbeitest du mit deiner Marke an etwas Echtem.","Erst an einem echten Auftrag siehst du, ob es zu deiner Arbeit passt.",["Einen echten Auftrag geben","Korrigieren, Claude hält die Regel fest","Prüfliste durchgehen: Steckbrief, Regeln, ein Text, ein Plan"],"Was gehört dir, wenn es Updates gibt?","Deine Marken und Angaben. Neue Assistenten und Effekte kommen dazu, ohne sie zu überschreiben.",null]
 ];
-const st=document.getElementById('steps'),pn=document.getElementById('panes');
+const flow=document.getElementById('flow');
+const ARROW='<svg viewBox="0 0 40 90" width="40" height="90" aria-hidden="true"><path d="M20 2 C 4 24, 36 46, 20 80" fill="none" stroke="#701A35" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/><path d="M11 68 L20 82 L30 69" fill="none" stroke="#701A35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 M.forEach((m,i)=>{
- const li=document.createElement('li');li.setAttribute('role','presentation');
- li.innerHTML=`<span class="here">du bist hier</span><button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i==0}" tabindex="${i==0?0:-1}"><span class="dotwrap"><span class="dot">${i}</span></span><span class="lab">${m[0]}</span></button>`;st.appendChild(li);
- const p=document.createElement('div');p.className='pane';p.id='p'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t'+i);p.hidden=i!=0;
- p.innerHTML=`<h3>Schritt ${i}: ${m[0]}</h3><p>${m[1]}</p><ol>${m[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="q"><b>Kontrollfrage:</b> ${m[3]}<br><button aria-expanded="false">Antwort zeigen</button><div class="a" hidden>${m[4]}</div></div><div class="nav2"><button class="prev" ${i==0?'hidden':''}>← ${i>0?M[i-1][0]:''}</button><button class="pri next" ${i==M.length-1?'hidden':''}>Weiter zu ${i<M.length-1?M[i+1][0]:''} →</button></div>`;
- pn.appendChild(p);
- const bt=p.querySelector('.q button'),an=p.querySelector('.a');
+ const li=document.createElement('li');li.className='step';
+ li.innerHTML=`<article><div class="num">${i}</div><div class="body"><h3>${m[0]}</h3><p class="what">${m[1]}</p><div class="why"><span>Warum du das brauchst</span>${m[2]}</div><ol>${m[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="extra"></div><div class="q"><b>Kontrollfrage:</b> ${m[4]}<br><button aria-expanded="false">Antwort zeigen</button><div class="a" hidden>${m[5]}</div></div></div></article>`+(i<M.length-1?`<div class="arrow">${ARROW}</div>`:'');
+ flow.appendChild(li);
+ if(m[6]){li.querySelector('.extra').appendChild(document.getElementById(m[6]).content.cloneNode(true))}
+ const bt=li.querySelector('.q button'),an=li.querySelector('.a');
  bt.onclick=()=>{const o=an.hidden;an.hidden=!o;bt.setAttribute('aria-expanded',o);bt.textContent=o?'Antwort verbergen':'Antwort zeigen'};
- p.querySelector('.prev').onclick=()=>sel(i-1);p.querySelector('.next').onclick=()=>sel(i+1);
 });
-const tabs=[...st.querySelectorAll('button')];
-function sel(i,f){tabs.forEach((t,k)=>{const li=t.parentElement;li.classList.toggle('on',k==i);li.classList.toggle('done',k<i);t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;document.getElementById('p'+k).hidden=k!=i});if(f)tabs[i].focus()}
-tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const n=tabs.length;if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%n,1)}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+n)%n,1)}}});
-sel(0);
 const Z={cc:'Command Center',cap:'CapCut'};
 function upd(){
+ const el=document.getElementById('zsum');if(!el)return;
  const on=Object.keys(Z).filter(k=>document.getElementById('z-'+k).checked);
  const off=Object.keys(Z).filter(k=>!on.includes(k));
- document.getElementById('zsum').textContent=(on.length?'Gewählt: '+on.map(k=>Z[k]).join(', ')+'. ':'Nichts gewählt. ')+(off.length?'Nicht gewählt, bleibt ungenutzt: '+off.map(k=>Z[k]).join(', ')+'.':'');
- const cc=document.getElementById('z-cc').checked;
- tabs[4].querySelector('.lab').textContent=cc?'Social Media':'Social Media (ohne Übersicht)';
+ el.textContent=(on.length?'Gewählt: '+on.map(k=>Z[k]).join(', ')+'. ':'Nichts gewählt. ')+(off.length?'Nicht gewählt, bleibt ungenutzt: '+off.map(k=>Z[k]).join(', ')+'.':'');
 }
 Object.keys(Z).forEach(k=>document.getElementById('z-'+k).onchange=upd);upd();
-
 </script>
 </body>
 </html>
