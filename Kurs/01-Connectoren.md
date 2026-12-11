@@ -23,22 +23,45 @@ Connectoren (MCP-Server) geben Claude Zugriff auf andere Programme. Das Setup l�
 
 Preise und Pläne ändern sich: sie stehen beim Anbieter, nicht hier.
 
-## Wann du welches Werkzeug brauchst
+## Wofür du welches Werkzeug brauchst
 
-Alles hier ist optional. Das Setup fragt nach dem Einsatz, nicht nach dem Werkzeug: Du beschreibst, was das Video oder der Text sagen soll, und `video-berater` nennt das günstigste Werkzeug, das reicht.
+Alles hier ist optional. Das Setup fragt nach dem Einsatz, nicht nach dem Werkzeug: Du beschreibst, was das Video oder der Text sagen soll, und `video-berater` nennt das günstigste Werkzeug, das reicht. Die Reihenfolge ist immer dieselbe: zuerst Code (kostet nichts pro Clip), dann Generatoren (kosten Credits) nur für das, was Code nicht kann.
 
-| Werkzeug | Du brauchst es, wenn … | Du brauchst es nicht, wenn … |
-|---|---|---|
-| HyperFrames | Titel, Untertitel, Übergänge, Zahlen oder Grafik als Video entstehen sollen. Erste Wahl, weil es nichts pro Clip kostet. | du nur gefilmtes Material ohne Einblendungen verwendest. |
-| Higgsfield | du Bilder oder Clips brauchst, die weder Code noch deine Kamera liefert: eine fotorealistische Szene, Darstellende, ein Produktfoto ohne Shooting. Jede Generierung kostet Credits, deshalb eine Variante pro Anlauf. | du selbst filmst oder fotografierst, oder das Gewünschte eine Grafik ist. |
-| ElevenLabs | ein Voiceover, Geräusche, Musik oder eine Transkription gebraucht wird. | du selbst sprichst und der Ton aus dem Material kommt. |
-| vidIQ | du Reels und TikToks anderer ansehen, zerlegen und nach Trends durchsuchen willst (`trends`, `social-sekretaerin`). | du keine Trendrecherche machst. |
-| Firecrawl | Claude Webseiten lesen soll, etwa für den Steckbrief oder Recherche. | du alle Texte selbst lieferst. |
-| Consensus | du Studien und den Forschungsstand zu einer Frage brauchst. | die Frage keine Studienlage hat. |
-| Notion | Team oder Kundschaft den Redaktionsplan in Notion erwartet. | der Plan im Command Center oder im Vault bleibt. |
-| CapCut | du dort schneidest und einen Draft vorbereiten lassen willst (kein MCP, Weg über `pycapcut`). | du mit HyperFrames und ffmpeg rendern lässt. |
+**HyperFrames** baut Bewegung aus Code (HTML, CSS, GSAP) und rendert sie als Video.
+- Beispiele: Titel und Lower Thirds, Untertitel Wort für Wort, Übergänge, hochzählende Zahlen, Diagramme, eine Zahl, die auf einem Klick aufleuchtet, Zahlenkarten im Erklärvideo.
+- Du brauchst es, sobald zu einem Video etwas eingeblendet oder animiert werden soll. Es ist die erste Wahl, weil ein Clip nichts kostet und sich beliebig oft ändern lässt.
+- Du brauchst es nicht, wenn du nur gefilmtes Material ohne Einblendungen zusammenfügst.
 
-Kosten und Pläne stehen beim Anbieter. Vor einer Generierung prüft Claude den Kontostand.
+**Higgsfield** erzeugt Bilder und Videoclips aus einer Beschreibung oder einem Referenzbild.
+- Beispiele: ein Produktfoto ohne Shooting, eine fotorealistische Szene, die du nicht filmen kannst (Ort, Wetter, Menschenmenge), eine Figur, die in mehreren Clips gleich aussieht, ein Bild für ein Moodboard oder einen Pitch, ein kurzer B-Roll-Clip als Überbrückung.
+- Du brauchst es, wenn Bild oder Clip weder aus Code (Grafik, Text, Bewegung) noch aus deiner Kamera kommen kann.
+- Du brauchst es nicht für Grafik, Schrift, Logos, Diagramme oder alles, was du selbst filmen oder fotografieren kannst. Jede Generierung kostet Credits, deshalb eine Variante pro Anlauf. Claude prüft vorher den Kontostand und sagt, was es kostet.
+
+**ElevenLabs** erzeugt und bearbeitet Ton.
+- Beispiele: ein Voiceover für ein Erklärvideo aus einem Skript, eine Stimme, die über mehrere Videos gleich bleibt, ein Geräusch zum Wort (Klick, Pop, Glocke), ein kurzes Musikbett, eine Transkription deiner Sprachaufnahme als Grundlage für Untertitel.
+- Du brauchst es, wenn du selbst nicht sprechen willst oder kannst oder wenn Ton fehlt.
+- Du brauchst es nicht, wenn du selbst sprichst und der Ton aus dem Material kommt.
+
+**vidIQ** sieht sich Reels, TikToks und YouTube-Videos an und zeigt, was gerade überdurchschnittlich läuft.
+- Beispiele: ein Reel eines Mitbewerbers zerlegen (Hook, Aufbau, Länge), Outlier in einer Branche finden, ein Trend-Sound suchen, die Zahlen deines eigenen Kanals auswerten.
+- Du brauchst es für `trends` und `social-sekretaerin`, also wenn du Social Media planst und Beispiele belegen willst.
+- Du brauchst es nicht, wenn du keine Social-Media-Kanäle betreust.
+
+**Firecrawl** liest Webseiten und durchsucht das Web.
+- Beispiele: die Website einer Kundin für den Marken-Steckbrief auslesen, Konkurrenz-Auftritte vergleichen, eine Quelle für eine Studie oder Statistik suchen.
+- Du brauchst es, wenn Claude Inhalte von Seiten holen soll, die du nicht selbst einfügen willst.
+
+**Consensus** durchsucht wissenschaftliche Studien.
+- Beispiele: «Was sagt die Forschung zu Kurzvideos und Aufmerksamkeit?», eine Aussage im Konzept mit einer Studie belegen.
+- Du brauchst es bei Fachfragen, die eine Studienlage haben. Für Branchenmeinungen reicht die Websuche.
+
+**Notion** ist der Ort für Aufgaben und den Redaktionsplan, wenn Team oder Kundschaft dort arbeiten.
+- Du brauchst es, wenn andere den Plan in Notion erwarten. Arbeitest du allein, reichen Command Center oder Vault.
+
+**CapCut** ist ein Schnittprogramm. Es hat keinen MCP, Claude bereitet einen Draft über `pycapcut` vor.
+- Du brauchst es, wenn du selbst in CapCut fertigschneiden willst. Wenn du mit HyperFrames und ffmpeg rendern lässt, brauchst du es nicht.
+
+Kosten und Pläne stehen beim Anbieter.
 
 ## Aufgabe
 

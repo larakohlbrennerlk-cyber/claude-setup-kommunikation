@@ -9,7 +9,7 @@ Dieses Modul ist nur nötig, wenn du Video gewählt hast (Modul 2).
 
 ## Erklärung
 
-Reihenfolge der Werkzeuge: zuerst Code (HyperFrames: Titel, Übergänge, Zahlen, Grafik), dann Generatoren (Higgsfield, ElevenLabs) nur für das, was Code nicht liefert. Jede Generierung kostet Credits, deshalb eine Variante pro Generierung und vorher den Kontostand prüfen. Bei jedem Video wählt Claude passende Effekte aus `Wissen/Video/Effekte-Galerie.md` selbst und sagt, wo er welchen eingesetzt hat.
+Reihenfolge der Werkzeuge: zuerst Code (HyperFrames: Titel, Übergänge, Zahlen, Grafik), dann Generatoren nur für das, was Code nicht liefert: Higgsfield für Bilder und Clips, die du weder zeichnen noch filmen kannst (zum Beispiel ein Produktfoto ohne Shooting oder eine Szene, die du nicht drehen kannst), ElevenLabs für Voiceover, Geräusche und Musik. Was jedes Werkzeug kann, steht in Modul 1. Jede Generierung kostet Credits, deshalb eine Variante pro Generierung und vorher den Kontostand prüfen. Bei jedem Video wählt Claude passende Effekte aus `Wissen/Video/Effekte-Galerie.md` selbst und sagt, wo er welchen eingesetzt hat.
 
 ## Ablauf eines Social-Videos
 
