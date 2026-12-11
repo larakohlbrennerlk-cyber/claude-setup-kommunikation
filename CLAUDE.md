@@ -1,6 +1,6 @@
 # Claude-Setup für Kommunikation und Marketing
 
-Dieses Repo ist ein Arbeitsplatz für Claude Code: Regeln, Agenten, Befehle und Skills für Leute, die in der Kommunikation und im Marketing arbeiten, dazu ein Obsidian-Vault für Hintergrundwissen. Wer das Repo neu übernimmt, startet mit `/start`.
+Dieses Repo ist ein Arbeitsplatz für Claude Code: Regeln, Agenten, Befehle und Skills für Leute, die in der Kommunikation und im Marketing arbeiten, dazu ein Obsidian-Vault für Hintergrundwissen. Wer das Repo neu übernimmt, startet mit `/start` oder schreibt «Starte den Kurs» (führt `/kurs` aus).
 
 ## Einrichtung zuerst
 
