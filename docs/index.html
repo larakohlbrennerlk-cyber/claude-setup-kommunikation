@@ -305,6 +305,21 @@ nav.top div a{border:0;background:none;padding:6px 8px}
 .picks legend,.sheet dt,.station li b,.fxgrid b,table.conn th{font-family:var(--sans)}
 .sheet,.cc-card,.reel,.picks label,.module{border-radius:8px}
 @media (max-width:640px){.flow article{grid-template-columns:1fr;padding:32px 0}.flow .num{margin-bottom:8px}}
+
+/* Einstieg: Problem, Kurs, Danach */
+#warum .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+#warum .col{border-top:2px solid var(--ink);padding-top:16px}
+#warum .col small{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:12px}
+#warum .col h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-bottom:12px}
+#warum .col p{margin:0 0 12px;max-width:44ch}
+#warum .col ul{margin:0;padding-left:18px}#warum .col li{margin:0 0 8px}
+#warum .vn{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+#warum .vn div{border-top:1px solid var(--line);padding-top:14px}
+#warum .vn small{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
+#warum .vn q{font:800 clamp(20px,2.2vw,28px)/1.2 var(--sans);quotes:none;display:block}
+#warum .vn q.nach{font-family:var(--hand);font-weight:500;font-style:italic;font-size:clamp(24px,2.8vw,34px)}
+#warum .vn span{display:block;margin-top:8px;font-size:14px;color:var(--muted,#55606c)}
+@media (max-width:900px){#warum .cols,#warum .vn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -317,7 +332,7 @@ nav.top div a{border:0;background:none;padding:6px 8px}
  <div class="collage">
   <h1>Dein Claude schreibt <em>wie du.<svg viewBox="0 0 330 150" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M300 30 C 250 4, 120 0, 50 28 C 6 48, 10 112, 90 128 C 170 144, 300 126, 318 80 C 328 48, 292 20, 230 14" stroke="#701A35" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></em></h1>
   <p class="lead">Ein Kurs in Claude für Kommunikationsberatung und Marketing: Strategie, Konzept, Social Media und Video. Du schreibst «Starte den Kurs», Claude führt dich Schritt für Schritt durch, fragt nach Marke, Ton und Regeln und arbeitet danach so, wie ihr klingt.</p>
-  <div class="btns"><a class="btn" href="#kurs">Kurs durchgehen</a></div>
+  <div class="btns"><a class="btn" href="#kurs">Kurs durchgehen</a> <a class="btn ghost" href="#warum">Was bringt mir das?</a></div>
   <span class="hand">your voice, but louder</span>
   <div class="cc-card"><span class="tape"></span><p class="k">STECKBRIEF</p><h3>Beispiel-Bäckerei</h3><dl style="margin:0">
    <dt>7 · Ton in drei Wörtern</dt><dd>warm, direkt, mit Mehl an den Händen</dd>
@@ -331,6 +346,25 @@ nav.top div a{border:0;background:none;padding:6px 8px}
 </header></header>
 </div>
 
+
+<section id="warum"><div class="wrap">
+ <h2>Was dir der Kurs bringt.</h2>
+ <div class="cols">
+  <div class="col"><small>Das Problem</small><h3>Claude kennt deine Marke nicht.</h3>
+   <p>Jede Anfrage beginnt bei null. Du erklärst Zielgruppe, Ton und verbotene Wörter jedes Mal neu, und trotzdem klingen die Texte nach Standard-KI.</p>
+   <p>Bei Social Media kommen ein paar Allerweltsideen, bei Video viele Rückfragen, und was du in einem Chat besprochen hast, fehlt im nächsten.</p></div>
+  <div class="col"><small>Der Kurs</small><h3>Du richtest es einmal ein, Claude führt dich.</h3>
+   <p>Elf Schritte, alle in Claude Code. Claude stellt die Fragen als Auswahl zum Anklicken, du antwortest, und daraus entsteht dein Arbeitsplatz:</p>
+   <ul><li>ein Profil von dir und deiner Arbeit</li><li>ein Steckbrief pro Marke mit 15 Fragen zu Ton, Wörtern und Verboten</li><li>Agenten für Strategie, Social Media, Trends und Video</li><li>das Command Center für Inspo, Redaktionsplan und Trends</li></ul></div>
+  <div class="col"><small>Danach</small><h3>Claude arbeitet so, wie ihr klingt.</h3>
+   <ul><li>Du fragst «Was steht diese Woche an?», Claude liest den Plan und antwortet.</li><li>Du schickst einen Reel-Link, Claude legt ihn mit Nachbau-Skizze in Inspo ab.</li><li>Du bittest um ein Reel, Claude recherchiert zum Anlass, schlägt Hooks vor und zeigt Vorschauen im Chat.</li><li>Jeder Text hält sich an Steckbrief und Verbote der Marke.</li></ul></div>
+ </div>
+ <div class="vn">
+  <div><small>Ohne Setup</small><q>«Geniessen Sie unsere Backkunst: Genussmomente aus der Region.»</q><span>Beispiel-Bäckerei, erfunden</span></div>
+  <div><small>Mit Setup</small><q class="nach">«Das Brot, das wir um 4 Uhr anschneiden.»</q><span>Gleiche Marke, nach dem Steckbrief (warm, direkt, nie «Backkunst»)</span></div>
+ </div>
+ <p style="margin-top:36px"><a class="btn" href="#kurs">Zum Kurs</a></p>
+</div></section>
 
 <section id="kurs"><div class="wrap">
  <h2>Der Kurs, Schritt für Schritt.</h2>
