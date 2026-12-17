@@ -313,13 +313,15 @@ nav.top div a{border:0;background:none;padding:6px 8px}
 #warum .col h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-bottom:12px}
 #warum .col p{margin:0 0 12px;max-width:44ch}
 #warum .col ul{margin:0;padding-left:18px}#warum .col li{margin:0 0 8px}
-#warum .vn{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
-#warum .vn div{border-top:1px solid var(--line);padding-top:14px}
-#warum .vn small{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
-#warum .vn q{font:800 clamp(20px,2.2vw,28px)/1.2 var(--sans);quotes:none;display:block}
-#warum .vn q.nach{font-family:var(--hand);font-weight:500;font-style:italic;font-size:clamp(24px,2.8vw,34px)}
-#warum .vn span{display:block;margin-top:8px;font-size:14px;color:var(--muted,#55606c)}
-@media (max-width:900px){#warum .cols,#warum .vn{grid-template-columns:1fr}}
+@media (max-width:900px){#warum .cols{grid-template-columns:1fr}}
+#warum .can-h{margin:56px 0 0;font-size:clamp(22px,2.4vw,30px)}
+#warum .can{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,56px);margin-top:20px}
+#warum .can div{border-top:1px solid var(--line);padding-top:14px}
+#warum .can small{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
+#warum .can b{display:block;font-weight:400;margin-bottom:10px}
+#warum .can q{quotes:none;font:500 italic 20px/1.2 var(--hand);color:var(--ink)}
+@media (max-width:900px){#warum .can{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -350,18 +352,24 @@ nav.top div a{border:0;background:none;padding:6px 8px}
 <section id="warum"><div class="wrap">
  <h2>Was dir der Kurs bringt.</h2>
  <div class="cols">
-  <div class="col"><small>Das Problem</small><h3>Claude kennt deine Marke nicht.</h3>
-   <p>Jede Anfrage beginnt bei null. Du erklärst Zielgruppe, Ton und verbotene Wörter jedes Mal neu, und trotzdem klingen die Texte nach Standard-KI.</p>
-   <p>Bei Social Media kommen ein paar Allerweltsideen, bei Video viele Rückfragen, und was du in einem Chat besprochen hast, fehlt im nächsten.</p></div>
+  <div class="col"><small>Das Problem</small><h3>Claude ist ein Chat, kein Arbeitsplatz.</h3>
+   <p>Du erklärst Marke, Zielgruppe und Ton in jedem Gespräch neu. Was gestern entschieden wurde, fehlt heute. Strategie, Social-Media-Plan, Recherche und Video liegen in getrennten Chats, und für jede Aufgabe baust du den Prompt selbst.</p>
+   <p>Die Ergebnisse sind im Schnitt Standard: Texte wie von jeder KI, Ideen aus ein paar Allerweltsoptionen, Videos mit vielen Rückfragen.</p></div>
   <div class="col"><small>Der Kurs</small><h3>Du richtest es einmal ein, Claude führt dich.</h3>
-   <p>Elf Schritte, alle in Claude Code. Claude stellt die Fragen als Auswahl zum Anklicken, du antwortest, und daraus entsteht dein Arbeitsplatz:</p>
-   <ul><li>ein Profil von dir und deiner Arbeit</li><li>ein Steckbrief pro Marke mit 15 Fragen zu Ton, Wörtern und Verboten</li><li>Agenten für Strategie, Social Media, Trends und Video</li><li>das Command Center für Inspo, Redaktionsplan und Trends</li></ul></div>
-  <div class="col"><small>Danach</small><h3>Claude arbeitet so, wie ihr klingt.</h3>
-   <ul><li>Du fragst «Was steht diese Woche an?», Claude liest den Plan und antwortet.</li><li>Du schickst einen Reel-Link, Claude legt ihn mit Nachbau-Skizze in Inspo ab.</li><li>Du bittest um ein Reel, Claude recherchiert zum Anlass, schlägt Hooks vor und zeigt Vorschauen im Chat.</li><li>Jeder Text hält sich an Steckbrief und Verbote der Marke.</li></ul></div>
+   <p>Elf Schritte in Claude Code. Claude fragt als Auswahl zum Anklicken, du antwortest, und Schritt für Schritt entsteht dein Arbeitsplatz:</p>
+   <ul><li>Profil und Marken-Steckbrief (15 Fragen) als Grundlage</li><li>Agenten für Strategie, Social Media, Trends und Video</li><li>das Command Center für Inspo, Redaktionsplan und Trends</li><li>ein Wissens-Vault, den Claude bei jeder Nachricht selbst durchsucht</li></ul></div>
+  <div class="col"><small>Danach</small><h3>Claude kennt deine Arbeit und arbeitet in Abläufen.</h3>
+   <p>Du beschreibst, was du brauchst. Claude liest zuerst nach, was zur Marke, zum Projekt und zum Thema schon da ist, recherchiert, wo es nötig ist, fragt nach und liefert erst dann.</p>
+   <p>Entscheidungen, Regeln und Korrekturen bleiben erhalten und gelten beim nächsten Mal.</p></div>
  </div>
- <div class="vn">
-  <div><small>Ohne Setup</small><q>«Geniessen Sie unsere Backkunst: Genussmomente aus der Region.»</q><span>Beispiel-Bäckerei, erfunden</span></div>
-  <div><small>Mit Setup</small><q class="nach">«Das Brot, das wir um 4 Uhr anschneiden.»</q><span>Gleiche Marke, nach dem Steckbrief (warm, direkt, nie «Backkunst»)</span></div>
+ <h3 class="can-h">So sieht die Arbeit danach aus</h3>
+ <div class="can">
+  <div><small>Strategie und Pitches</small><b>Ziele, Zielgruppen, Botschaften, Kanäle, Controlling in einer Struktur.</b><q>«Bau mir den Pitch für die Bäckerei.»</q></div>
+  <div><small>Social Media</small><b>Plan, Trends und Auswertung statt Einzelideen. Ein Reel-Link genügt, Claude legt ihn mit Nachbau-Skizze ab.</b><q>«Was steht diese Woche an?»</q></div>
+  <div><small>Ideen mit Recherche</small><b>Zu einem Anlass sucht Claude zuerst, was auf TikTok und Instagram läuft, und prüft jeden Hook, bevor er vorgeschlagen wird.</b><q>«Wir haben am Samstag Hoffest.»</q></div>
+  <div><small>Video</small><b>In Stationen: Idee, Bildauswahl, Schnitt, Ton. Claude zeigt Vorschauen im Chat, setzt Effekte und du wählst aus.</b><q>«Mach daraus ein Reel.»</q></div>
+  <div><small>Marken und Texte</small><b>Jede Marke hat Steckbrief und eigenen Stil-Agenten. Texte halten Ton, Wörter und Verbote ein; Namen und Slogans entstehen mit Prüfung der Belegung.</b><q>«Caption für den Beitrag.»</q></div>
+  <div><small>Wissen</small><b>Notizen, Meetings und Quellen landen im Vault und tauchen bei der nächsten passenden Frage von selbst auf.</b><q>«Fass das Meeting zusammen.»</q></div>
  </div>
  <p style="margin-top:36px"><a class="btn" href="#kurs">Zum Kurs</a></p>
 </div></section>
