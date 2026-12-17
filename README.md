@@ -30,7 +30,7 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 
 ## Einrichten
 
-1. Auf GitHub «Use this template» wählen und ein **privates** Repo anlegen. Der Vault enthält später deine Marken und Notizen.
+1. Den Code für den Kurs auf der Website eingeben und Lara deinen GitHub-Namen schicken. Sie lädt dich in dieses Repo ein. Dann auf GitHub «Use this template» wählen und ein **privates** Repo anlegen. Der Vault enthält später deine Marken und Notizen.
 2. Das neue Repo klonen und im Ordner Claude Code starten:
 
    ```bash
@@ -108,4 +108,4 @@ Das Setup stammt aus der täglichen Arbeit von Communicated by L: Kommunikation 
 
 ## Lizenz
 
-MIT für die Dateien dieses Repos (`LICENSE`). Öffentliche Skills, die `skills-installieren.sh` holt, behalten ihre eigene Lizenz.
+Alle Rechte vorbehalten (`LICENSE`). Das Repo ist privat und wird einzeln per Einladung freigegeben. Nutzen und anpassen für die eigene Arbeit ist erlaubt, Weitergeben, Verkaufen und Nachbauen nicht. Öffentliche Skills, die `skills-installieren.sh` holt, behalten ihre eigene Lizenz.
