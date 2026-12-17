@@ -1,15 +1,15 @@
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 :root{
   --r:0px; --pill:999px;
   --bg:#f3f6f9; --panel:#ffffff; --ink:#141b24; --mute:#556272; --line:#d6e2ec; --accent:#701a35; --on-accent:#fff; --soft:#d6e2ec;
-  --font:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --serif:"Instrument Serif",Georgia,serif;
-  --hand:"Reenie Beanie",cursive;
+  --font:"Archivo",system-ui,sans-serif;
+  --mono:"Archivo",system-ui,sans-serif;
+  --serif:"Archivo",system-ui,sans-serif;
+  --hand:"Cormorant",Georgia,serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--bg:#0f151c;--panel:#161e27;--ink:#eef3f7;--mute:#9db0c2;--line:#26323f;--accent:#e08aa5;--on-accent:#141b24;--soft:#26323f}
@@ -295,7 +295,7 @@ body{background:var(--bg);font-size:14px}
 #theme{display:none}
 .shell{grid-template-columns:minmax(0,1fr)}
 .rail{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:16px clamp(16px,4vw,48px) 0;background:transparent;color:var(--ink);border:0}
-.wordmark{font-family:"Instrument Serif",Georgia,serif;font-size:26px;color:var(--ink)}
+.wordmark{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:26px;color:var(--ink)}
 .wordmark em{display:inline;margin:0 0 0 4px;color:var(--accent)}
 .brand-mark,.rail-foot{display:none}
 .views{flex-direction:row;flex-wrap:wrap;gap:8px}
@@ -399,3 +399,13 @@ button.primary,.btn-primary,.eform button[type="submit"]{background:var(--accent
   .ab-h,.ab-hand,.ab-richtung,.ab-gr,.ab-card,.ab-var,.ab-frei,.ab-fuss,.ab-vars::before,.ab-pill.on,.ab-pill.done i{animation:none}
   .ab-pill,.ab-richtung,.ab-card{transition:none}.ab-pill:active,.ab-richtung:active,.ab-card:active{transform:none}
 }
+
+/* Gestaltung A: Grotesk schwer + Kursiv, flache Flächen, mehr Luft */
+body{font-size:15px;line-height:1.6}
+code,.cmd{font-family:"DM Mono",ui-monospace,Menlo,monospace}
+h1,.stat b,.pipe b,.dd,.rt,.wordmark,.nextpost .hook,.ab-h{font-weight:800;letter-spacing:-.025em}
+h1{line-height:1.02}
+h2{font-size:12px;letter-spacing:.14em;font-weight:600}
+.ab-hand,.ab-frei{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;transform:none;font-size:24px}
+.ab-tag,.ab-wd,.when,.dn,.legend,.bs,.chg,.hintimg,.rail-foot,.tile .acc,.cell .foot{font-weight:400}
+.wordmark em{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:1.12em;letter-spacing:0}

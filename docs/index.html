@@ -8,11 +8,11 @@
 <style>
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-@font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 :root{--bg:#e9eef3;--ink:#141b24;--mute:#4d5b6b;--line:#d6e2ec;--soft:#d6e2ec;--wine:#701a35;--white:#fff;--pale:#e6bfd1;--bgl:#f3f6f9;
- --mono:"DM Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif;--hand:"Reenie Beanie",cursive}
+ --mono:"DM Mono",ui-monospace,Menlo,monospace;--serif:"Archivo",system-ui,sans-serif;--hand:"Cormorant",Georgia,serif;--sans:"Archivo",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.65}
@@ -274,6 +274,37 @@ nav.top div a:hover{background:var(--soft);text-decoration:none}
 .fxgrid div{background:var(--bgl);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:13.5px}
 .fxgrid b{display:block;font-family:var(--mono);font-weight:500;font-size:12px;color:var(--wine);margin-bottom:4px}
 @media (max-width:640px){.station li{grid-template-columns:1fr;gap:4px}.fxgrid{grid-template-columns:1fr}}
+
+/* Gestaltung A: Grotesk schwer + Kursiv, wenig Kästen, feste Abstände (8er-Raster) */
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.025em;line-height:1.02}
+h1 em,h2 em,h3 em,.hero h1 em,.collage h1 em,nav.top .logo em{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;font-size:1.12em}
+h3{font-size:26px}
+nav.top .logo{font-family:var(--sans);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.hand,.flow .why span,.flow .tip b,.stations .here,.sheet .tag{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;transform:none;color:var(--wine);font-size:22px;line-height:1.1}
+.collage h1{font-size:clamp(52px,6.4vw,92px);line-height:1}.collage .hand{font-size:26px}
+@media (min-width:1001px){.collage{height:800px}.collage .lead{top:430px}.collage .btns{top:610px}.collage .hand{top:700px}}
+.flow article{border:0;box-shadow:none;background:transparent;border-radius:0;padding:48px 0;border-top:1px solid var(--line);grid-template-columns:56px minmax(0,1fr);gap:0 32px}
+.flow .num{width:auto;height:auto;background:none;color:var(--wine);display:block;font:800 22px/1.2 var(--sans);place-items:unset}
+.flow h3{font-size:clamp(32px,4.6vw,48px);margin:0 0 16px}
+.flow .what{font-size:19px;line-height:1.55;margin:0 0 24px;max-width:56ch}
+.flow .why,.flow .tip{background:none;border:0;border-radius:0;padding:0;margin:24px 0 0;font-size:15px;color:var(--mute);max-width:56ch}
+.flow .why span,.flow .tip b{display:block;margin:0 0 4px;font-size:20px}
+.flow ol{list-style:none;counter-reset:n;padding:0;font-size:16px;max-width:56ch}
+.flow ol li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;padding:16px 0;border-top:1px solid var(--line);margin:0}
+.flow ol li:last-child{border-bottom:1px solid var(--line)}
+.flow ol li::before{content:counter(n);font-weight:800;color:var(--wine)}
+.flow .go .cmd{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:14px 18px;font-family:var(--mono);font-size:14px}
+.flow .go .btn{font-size:15px}
+.flow .arrow{display:none}
+.stepbar a{font-family:var(--sans);font-size:14px;border:0;background:transparent;padding:8px 14px;margin-right:0;color:var(--mute)}
+.stepbar a:not(:last-child)::after{display:none}
+.stepbar a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.stepbar a:hover{background:var(--soft)}
+nav.top div a{border:0;background:none;padding:6px 8px}
+.picks legend,.sheet dt,.station li b,.fxgrid b,table.conn th{font-family:var(--sans)}
+.sheet,.cc-card,.reel,.picks label,.module{border-radius:8px}
+@media (max-width:640px){.flow article{grid-template-columns:1fr;padding:32px 0}.flow .num{margin-bottom:8px}}
 </style>
 </head>
 <body>
