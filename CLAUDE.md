@@ -48,7 +48,7 @@ Nüchtern schreiben, in Notizen wie in Antworten. Der Text soll informieren, nic
 - **Videos laufen in Stationen mit Vorschlägen** nach dem Brand-Kit der Marke: Claude macht sie selbst, zeigt Vorschauen im Chat und legt jede Entscheidung zur Auswahl vor (`.claude/regeln/video-ablauf.md`).
 - **Fragen zu Video** (Werkzeug, Ablauf, Modell, Credits, Prompt, Effekte, Schnitt, Recht) gehen an `video-berater`; `/video <Frage>` ruft ihn direkt. Produzieren und schneiden bleibt bei den Skills und Schnitt-Agenten, nach Freigabe.
 - **Namen und Slogans** gehen an `marke-benennen`.
-- **Das Command Center** (`command-center/`) ist eine lokale Web-App für Inspo, Redaktionsplan, Trends, Signale, Kompass und Effekte. Die Daten sind Markdown-Dateien unter `command-center/Daten/`, die Agenten lesen und schreiben dieselben Dateien. Start: `python3 command-center/server.py`.
+- **Das Command Center** (`command-center/`) ist eine lokale Web-App mit den Ansichten Heute, Eingang, Inspo und Plan (Daten für Trends, Signale, Kompass und Effekte liegen weiter unter `Daten/`). Die Daten sind Markdown-Dateien unter `command-center/Daten/`, die Agenten lesen und schreiben dieselben Dateien. Start: `python3 command-center/server.py`.
 - Weitere Befehle: `/start` (Einrichtung), `/brandbook` (Steckbrief und Stil-Agent einer Marke), `/notiz`, `/meeting`, `/takeaways`, `/fehler-merken`, `/trendrunde`, `/signalrunde`.
 
 ## Video und Gestaltung

@@ -1,6 +1,6 @@
 # Command Center
 
-Lokale Web-App für Social-Media-Arbeit mit mehreren Marken. Sie zeigt Inspo, Redaktionsplan, Trends, Signale, Kompass und Effekte als Übersicht, Board und Listen und schreibt Änderungen zurück in Markdown-Dateien. Es gibt keine Datenbank und keinen Cloud-Dienst; die Dateien liegen im Vault und lassen sich in Git versionieren und in Obsidian lesen.
+Lokale Web-App für Social-Media-Arbeit mit mehreren Marken. Sie zeigt Heute, Eingang, Inspo und den Plan (als Spalten oder Raster) und schreibt Änderungen zurück in Markdown-Dateien. Es gibt keine Datenbank und keinen Cloud-Dienst; die Dateien liegen im Vault und lassen sich in Git versionieren und in Obsidian lesen.
 
 Die App besteht aus `server.py` (Python-Standardbibliothek, keine Pakete), `static/` (HTML, JavaScript, CSS) und dem Ordner `Daten/`. Sie läuft nur auf `127.0.0.1`, also nur auf dem eigenen Computer.
 
@@ -38,10 +38,8 @@ Der Wert `Alle` bei Trends und Effekten gilt für jede Marke und erscheint nicht
 - **Eingang**: Ablage per Drag and Drop oder Einfügen (Strg+V): Links, Screenshots, Videodateien, PDFs, Texte. Claude ordnet jedes Stück ein: Beitrag zum Nachbauen wird Inspo, Beobachtung wird Signal, Wissen wird Notiz unter `Wissen/Social-Media/`. Bilder liegen unter `Daten/bilder/`, Videodateien unter `00-Eingang/` (nicht gesichtet, Eintrag trägt «nicht gesehen»). Braucht `ANTHROPIC_API_KEY`. Hooks entstehen hier nicht, dafür gibt es den Agenten `hook-konzept` (Kursschritt 6).
 - **Heute**: Pipeline (Anzahl Beiträge je Stufe), Woche mit Terminen, Richtung aus dem Kompass, nächster Beitrag, übrige Kompass-Karten.
 - **Inspo**: Kacheln von Videos und Beiträgen zum Nachbauen, filterbar nach Plattform, Status, Tag; Bild per Ziehen oder Strg+V auf die Kachel.
-- **Board**: Spalten Inspo, Idee, Geplant, In Bearbeitung, Fertig, Gepostet. Karten ziehen ändert den Status; eine Inspo-Karte in eine Beitragsspalte zu ziehen legt einen Plan-Eintrag an. Beim Ziehen nach «Gepostet» öffnet sich das Formular für Link und Zahlen.
-- **Trends**: Trends, Gesprächsthemen und Ideen, gruppiert, mit Entscheid, Termin, Mehrfachauswahl und Trend-Gruppen. Darunter die Signale der Marke. «Für alle Marken» zeigt Einträge mit `marke: ["Alle"]`.
-- **Plan**: Raster der Beiträge wie ein Profil, gepostet (durchgezogen) und Ideen (gestrichelt).
-- **Effekte**: Sammlung von Effekten, Übergängen und Video-Stilen mit Suche und Filtern. Die ausgearbeitete Galerie steht in `Wissen/Video/Effekte-Galerie.md`.
+- **Plan**: Umschalter «Spalten» und «Raster». Spalten: Inspo, Idee, Geplant, In Bearbeitung, Fertig, Gepostet; Karten ziehen ändert den Status, eine Inspo-Karte in eine Beitragsspalte zu ziehen legt einen Plan-Eintrag an, beim Ziehen nach «Gepostet» öffnet sich das Formular für Link und Zahlen. Raster: Beiträge wie ein Profil, gepostet (durchgezogen) und Ideen (gestrichelt).
+- Trends, Signale und Effekte haben keine eigene Ansicht mehr. Trends und Signale pflegen die Agenten `trends` und `social-sekretaerin` in den Dateien unter `Daten/`; die Effekte-Galerie steht in `Wissen/Video/Effekte-Galerie.md` und gehört zum Schnitt (Kursschritt 7 und 8, CapCut).
 - **Link ablegen** (Knopf oben): Link zu einem TikTok-Beitrag einfügen. Der Server liest, was ohne Anmeldung sichtbar ist (Text, Zahlen, Titelbild), Claude schreibt Titel, Beleg und Nachbau-Skizze, und der Eintrag landet als Datei in `Daten/Inspo/`. Instagram liefert ohne Anmeldung meist nichts. Mit «Für Bilder anmelden» in der Inspo-Ansicht öffnet sich ein eigenes Chrome- oder Edge-Fenster, in dem man sich einmal bei TikTok oder Instagram anmeldet; das Passwort bleibt im Browserprofil auf dem eigenen Computer. «Fehlende Bilder holen» liest die Seiten danach mit dieser Anmeldung.
 - **Chat** (Knopf oben): Claude sieht Marke, Ansicht, offenen Eintrag und die Einträge der Marke. Er kann Einträge lesen, anlegen und ändern und eine Inspo in den Plan übernehmen. Löschen kann er nicht.
 - **Neu**: legt Einträge aller Arten an, auch eine Trend-Gruppe.
@@ -128,12 +126,12 @@ Selbst geprüft (Linux, Python 3, Chromium über Playwright):
 - Syntax von `server.py` und `static/app.js`.
 - Server startet, `/api/data` liefert Marken und die Beispieleinträge aller sechs Arten, Auslieferung von `index.html`, `app.js`, `style.css`.
 - Anlegen eines Eintrags über `/api/create` mit neuer Marke; die Marke erscheint danach in der Liste.
-- Ansichten Heute, Inspo, Plan, Trends, Effekte und Board laden ohne Fehler in der Browserkonsole; Screenshots von Heute und Inspo angesehen. Der Leerzustand ohne Marke ist angesehen.
+- Ansichten Heute, Eingang, Inspo und Plan (Spalten und Raster) laden ohne Fehler in der Browserkonsole; Screenshots von Heute und Inspo angesehen. Der Leerzustand ohne Marke ist angesehen.
 
 Nicht getestet:
 
 - Chat und «Link ablegen» (brauchen einen API-Schlüssel und Netzzugang), Lesen von TikTok-Seiten, Titelbilder holen.
 - «Für Bilder anmelden» und «Fehlende Bilder holen» (Chrome oder Edge mit eigenem Profil).
 - `Starten.bat` unter Windows.
-- Ziehen im Board und in den Trends, Bild-Upload, Bearbeiten über die Formulare, Löschen, Hell/Dunkel-Umschaltung.
+- Ziehen in den Plan-Spalten, Bild-Upload, Bearbeiten über die Formulare, Löschen, Hell/Dunkel-Umschaltung.
 - Die Dateien in `.claude/agents/` sind nicht mit der App gegengeprüft; das Format oben stammt aus dem Code der App.

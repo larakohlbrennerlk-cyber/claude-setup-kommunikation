@@ -161,12 +161,11 @@ function bcard(kind, e) {
   const sub = kind === "Plan" ? [e.termin && e.termin.slice(8, 10) + "." + e.termin.slice(5, 7) + ".", e.format, e.aufrufe != null ? fmt(e.aufrufe) + " Aufr." : ""].filter(Boolean).join(" · ") : [e.format, ...(e.plattform || [])].filter(Boolean).join(" · ");
   return `<div class="bcard" draggable="true" data-drag="${esc(e.id)}" data-open="${esc(e.id)}">${img}<span class="bt">${esc(e.titel)}</span><span class="bs">${esc(sub)}</span></div>`;
 }
-function viewBoard() {
+function viewBoardHtml() {
   const inspo = inspoOf().filter(i => ["Neu", "Gesichtet", "Im Vorrat"].includes(i.status));
   const plan = planOf();
   const cols = [["Inspo", "Inspo", inspo.map(i => bcard("Inspo", i))], ...pstat().map(st => [st, st, plan.filter(p => p.status === st).sort((a, b) => (b.termin || "").localeCompare(a.termin || "")).map(p => bcard("Plan", p))])];
-  return `<div class="headrow"><h1>Board ${esc(brand)}</h1><div class="filters"><button class="btn" data-new="Inspo">Neue Inspo</button><button class="btn" data-new="Plan">Neuer Beitrag</button></div></div>
-  <p class="lede">Karten in eine Spalte ziehen. Inspo in eine Beitragsspalte (${pstat().join(", ")}) ziehen legt einen Beitrag im Plan an. Beim Ziehen nach Gepostet öffnet sich das Formular für Link, Zahlen und Bild. Einen Link aus dem Browser kannst du auf die Spalte «Inspo» ziehen.</p>
+  return `<p class="lede">Karten in eine Spalte ziehen. Inspo in eine Beitragsspalte (${pstat().join(", ")}) ziehen legt einen Beitrag im Plan an. Beim Ziehen nach Gepostet öffnet sich das Formular für Link, Zahlen und Bild. Einen Link aus dem Browser kannst du auf die Spalte «Inspo» ziehen.</p>
   <div class="board" style="--n:${cols.length}">${cols.map(([k, t, cards]) => `<section class="bcol" data-col="${esc(k)}"><h2>${esc(t)} <span>${cards.length}</span></h2><div class="bbody">${cards.join("") || `<p class="bempty">Leer</p>`}</div></section>`).join("")}</div>
   <div class="bin" data-bin>Hierher ziehen zum Löschen</div>`;
 }
@@ -213,12 +212,16 @@ async function dropLink(url) {
     DATA = null; route();
   } catch (x) { alert("Link nicht abgelegt: " + x.message); route(); }
 }
+let planMode = "spalten";
+const planSwitch = () => `<div class="headrow"><h1>Plan ${esc(brand)}</h1><div class="filters" id="pm"><button aria-pressed="${planMode === "spalten"}" data-m="spalten">Spalten</button><button aria-pressed="${planMode === "raster"}" data-m="raster">Raster</button><button class="btn" data-new="Inspo">Neue Inspo</button><button class="btn" data-new="Plan">Neuer Beitrag</button></div></div>`;
 function viewPlan() {
+  return planSwitch() + (planMode === "spalten" ? viewBoardHtml() : viewRaster());
+}
+function viewRaster() {
   const list = planOf().slice().sort((a, b) => (b.termin || "9999").localeCompare(a.termin || "9999"));
   const posted = list.filter(p => p.status === "Gepostet");
   const best = posted.filter(p => p.aufrufe != null).sort((a, b) => b.aufrufe - a.aufrufe)[0];
-  return `<div class="headrow"><h1>Plan ${esc(brand)}</h1><button class="btn" data-new="Plan">Neuer Beitrag</button></div>
-  <p class="lede">Neueste oben links, wie das Profil aussieht. Durchgezogener Balken: gepostet. Gestrichelt: noch eine Idee.${best ? ` Bisher stärkster Beitrag: «${esc(best.titel)}» mit ${fmt(best.aufrufe)} Aufrufen.` : ""}</p>
+  return `<p class="lede">Neueste oben links, wie das Profil aussieht. Durchgezogener Balken: gepostet. Gestrichelt: noch eine Idee.${best ? ` Bisher stärkster Beitrag: «${esc(best.titel)}» mit ${fmt(best.aufrufe)} Aufrufen.` : ""}</p>
   ${list.length ? `<div class="grid3">${list.map(p => `<button class="cell s-${p.status === "Gepostet" ? "gepostet" : p.status === "Idee" ? "idee" : "plan"}" data-open="${esc(p.id)}">
     <span class="hook">${esc(p.hook || p.titel)}</span>
     <span class="foot"><span>${esc(p.termin ? p.termin.slice(8, 10) + "." + p.termin.slice(5, 7) + "." : p.status)}</span><span>${p.aufrufe != null ? fmt(p.aufrufe) + " Aufr." : esc(p.format || "")}</span></span></button>`).join("")}</div>
@@ -703,7 +706,7 @@ async function route() {
     } catch (e) { app.innerHTML = `<div class="empty"><b>Daten nicht geladen.</b> ${esc(e.message)}</div>`; return; }
   }
   if (!brand) { app.innerHTML = `<div class="empty"><b>Noch keine Marke angelegt.</b> Lege mit <code>/brandbook</code> eine Marke an. Es entsteht ein Ordner unter <code>Marken/</code>, und die Marke erscheint hier oben.</div>`; return; }
-  app.innerHTML = {heute: viewHeute, inspo: viewInspo, plan: viewPlan, board: viewBoard, trends: viewTrends, alle: viewAlle, effekte: viewEffekte, ablauf: viewAblauf, link: viewLink, eingang: viewEingang}[v]?.() || viewHeute();
+  app.innerHTML = {heute: viewHeute, inspo: viewInspo, plan: viewPlan, board: viewPlan, link: viewLink, eingang: viewEingang}[v]?.() || viewHeute();
   if (v === "inspo") {
     $("#sf")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { statusF = b.dataset.s; shown = 12; route(); } });
     $("#pf")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { plat = b.dataset.p; shown = 12; route(); } });
@@ -744,7 +747,7 @@ async function route() {
     $("#ef-tag")?.addEventListener("change", e => { tagF = e.target.value; route(); });
     $("#ef-q")?.addEventListener("input", e => { effQ = e.target.value; clearTimeout(window.__eq); window.__eq = setTimeout(async () => { await route(); const q = $("#ef-q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); });
   }
-  if (v === "board") bindBoard();
+  if (v === "plan" || v === "board") { $("#pm")?.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { planMode = b.dataset.m; route(); } }); if (planMode === "spalten") bindBoard(); }
   if (v === "ablauf") {
     app.querySelectorAll("[data-abstep]").forEach(b => b.addEventListener("click", () => { abStep = +b.dataset.abstep; route(); }));
     app.querySelectorAll("[data-abgo]").forEach(b => b.addEventListener("click", () => { abStep = Math.max(0, Math.min(3, abStep + +b.dataset.abgo)); route(); }));
