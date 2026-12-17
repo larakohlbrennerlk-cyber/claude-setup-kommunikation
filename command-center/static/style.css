@@ -409,3 +409,17 @@ h2{font-size:12px;letter-spacing:.14em;font-weight:600}
 .ab-hand,.ab-frei{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;transform:none;font-size:24px}
 .ab-tag,.ab-wd,.when,.dn,.legend,.bs,.chg,.hintimg,.rail-foot,.tile .acc,.cell .foot{font-weight:400}
 .wordmark em{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:1.12em;letter-spacing:0}
+
+/* Weiche Formen: runde Ecken, leichter Schatten, mehr Innenabstand */
+:root{--r:16px;--shadow:0 1px 2px rgba(20,27,36,.04),0 8px 24px rgba(20,27,36,.06)}
+.tile,.panel,.nextpost,.richtung,.bcol,.bcard,.day,dialog,.empty,.bin{border-radius:16px}
+.tile,.panel,.nextpost,.day,.bcol{box-shadow:var(--shadow)}
+.tile img,.bcard img,.eprev{border-radius:10px}
+.tile img{border-radius:0}
+.richtung{padding:24px 28px}
+.nextpost{padding:20px 22px}
+.day{padding:12px}
+.views a{border-radius:12px}
+.btn,.pill,.chip,.brands button,.filters button,.more button,.chatform textarea,.panel input[type=url],.panel input[type=text],.panel textarea,.eform input:not([type=checkbox]),.eform select,.eform textarea{border-radius:999px}
+.panel textarea,.chatform textarea,.eform textarea{border-radius:14px}
+.msg{border-radius:16px}
