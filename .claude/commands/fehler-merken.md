@@ -12,7 +12,7 @@ Ist das Feld leer, nimm die letzte Korrektur aus dieser Unterhaltung. Bist du di
    - gilt für jede Session und jede Aufgabe → `CLAUDE.md`
    - gilt fürs Schreiben → `.claude/regeln/schreibregeln.md`
    - gilt für Notizen, Meetings, Workshops → `.claude/regeln/wissen-erfassen.md`
-   - betrifft die Person, ihre Rolle, Organisation oder Werkzeuge → `.claude/regeln/ueber-mich.md`
+   - betrifft die Person, ihre Rolle, Organisation oder Werkzeuge → `Einstellungen/ueber-mich.md`
    - Ordner und Ablage → `.claude/regeln/vault-struktur.md`
    - gilt nur für eine Marke → der Stil-Agent `.claude/agents/stil-<marke>.md` und `Marken/<Marke>/Steckbrief.md`
    - gilt nur für eine Aufgabenart → der passende Skill unter `.claude/skills/`, Subagent unter `.claude/agents/` oder Slash Command

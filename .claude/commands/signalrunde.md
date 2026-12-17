@@ -3,7 +3,7 @@ description: Wöchentliche Signalrunde (neue Signale suchen, zuordnen, neue Tren
 argument-hint: "[Marke; ohne Angabe alle Marken aus ueber-mich.md]"
 ---
 
-Führe die Signalrunde durch für: **$ARGUMENTS** (leer = alle Marken der Marken-Liste in `.claude/regeln/ueber-mich.md`). Der Ablauf steht im Agenten `trends`, Abschnitt «Signalrunde», die Methode in `Wissen/Social-Media/Trend-Radar.md`, das Dateiformat in `Wissen/Social-Media/Datenformat.md`; lies die Notizen zuerst.
+Führe die Signalrunde durch für: **$ARGUMENTS** (leer = alle Marken der Marken-Liste in `Einstellungen/ueber-mich.md`). Der Ablauf steht im Agenten `trends`, Abschnitt «Signalrunde», die Methode in `Wissen/Social-Media/Trend-Radar.md`, das Dateiformat in `Wissen/Social-Media/Datenformat.md`; lies die Notizen zuerst.
 
 1. Den Agenten `trends` die Signalrunde machen lassen (Websuche, keine Credits). Er trägt Signale als Dateien unter `command-center/Daten/Signale/` ein, ordnet unsortierte Signale Trends zu, legt Trends ab drei zusammengehörenden Signalen unter `command-center/Daten/Trends/` an und setzt das Momentum.
 2. Die Rückgabe prüfen: die Ordner `Daten/Signale/` und `Daten/Trends/` selbst erneut lesen (Anzahl neuer Dateien, Zuordnung auf beiden Seiten, Momentum).

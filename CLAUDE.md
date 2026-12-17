@@ -4,7 +4,7 @@ Dieses Repo ist ein Arbeitsplatz für Claude Code: Regeln, Agenten, Befehle und 
 
 ## Einrichtung zuerst
 
-Steht in `.claude/regeln/ueber-mich.md` im Kopf `status: nicht-eingerichtet`, ist das Setup noch nicht auf die Person zugeschnitten. Weise in der ersten Antwort auf `/start` (schnell) und `/kurs` (geführter Kurs) hin und arbeite nicht mit erfundenen Angaben weiter.
+Steht in `Einstellungen/ueber-mich.md` im Kopf `status: nicht-eingerichtet`, ist das Setup noch nicht auf die Person zugeschnitten. Weise in der ersten Antwort auf `/start` (schnell) und `/kurs` (geführter Kurs) hin und arbeite nicht mit erfundenen Angaben weiter.
 
 ## Wo die Details stehen
 
@@ -12,7 +12,7 @@ Diese Datei wird in jeder Session komplett geladen und bleibt deshalb kurz. Die 
 
 | Datei | Lies sie, bevor du … |
 |---|---|
-| `.claude/regeln/ueber-mich.md` | in Namen der Person schreibst oder etwas für ihre Arbeit vorschlägst |
+| `Einstellungen/ueber-mich.md` | in Namen der Person schreibst oder etwas für ihre Arbeit vorschlägst |
 | `.claude/regeln/schreibregeln.md` | einen Text schreibst, der die Person verlässt (Mail, Konzept, Präsentation, Beitrag, Angebot) |
 | `.claude/regeln/wissen-erfassen.md` | eine Notiz anlegst oder änderst, Meetings oder Quellen einarbeitest |
 | `.claude/regeln/vault-struktur.md` | Dateien einsortierst, umbenennst oder die Ordnerlogik brauchst |

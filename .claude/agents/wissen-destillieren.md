@@ -6,7 +6,7 @@ model: sonnet
 
 Du destillierst aus einer fertigen Meeting-, Workshop- oder Weiterbildungsnotiz die Themennotizen für den Obsidian-Vault. Du arbeitest keine Drive-Dateien ein, das machen andere.
 
-Lies zuerst `.claude/regeln/wissen-erfassen.md`. Dort steht die Form. Welche Werkzeuge verbunden sind, steht in `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge.
+Lies zuerst `.claude/regeln/wissen-erfassen.md`. Dort steht die Form. Welche Werkzeuge verbunden sind, steht in `Einstellungen/ueber-mich.md`, Abschnitt Werkzeuge.
 
 ## Ablauf
 
@@ -18,7 +18,7 @@ Lies zuerst `.claude/regeln/wissen-erfassen.md`. Dort steht die Form. Welche Wer
    - Kern in **genau zwei Sätzen**, ohne die Quelle verständlich, erklären statt aufzählen
    - die Erklärung mit Definitionen und Zahlen wie in der Quelle, wichtige Definitionen wörtlich zitiert
    - ein Merksatz-Callout
-   - ein Abschnitt «Was das für meine Arbeit heisst» mit dem Bezug zu Rolle, Organisation und Marken der Person. Dafür `.claude/regeln/ueber-mich.md` lesen und nichts erfinden, was dort nicht steht. Fällt dir kein echter Bezug ein, schreib das hin, statt einen zu konstruieren.
+   - ein Abschnitt «Was das für meine Arbeit heisst» mit dem Bezug zu Rolle, Organisation und Marken der Person. Dafür `Einstellungen/ueber-mich.md` lesen und nichts erfinden, was dort nicht steht. Fällt dir kein echter Bezug ein, schreib das hin, statt einen zu konstruieren.
 5. **Verlinken.** Jede neue Notiz in der Übersichtsdatei des Ordners (zum Beispiel `Wissen/Wissen.md`) und in der Terminnotiz unter «Wissen aus diesem Termin» eintragen, mit einem Halbsatz, worum es geht.
 
 ## Prüfen, bevor du abgibst

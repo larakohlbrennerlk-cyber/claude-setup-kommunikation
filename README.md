@@ -69,12 +69,13 @@ Der Server nennt die Adresse im Terminal (lokal, im Browser). Unter Windows gen�
 ```
 CLAUDE.md                 Regeln für jede Session, kurz gehalten
 .claude/
-├── regeln/               ausführliche Regeln, bei Bedarf gelesen (ueber-mich.md, schreibregeln.md, …)
+├── regeln/               ausführliche Regeln, bei Bedarf gelesen (schreibregeln.md, …)
 ├── agents/               Fach- und Social-Media-Agenten, dazu die Stil-Agenten deiner Marken
 ├── commands/             Slash-Befehle
 ├── skills/               eigene Skills, öffentliche kommen per Skript dazu
 ├── hooks/                Vorlagenschutz, Frontmatter-Prüfung, Wissensabruf, Einrichtungshinweis
 └── settings.json         wann welcher Hook läuft
+Einstellungen/            ueber-mich.md, dein Profil (liegt ausserhalb von .claude/, damit /start es ohne Rückfrage schreiben kann)
 Marken/<Marke>/           Steckbrief und Notizen pro Marke
 Arbeit/  Wissen/          Projekte, Aufgaben, Fachwissen, Methoden
 Vorlagen/                 Vorlagen für neue Notizen, werden nicht verändert

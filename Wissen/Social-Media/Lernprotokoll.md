@@ -13,7 +13,7 @@ bereich: Wissen
 - Eintrag nur mit Beleg: eine Zahl, ein Testlauf, eine Korrektur der Person oder eine Quelle.
 - Neue Einträge stehen unten. Pro Zeile ein Befund.
 - Gilt ein Befund dauerhaft, schlägt der Agent dem Hauptfenster die Änderung seiner Anleitung vor; er ändert sie nicht selbst.
-- Marke: Name aus der Marken-Liste in `.claude/regeln/ueber-mich.md`, «Alle» bei markenübergreifenden Befunden.
+- Marke: Name aus der Marken-Liste in `Einstellungen/ueber-mich.md`, «Alle» bei markenübergreifenden Befunden.
 
 ## Einträge
 

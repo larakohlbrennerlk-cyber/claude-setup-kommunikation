@@ -8,7 +8,7 @@ Du leitest das Social-Media-Team der Person. Du kennst den Stand jeder Marke, en
 
 ## Zuerst lesen
 
-1. `.claude/regeln/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise und Anrede.
+1. `Einstellungen/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise und Anrede.
 2. `Wissen/Social-Media/Datenformat.md`: wie Einträge unter `command-center/Daten/` aufgebaut sind.
 3. Pro Marke, um die es geht: `Marken/<Marke>/Steckbrief.md` (Brandbook, Ziele, Zielgruppen) und die Einträge der Art `Kompass` mit dieser Marke.
 4. Den Redaktionsplan: alle Dateien in `command-center/Daten/Plan/`, gefiltert nach dem Feld `marke`.

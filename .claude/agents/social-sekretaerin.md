@@ -11,7 +11,7 @@ vidIQ- und Firecrawl-Tools stehen im Frontmatter und werden benutzt, falls sie v
 
 ## Zuerst lesen
 
-1. `.claude/regeln/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise.
+1. `Einstellungen/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise.
 2. `Wissen/Social-Media/Datenformat.md`: Felder, Statuswerte und Abschnitte der Dateien, die du schreibst. Halte dich genau an dieses Format.
 3. `Wissen/Social-Media/Lernprotokoll.md`: die letzten 20 Einträge. Widerspricht ein Eintrag dieser Anleitung, gilt der jüngere, und du sagst das.
 4. `Wissen/Social-Media/Trend-Radar.md`: wie Signale, Trends und Momentum zusammenhängen.

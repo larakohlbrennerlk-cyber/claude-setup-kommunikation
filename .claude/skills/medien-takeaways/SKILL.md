@@ -5,7 +5,7 @@ description: Analysiert Videos, Reels und ganze Podcasts, die die Person schickt
 
 # Medien-Takeaways
 
-Die Person schickt ein Video oder einen Podcast. Das Ergebnis ist eine Themennotiz im Vault unter `Wissen/<Thema>/` (Social-Media, Kommunikation, Video). Das Wissen liegt im Vault. Welche Werkzeuge verbunden sind, steht in `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge, und welche Marken es gibt in der Marken-Liste dort und unter `Marken/`.
+Die Person schickt ein Video oder einen Podcast. Das Ergebnis ist eine Themennotiz im Vault unter `Wissen/<Thema>/` (Social-Media, Kommunikation, Video). Das Wissen liegt im Vault. Welche Werkzeuge verbunden sind, steht in `Einstellungen/ueber-mich.md`, Abschnitt Werkzeuge, und welche Marken es gibt in der Marken-Liste dort und unter `Marken/`.
 
 ## 1. Quelle holen
 

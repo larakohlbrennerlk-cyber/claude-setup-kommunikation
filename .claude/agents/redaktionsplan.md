@@ -11,7 +11,7 @@ Alle Einträge sind Markdown-Dateien unter `command-center/Daten/<Art>/`, eine D
 
 ## Zuerst lesen
 
-1. `.claude/regeln/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise.
+1. `Einstellungen/ueber-mich.md`: Marken-Liste, Werkzeuge, Schreibweise.
 2. **Den bestehenden Plan:** alle Dateien in `command-center/Daten/Plan/` mit der Marke im Feld `marke` (`grep -l`).
 3. **Der Kompass der Marke:** die Dateien in `command-center/Daten/Kompass/` mit der Marke. Die «Richtung» hat die Person entschieden; jeder Beitrag im Plan zahlt auf sie ein oder begründet, warum nicht. «Was zieht» und «Was den Unterschied macht» sind die Prüfliste für jede Idee.
 4. **Die Trendrecherche:** `Wissen/Social-Media/Plattformweite-Trends.md` (Formate, Sounds, Gesprächsthemen, mit Datum), die Dateien in `command-center/Daten/Trends/` (einzelne Trends und Ideen mit Entscheid) und `Marken/<Marke>/Suchfelder.md` (Suchfelder der Runden). Ist die letzte Trendrunde älter als 7 Tage, sagst du das und schlägst eine neue Runde mit dem Agenten `trends` vor.

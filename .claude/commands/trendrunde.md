@@ -3,7 +3,7 @@ description: Monatliche Trendrunde für eine Marke (gemeinsame Trends, Branche, 
 argument-hint: "<Marke> [Datum der Planungssitzung]"
 ---
 
-Führe die Trendrunde für **$ARGUMENTS** durch. Die Marke muss in der Marken-Liste von `.claude/regeln/ueber-mich.md` stehen; fehlt sie oder ist das Argument leer, frag mit einer Auswahlfrage, welche Marke gemeint ist. Ablauf und Format der Einträge stehen im Agenten `trends` und in `Wissen/Social-Media/Datenformat.md`; lies beides zuerst. Die Runde läuft einmal im Monat vor der Planungssitzung und wird von der Person angestossen.
+Führe die Trendrunde für **$ARGUMENTS** durch. Die Marke muss in der Marken-Liste von `Einstellungen/ueber-mich.md` stehen; fehlt sie oder ist das Argument leer, frag mit einer Auswahlfrage, welche Marke gemeint ist. Ablauf und Format der Einträge stehen im Agenten `trends` und in `Wissen/Social-Media/Datenformat.md`; lies beides zuerst. Die Runde läuft einmal im Monat vor der Planungssitzung und wird von der Person angestossen.
 
 1. **Credits prüfen.** `vidiq_balance` abfragen, falls verfügbar. Eine Runde für eine Marke braucht vidIQ-Credits für Ebene 1, Branche und das Anschauen von höchstens drei Videos, dazu Firecrawl-Credits (Preise: siehe Anbieter). Reicht es nicht, die Person mit einer Auswahlfrage fragen (weniger Videos anschauen, warten bis zur Erneuerung, höherer Tarif, Gratisweg ohne vidIQ).
 2. **Gemeinsame Ebenen wiederverwenden.** In `command-center/Daten/Trends/` nachsehen, ob es Einträge der Ebenen 1 und 2 gibt (Marke «Alle»), deren `runde` höchstens 7 Tage alt ist. Wenn ja, diese verwenden. Wenn nein, den Agenten `trends` zuerst nur die Ebenen 1 und 2 für alle Marken machen lassen (überschreibt `Wissen/Social-Media/Plattformweite-Trends.md`).

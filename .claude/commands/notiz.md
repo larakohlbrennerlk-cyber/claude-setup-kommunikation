@@ -5,7 +5,7 @@ argument-hint: "<Thema> [Bereich]"
 
 Lege eine Wissensnotiz zu **$ARGUMENTS** an.
 
-Lies zuerst `.claude/regeln/ueber-mich.md`, soweit es für die Wahl des Bereichs nötig ist: welche Bereiche die Person nutzt und welche Werkzeuge verbunden sind. Es gilt, was dort eingetragen ist.
+Lies zuerst `Einstellungen/ueber-mich.md`, soweit es für die Wahl des Bereichs nötig ist: welche Bereiche die Person nutzt und welche Werkzeuge verbunden sind. Es gilt, was dort eingetragen ist.
 
 1. **Zuerst suchen, dann schreiben.** Durchsuche Dateinamen und das Frontmatter-Feld `titel` im ganzen Vault nach dem Thema. Gibt es schon eine Notiz dazu, ergänze diese und sag das, statt eine zweite anzulegen.
 2. **Bereich bestimmen.** `Arbeit/`, `Marken/<Marke>/` oder `Wissen/<Thema>/` (Kommunikation, Social-Media, Video, KI-Setup). Ist der Bereich nicht klar und aus dem Auftrag nicht ableitbar, frag nach, statt nach `00-Eingang/` auszuweichen.

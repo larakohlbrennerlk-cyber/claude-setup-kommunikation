@@ -7,7 +7,7 @@ Führe die Person durch die Einrichtung dieses Setups. Du bist dabei Begleiterin
 
 ## Regeln für den Ablauf
 
-- Lies zuerst `.claude/regeln/ueber-mich.md`. Steht dort `einrichtung_schritt: N` mit N grösser als 0 oder hat die Person `$ARGUMENTS` angegeben, frag, ob sie bei diesem Schritt weitermachen oder von vorn beginnen will.
+- Lies zuerst `Einstellungen/ueber-mich.md`. Steht dort `einrichtung_schritt: N` mit N grösser als 0 oder hat die Person `$ARGUMENTS` angegeben, frag, ob sie bei diesem Schritt weitermachen oder von vorn beginnen will.
 - Nach jedem abgeschlossenen Schritt schreibst du das Ergebnis in `ueber-mich.md` und setzt `einrichtung_schritt` hoch. So lässt sich die Einrichtung unterbrechen.
 - Jeder Schritt darf übersprungen werden. Ein übersprungener Schritt wird in `ueber-mich.md` als «übersprungen» vermerkt, nicht erfunden.
 - Nenne am Anfang jedes Schritts in einem Satz, wozu er dient und wie lange er etwa dauert.

@@ -5,7 +5,7 @@ argument-hint: "<Dateipfad oder Meeting-Titel>"
 
 Zieh den Extrakt zum Meeting **$ARGUMENTS** in den Vault.
 
-Lies zuerst, was in `.claude/regeln/ueber-mich.md` unter Werkzeuge steht (wo liegen Aufgaben) und unter Schreibweise.
+Lies zuerst, was in `Einstellungen/ueber-mich.md` unter Werkzeuge steht (wo liegen Aufgaben) und unter Schreibweise.
 
 1. **Prüfen, ob es das schon gibt.** Den Vault nach Datum und Titel durchsuchen (`grep`). Steht das Meeting schon in einer Notiz, ist es übernommen. Sag das und hör auf.
 2. **Quelle holen.** Transkript und Zusammenfassung aus dem Werkzeug lesen, in dem sie liegen (Datei oder Aufnahmewerkzeug). Das Transkript bleibt dort, es wird nicht kopiert.

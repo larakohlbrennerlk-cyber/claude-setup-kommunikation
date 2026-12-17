@@ -5,12 +5,12 @@ bereich: Wissen
 
 # Schreibregeln
 
-Gilt für Notizen im Vault und für Antworten, und verschärft für Texte der Kommunikationsarbeit, die unter dem Namen der Person oder einer Marke rausgehen. Schreibweise (Schweizer ss oder deutsches ß) und Anrede stehen in `.claude/regeln/ueber-mich.md`.
+Gilt für Notizen im Vault und für Antworten, und verschärft für Texte der Kommunikationsarbeit, die unter dem Namen der Person oder einer Marke rausgehen. Schreibweise (Schweizer ss oder deutsches ß) und Anrede stehen in `Einstellungen/ueber-mich.md`.
 
 Zwei Dateien ergänzen diese Regeln:
 
 - `Marken/<Marke>/Steckbrief.md`: Markenton, Wörter, die die Marke nutzt oder meidet. Gilt für Texte im Namen dieser Marke.
-- `.claude/regeln/ueber-mich.md`: persönliche Verbote und Vorlieben der Person (Wörter, Wendungen, Satzbau), Hintergrund und Perspektive.
+- `Einstellungen/ueber-mich.md`: persönliche Verbote und Vorlieben der Person (Wörter, Wendungen, Satzbau), Hintergrund und Perspektive.
 
 ## Nüchtern schreiben
 
@@ -36,7 +36,7 @@ Mails, Konzepte, Präsentationen, Pitches, Social-Texte, Angebote, Notizen.
 - **Keine Steigerung über «jede/alles» («länger als jedes Meeting», «mehr als jede App»).** Das klingt nach Textgenerator. Schlicht sagen, was war, in der Alltagssprache der Person.
 - **Zusammenhängend schreiben.** Sätze knüpfen am Stichwort des vorigen an und sind durch damit, dabei, zugleich, jedoch, allerdings, sodass oder weil verbunden. Ein Absatz geht von der Aussage über den Beleg zur Folgerung, und Abschnitte enden mit einem Satz, der auf das Folgende verweist. Studien stehen im Präsens, die Autorinnen und Autoren am Satzanfang, das Jahr in Klammern, höchstens ein bis zwei Zahlen pro Satz. Keine Reihung kurzer Einzelsätze, wo ein Anschluss die Verbindung herstellen kann, und keine Studienliste ohne Einordnung. Gibt es einen Text der Person als Stilprofil (Fundort in `ueber-mich.md`), gilt dessen Satzbau; die Regel zu Semikolons oben gilt trotzdem.
 - **Konkret statt allgemein.** Beispiele, Zahlen und Namen aus dem echten Kontext statt Leerformeln.
-- **Aus der Perspektive der Person und mit ihrem Hintergrund.** Siehe `.claude/regeln/ueber-mich.md`.
+- **Aus der Perspektive der Person und mit ihrem Hintergrund.** Siehe `Einstellungen/ueber-mich.md`.
 - **Nichts erfinden, was die Person erlebt hat.** Keine Gefühle, Rollen oder Erlebnisse behaupten, die nicht in ihren Notizen stehen. Beim Abliefern nennen, welche Stellen sie prüfen soll.
 - **Vor Ideen für einen Betrieb dessen Kanäle ansehen.** Content-Ideen für eine Bewerbung oder ein Gespräch bauen auf dem auf, was der Betrieb schon postet. Lässt sich Instagram oder TikTok nicht direkt abrufen, zuerst über die Websuche (`site:instagram.com <handle>`) die vorhandenen Beiträge sammeln und erst dann vorschlagen, was dazukommt. Ideen nicht als neu verkaufen, wenn der Betrieb sie schon umsetzt.
 - **Interna schützen.** Keine internen Zahlen, Strategieinhalte, Projektnamen oder Namen von Kolleginnen und Kollegen in Texten, die das Haus verlassen.

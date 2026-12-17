@@ -4,7 +4,7 @@ bereich: Kurs
 ---
 # Kurs: Schritt für Schritt
 
-Der Kurs führt durch das ganze Setup bis zum ersten echten Auftrag. Er startet, wenn du «Starte den Kurs» schreibst (oder `/kurs`). Jeder Schritt hat Erklärung, Aufgabe und einen Hinweis «Gut zu wissen». Der Stand wird in `.claude/regeln/ueber-mich.md` unter `kurs_modul` gemerkt.
+Der Kurs führt durch das ganze Setup bis zum ersten echten Auftrag. Er startet, wenn du «Starte den Kurs» schreibst (oder `/kurs`). Jeder Schritt hat Erklärung, Aufgabe und einen Hinweis «Gut zu wissen». Der Stand wird in `Einstellungen/ueber-mich.md` unter `kurs_modul` gemerkt.
 
 | Schritt | Thema | Dauer | Pflicht |
 |---|---|---|---|

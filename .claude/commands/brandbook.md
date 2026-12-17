@@ -5,7 +5,7 @@ argument-hint: "<Marke>"
 
 Erstelle oder ergänze den Steckbrief der Marke **$ARGUMENTS** und baue daraus den Stil-Agenten. Der Steckbrief ist die Grundlage dafür, dass Claude schreibt wie die Marke. Der wichtigste Teil sind die Textbeispiele in Frage 10.
 
-Lies zuerst `.claude/regeln/ueber-mich.md` (Schreibweise, Marken-Tabelle, Werkzeuge) und `Vorlagen/Steckbrief.md`. Die 15 Fragen stehen nur in der Vorlage, kopiere sie nicht in diese Datei und ändere ihren Wortlaut nicht.
+Lies zuerst `Einstellungen/ueber-mich.md` (Schreibweise, Marken-Tabelle, Werkzeuge) und `Vorlagen/Steckbrief.md`. Die 15 Fragen stehen nur in der Vorlage, kopiere sie nicht in diese Datei und ändere ihren Wortlaut nicht.
 
 ## Vorbereitung
 

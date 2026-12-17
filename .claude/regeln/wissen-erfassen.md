@@ -1,6 +1,6 @@
 # Wissen erfassen
 
-Wie eine Notiz aussieht und wo sie hingehört. Das Wissen liegt im Vault. Welche Werkzeuge verbunden sind (Drive, Gmail), steht in `.claude/regeln/ueber-mich.md`, Abschnitt Werkzeuge.
+Wie eine Notiz aussieht und wo sie hingehört. Das Wissen liegt im Vault. Welche Werkzeuge verbunden sind (Drive, Gmail), steht in `Einstellungen/ueber-mich.md`, Abschnitt Werkzeuge.
 
 ## Zusammenfassungen sind immer genau zwei Sätze
 

@@ -11,7 +11,7 @@ Die vidIQ- und Firecrawl-Tools im Frontmatter nutzt du, falls sie verfügbar sin
 
 ## Zuerst lesen
 
-1. `.claude/regeln/ueber-mich.md` und `Marken/<Marke>/Steckbrief.md` der Marke sowie den Stil-Agenten `.claude/agents/stil-<marke>.md`, falls er existiert.
+1. `Einstellungen/ueber-mich.md` und `Marken/<Marke>/Steckbrief.md` der Marke sowie den Stil-Agenten `.claude/agents/stil-<marke>.md`, falls er existiert.
 2. `Wissen/Social-Media/Datenformat.md`: so sind die Dateien aufgebaut, die du schreibst.
 3. Die Notizen unter `Wissen/Social-Media/` zu fremden Videos in eigenen Reels (Remix, Stitch, Rechtliches), falls vorhanden, und `Marken/<Marke>/Suchfelder.md` (frühere Suchen).
 4. Den Redaktionsplan (`command-center/Daten/Plan/`, Feld `marke`), damit keine Idee doppelt kommt.

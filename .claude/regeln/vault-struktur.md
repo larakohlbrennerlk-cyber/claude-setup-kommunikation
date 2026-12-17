@@ -1,6 +1,6 @@
 # Vault-Struktur
 
-Dieses Repo ist gleichzeitig der Obsidian-Vault. Es gibt nur diese Bereiche: `Arbeit/`, `Marken/`, `Wissen/`, `00-Eingang/` und `Vorlagen/`. Jeder Bereichsordner hat eine gleichnamige Übersichtsdatei (`Arbeit/Arbeit.md`), die auf die Inhalte verlinkt.
+Dieses Repo ist gleichzeitig der Obsidian-Vault. Es gibt nur diese Bereiche: `Arbeit/`, `Marken/`, `Wissen/`, `00-Eingang/` und `Vorlagen/`, dazu `Einstellungen/` mit dem Profil der Person. Jeder Bereichsordner hat eine gleichnamige Übersichtsdatei (`Arbeit/Arbeit.md`), die auf die Inhalte verlinkt.
 
 ## Die Ordner
 

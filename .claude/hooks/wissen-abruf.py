@@ -10,7 +10,7 @@ ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 VIDEO = re.compile(r"\b(video|videos|reel|reels|tiktok|short|shorts|clip|clips|schnitt|schneiden|film|filme|"
                    r"erklaervideo|eventfilm|animation|animieren|motion|uebergang|uebergaenge|effekt|effekte|intro|outro|"
                    r"hyperframes|voiceover)\b")
-SKIP = {".git", ".claude", "Vorlagen", "node_modules", "00-Eingang", "command-center"}
+SKIP = {".git", ".claude", "Vorlagen", "node_modules", "00-Eingang", "command-center", "Einstellungen"}
 STOP = set("""
 aber alle allem allen aller alles also auch dass dann dazu denn dich dies diese diesem diesen dieser dieses doch
 dort durch eine einem einen einer eines einfach etwas euch gibt haben habe hast hatte hier ihre ihrem ihren ihrer
