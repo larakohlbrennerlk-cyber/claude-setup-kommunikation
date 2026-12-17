@@ -6,7 +6,7 @@ bereich: Kurs
 
 ## Erklärung
 
-Der Strategie-Assistent (`kommunikationsstrategie`) arbeitet nach dem FHNW-Modell: Ziele aus der Organisation ableiten, Zielgruppen nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling. Er schreibt Entwürfe und Prüfberichte und veröffentlicht nichts.
+Der Strategie-Assistent (`kommunikationsstrategie`) arbeitet nach der Communicated-by-L-Methode (Grundlage: integriertes Kommunikationsmanagement der FHNW): Ziele aus der Organisation ableiten, Zielgruppen nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling. Er schreibt Entwürfe und Prüfberichte und veröffentlicht nichts.
 
 ## Aufgabe
 
