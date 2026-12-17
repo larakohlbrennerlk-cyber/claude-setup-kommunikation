@@ -234,6 +234,9 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 
 .flow .go{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:22px 0 0}
 .flow .go .btn{font-size:13px}
+.flow .go .hint{font-size:13.5px;color:var(--mute);flex:1 1 260px}
+.flow .go .alt{flex:1 0 100%;font-size:13px;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.flow .go .copy{cursor:pointer;border:0;font-family:inherit}
 .flow .go .cp{all:unset;cursor:pointer;color:var(--wine);text-decoration:underline;text-underline-offset:4px;font-size:13px}
 .flow .go .cp:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .flow .go .cmd{flex:1 0 100%;font-size:12.5px;color:var(--mute);background:var(--bg);border-left:2px solid var(--wine);padding:8px 12px;line-height:1.5}
@@ -451,13 +454,13 @@ const ARROW='<svg viewBox="0 0 40 90" width="40" height="90" aria-hidden="true">
 M.forEach((m,i)=>{
  const li=document.createElement('li');li.className='step';li.id='s'+i;li.hidden=true;
  const last=i==M.length-1;
- li.innerHTML=`<article><div class="num">${i}</div><div class="body"><h3>${m[0]}</h3><p class="what">${m[1]}</p><div class="why"><span>Warum du das brauchst</span>${m[2]}</div><ol>${m[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="extra"></div><div class="go"><a class="btn" target="_blank" rel="noopener">In Claude starten →</a><button type="button" class="cp">Befehl kopieren</button><code class="cmd"></code></div><div class="tip"><b>Gut zu wissen</b>${m[4]}</div></div></article><div class="nav2">${i>0?'<button type="button" class="prev">← Zurück</button>':'<span></span>'}${last?'<span></span>':`<button type="button" class="next">Weiter: ${M[i+1][0]} →</button>`}</div>`;
+ li.innerHTML=`<article><div class="num">${i}</div><div class="body"><h3>${m[0]}</h3><p class="what">${m[1]}</p><div class="why"><span>Warum du das brauchst</span>${m[2]}</div><ol>${m[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="extra"></div><div class="go"><button type="button" class="btn copy">Befehl kopieren</button><span class="hint">In Claude Code einfügen, in deinem Setup-Ordner. So bleibst du in einer Sitzung.</span><code class="cmd"></code><a class="alt" target="_blank" rel="noopener">Oder: neuen Chat im Browser öffnen (ohne dein Setup)</a></div><div class="tip"><b>Gut zu wissen</b>${m[4]}</div></div></article><div class="nav2">${i>0?'<button type="button" class="prev">← Zurück</button>':'<span></span>'}${last?'<span></span>':`<button type="button" class="next">Weiter: ${M[i+1][0]} →</button>`}</div>`;
  flow.appendChild(li);
  const tab=document.createElement('a');tab.href='#s'+i;tab.innerHTML='<b>'+i+'</b> '+m[0];tab.onclick=e=>{e.preventDefault();show(i)};bar.appendChild(tab);
  const prompt=m[7]||('Starte den Kurs bei Schritt '+i+': '+m[0]+'.');
- li.querySelector('.go .btn').href='https://claude.ai/new?q='+encodeURIComponent(prompt);
+ li.querySelector('.go .alt').href='https://claude.ai/new?q='+encodeURIComponent(prompt);
  li.querySelector('.go .cmd').textContent=prompt;
- const cp=li.querySelector('.go .cp');cp.onclick=()=>{try{navigator.clipboard.writeText(prompt).then(()=>{cp.textContent='Kopiert'},()=>{cp.textContent='Markieren und kopieren'})}catch(e){cp.textContent='Markieren und kopieren'}};
+ const cp=li.querySelector('.go .copy');cp.onclick=()=>{try{navigator.clipboard.writeText(prompt).then(()=>{cp.textContent='Kopiert ✓'},()=>{cp.textContent='Markieren und kopieren'})}catch(e){cp.textContent='Markieren und kopieren'}};
  const nx=li.querySelector('.next');if(nx)nx.onclick=()=>show(i+1);const pv=li.querySelector('.prev');if(pv)pv.onclick=()=>show(i-1);
  if(m[6]){li.querySelector('.extra').appendChild(document.getElementById(m[6]).content.cloneNode(true))}
 });
