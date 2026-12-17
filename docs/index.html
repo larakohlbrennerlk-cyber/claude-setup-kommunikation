@@ -133,14 +133,14 @@ footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute)}
 .btn{transition:background .2s,color .2s,transform .14s cubic-bezier(.23,1,.32,1)}
 
 /* ===== E: Collage-Hero ===== */
-.collage{position:relative;height:720px;margin-bottom:8px}
+.collage{position:relative;height:780px;margin-bottom:8px}
 .collage>*{position:absolute}
 .collage h1{left:0;top:24px;margin:0;font-size:clamp(56px,7.6vw,108px);line-height:.95;letter-spacing:-.02em;max-width:56%}
 .collage h1 em{font-style:italic;color:var(--wine);position:relative;white-space:nowrap}
 .collage h1 em svg{position:absolute;left:-6%;top:-14%;width:112%;height:134%;pointer-events:none}
-.collage .lead{left:0;top:410px;width:min(500px,44%);margin:0;color:var(--mute);font-size:16px;line-height:1.65}
-.collage .btns{left:0;top:540px}
-.collage .hand{left:0;top:630px;font-size:38px;transform:rotate(-2deg)}
+.collage .lead{left:0;top:400px;width:min(500px,44%);margin:0;color:var(--mute);font-size:16px;line-height:1.65}
+.collage .btns{left:0;top:590px}
+.collage .hand{left:0;top:690px;font-size:38px;transform:rotate(-2deg)}
 .cc-card{right:0;top:10px;width:380px;background:#fff;padding:28px;transform:rotate(3deg);box-shadow:0 10px 24px -6px rgba(20,27,36,.2)}
 .cc-card .tape{position:absolute;left:36%;top:-14px;width:100px;height:30px;background:var(--pale);opacity:.85;transform:rotate(-4deg)}
 .cc-card .k{font-size:11px;letter-spacing:.1em;color:var(--wine);font-weight:500;margin:0 0 4px}
@@ -377,7 +377,7 @@ M.forEach((m,i)=>{
  const nx=li.querySelector('.next');if(nx)nx.onclick=()=>show(i+1);const pv=li.querySelector('.prev');if(pv)pv.onclick=()=>show(i-1);
  if(m[6]){li.querySelector('.extra').appendChild(document.getElementById(m[6]).content.cloneNode(true))}
 });
-function show(i,noscroll){i=Math.max(0,Math.min(M.length-1,i));[...flow.children].forEach((x,k)=>x.hidden=k!=i);[...bar.children].forEach((t,k)=>{t.classList.toggle('on',k==i);t.classList.toggle('done',k<i);if(k==i)t.scrollIntoView({block:'nearest',inline:'center'})});history.replaceState(null,'','#s'+i);if(!noscroll)document.getElementById('kurs').scrollIntoView();}
+function show(i,noscroll){i=Math.max(0,Math.min(M.length-1,i));[...flow.children].forEach((x,k)=>x.hidden=k!=i);[...bar.children].forEach((t,k)=>{t.classList.toggle('on',k==i);t.classList.toggle('done',k<i);if(k==i)bar.scrollTo({left:t.offsetLeft-(bar.clientWidth-t.offsetWidth)/2,behavior:'auto'})});if(!noscroll){history.replaceState(null,'','#s'+i);document.getElementById('kurs').scrollIntoView();}}
 show(parseInt((location.hash.match(/s(\d+)/)||[0,0])[1]),true);
 </script>
 </body>

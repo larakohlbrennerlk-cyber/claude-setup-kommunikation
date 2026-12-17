@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/vorlagen-schutz.py\""
+            "command": "sh -c 'for p in python3 python py; do if command -v \"$p\" >/dev/null 2>&1; then exec \"$p\" \"$0\"; fi; done; echo \"Python fehlt. Hooks sind aus.\" >&2; exit 0' \"$CLAUDE_PROJECT_DIR/.claude/hooks/vorlagen-schutz.py\""
           }
         ]
       }
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/frontmatter-pruefen.py\""
+            "command": "sh -c 'for p in python3 python py; do if command -v \"$p\" >/dev/null 2>&1; then exec \"$p\" \"$0\"; fi; done; echo \"Python fehlt. Hooks sind aus.\" >&2; exit 0' \"$CLAUDE_PROJECT_DIR/.claude/hooks/frontmatter-pruefen.py\""
           }
         ]
       }
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/wissen-abruf.py\""
+            "command": "sh -c 'for p in python3 python py; do if command -v \"$p\" >/dev/null 2>&1; then exec \"$p\" \"$0\"; fi; done; echo \"Python fehlt. Hooks sind aus.\" >&2; exit 0' \"$CLAUDE_PROJECT_DIR/.claude/hooks/wissen-abruf.py\""
           }
         ]
       }
@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.py\""
+            "command": "sh -c 'for p in python3 python py; do if command -v \"$p\" >/dev/null 2>&1; then exec \"$p\" \"$0\"; fi; done; echo \"Python fehlt. Hooks sind aus.\" >&2; exit 0' \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.py\""
           }
         ]
       }

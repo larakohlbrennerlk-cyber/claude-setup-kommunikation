@@ -6,7 +6,7 @@ bereich: Kurs
 
 ## Erklärung
 
-Du bekommst einen Assistenten, der Kommunikation so schreibt, wie deine Marke klingt. Der Kurs hat neun Schritte. Jeder erklärt, was du bekommst, gibt dir einen kleinen Auftrag und prüft mit einer Frage. Alle Fragen kommen zum Anklicken.
+Du bekommst einen Assistenten, der Kommunikation so schreibt, wie deine Marke klingt. Der Kurs hat elf Schritte. Jeder erklärt, was du bekommst, gibt dir einen kleinen Auftrag und prüft mit einer Frage. Alle Fragen kommen zum Anklicken.
 
 ## Aufgabe
 

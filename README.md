@@ -13,7 +13,7 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 | Kurs | `/kurs` ist ein geführter Kurs in elf Schritten, rein inhaltlich: Marke, Arbeitsweise, Strategie, Social Media (Agenten und Command Center), Video (Schnitt, Effekte und CapCut), Wissen, Wahl der Werkzeuge. Die Schritte stehen auch als Notizen in `Kurs/`. |
 | Einrichtung | `/start` führt durch Profil, Marken, Bereiche, Werkzeuge, Steckbrief und Probelauf. `/brandbook <Marke>` erstellt den Steckbrief und den Stil-Agenten der Marke. |
 | Kommunikationsstrategie | Agent `kommunikationsstrategie` (Ziele aus der Organisation ableiten, Zielgruppen-Ziele nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling), Agent `marke-benennen`, Skill `pitch-design` für Kundenpitches |
-| Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`, `social-sekretaerin`; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |
+| Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`; einen Reel- oder TikTok-Link schickst du einfach in den Chat, Claude schaut ihn an und legt ihn ab; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |
 | Video | Agent `video-berater` (Werkzeug, Ablauf, Prompt, Kosten, Recht), Schnitt-Agenten, Skills `shortform-schnitt` und `film-pipeline`, Effekte-Galerie |
 | Wissen | `/notiz`, `/meeting`, `/takeaways` legen Notizen nach Vorlage an, ein Hook legt passende Notizen vor jede Antwort |
 | Lernen | `/fehler-merken` trägt eine Korrektur als Regel ein, damit sie in jeder künftigen Session gilt |
@@ -24,6 +24,8 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 - Git
 - Python 3.9 oder neuer (für Hooks und das Command Center)
 - Optional: [Obsidian](https://obsidian.md) zum Lesen und Bearbeiten des Vaults
+- Nur für den Bereich Video: ffmpeg und ffprobe, das Python-Paket numpy (`pip install numpy`) und für HyperFrames-Renders Node 22 oder neuer. Fehlt ffmpeg, greifen die Skripte auf `pip install imageio-ffmpeg` zurück.
+- Windows: Die Hooks suchen `python3`, `python` und `py` in dieser Reihenfolge. Python von python.org mit «Add python.exe to PATH» installieren.
 - Optional, je nach Bereich: Connectoren für Google Drive, Gmail, Kalender, und kostenpflichtige Dienste für Video (Higgsfield, ElevenLabs, HyperFrames, vidIQ). Preise stehen beim Anbieter. Ohne sie funktionieren die Bereiche Strategie, Wissen, Social-Media-Planung und Assistenz im Vault.
 
 ## Einrichten
@@ -76,7 +78,7 @@ CLAUDE.md                 Regeln für jede Session, kurz gehalten
 Marken/<Marke>/           Steckbrief und Notizen pro Marke
 Arbeit/  Wissen/          Projekte, Aufgaben, Fachwissen, Methoden
 Vorlagen/                 Vorlagen für neue Notizen, werden nicht verändert
-Kurs/                     die neun Schritte des Kurses (`/kurs`)
+Kurs/                     die elf Schritte des Kurses (`/kurs`)
 command-center/           lokale Web-App und ihre Daten
 00-Eingang/               Unsortiertes
 ```
