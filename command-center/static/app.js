@@ -397,6 +397,65 @@ function viewLink() {
     <div id="res"></div>
   </div>`;
 }
+
+function viewEingang() {
+  return `<h1>Eingang</h1>
+  <p class="lede">Alles, was dir für Social Media begegnet, kommt hier hinein: Links zu TikToks und Reels, Screenshots, Videodateien, PDFs, Artikel. Claude ordnet es ein: ein Beitrag zum Nachbauen wird Inspo, eine Beobachtung wird Signal, Wissen wird Notiz im Vault. Marke: <b>${esc(brand)}</b>.</p>
+  <div class="panel">
+    <div class="dropbox" id="dropbox" tabindex="0" role="button" aria-label="Dateien hierher ziehen oder auswählen">
+      <b>Hier ablegen</b><span>Dateien hineinziehen, Link oder Text einfügen (Strg+V) oder klicken zum Auswählen</span>
+      <input type="file" id="eingfile" multiple hidden>
+    </div>
+    <label for="eingtext">Link oder Text</label>
+    <textarea id="eingtext" rows="3" placeholder="https://www.tiktok.com/@konto/video/…"></textarea>
+    <div class="row"><button class="btn" id="eingsend" type="button">Ablegen</button></div>
+    <div id="eingres" role="status" aria-live="polite"></div>
+  </div>`;
+}
+function bindEingang() {
+  const box = $("#dropbox"), fin = $("#eingfile"), res = $("#eingres");
+  async function senden(items) {
+    if (!items.length) return;
+    const b = $("#eingsend"); b.disabled = true;
+    res.innerHTML = `<div class="skel"></div><div class="skel" style="width:70%"></div><p class="sub">Claude liest und ordnet ein (${items.length} ${items.length === 1 ? "Stück" : "Stücke"}).</p>`;
+    try {
+      const j = await post("/api/eingang", {items, marke: brand});
+      DATA = null;
+      res.innerHTML = `<div class="panel"><p style="white-space:pre-wrap">${esc(j.antwort)}</p>${j.geaendert.length ? `<p class="sub">Angelegt: ${j.geaendert.map(esc).join(", ")}</p>` : ""}</div>`;
+      $("#eingtext").value = "";
+    } catch (e) { res.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    b.disabled = false;
+  }
+  async function ausDateien(files) {
+    const items = [];
+    for (const f of files) items.push({name: f.name || "Datei", typ: f.type, daten: await readUrl(f)});
+    return items;
+  }
+  box.onclick = () => fin.click();
+  box.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fin.click(); } };
+  fin.onchange = async () => { senden(await ausDateien([...fin.files])); fin.value = ""; };
+  box.addEventListener("dragover", ev => { ev.preventDefault(); box.classList.add("over"); });
+  box.addEventListener("dragleave", () => box.classList.remove("over"));
+  box.addEventListener("drop", async ev => {
+    ev.preventDefault(); ev.stopPropagation(); box.classList.remove("over");
+    const items = await ausDateien([...(ev.dataTransfer.files || [])]);
+    const t = (ev.dataTransfer.getData("text/uri-list") || ev.dataTransfer.getData("text/plain") || "").trim();
+    if (t && !items.length) items.push({text: t});
+    senden(items);
+  });
+  $("#eingsend").onclick = () => { const t = $("#eingtext").value.trim(); if (t) senden([{text: t}]); };
+}
+document.addEventListener("paste", async ev => {
+  if (location.hash !== "#eingang" || document.activeElement?.id === "eingtext") return;
+  const f = [...(ev.clipboardData?.files || [])]; const t = ev.clipboardData?.getData("text") || "";
+  if (!f.length && !t.trim()) return;
+  ev.preventDefault();
+  const items = []; for (const x of f) items.push({name: x.name && x.name !== "image.png" ? x.name : "screenshot.png", typ: x.type, daten: await readUrl(x)});
+  if (t.trim()) items.push({text: t.trim()});
+  const b = $("#eingres"); if (!b) return;
+  try { b.innerHTML = `<div class="skel"></div><p class="sub">Claude liest und ordnet ein.</p>`; const j = await post("/api/eingang", {items, marke: brand}); DATA = null; b.innerHTML = `<div class="panel"><p style="white-space:pre-wrap">${esc(j.antwort)}</p></div>`; }
+  catch (e) { b.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+});
 function renderDraft(d) {
   const i = d.info || {};
   $("#res").innerHTML = `<div class="field"><label>Titel</label><input type="text" id="f-titel" value="${esc(d.titel)}"></div>
@@ -644,7 +703,7 @@ async function route() {
     } catch (e) { app.innerHTML = `<div class="empty"><b>Daten nicht geladen.</b> ${esc(e.message)}</div>`; return; }
   }
   if (!brand) { app.innerHTML = `<div class="empty"><b>Noch keine Marke angelegt.</b> Lege mit <code>/brandbook</code> eine Marke an. Es entsteht ein Ordner unter <code>Marken/</code>, und die Marke erscheint hier oben.</div>`; return; }
-  app.innerHTML = {heute: viewHeute, inspo: viewInspo, plan: viewPlan, board: viewBoard, trends: viewTrends, alle: viewAlle, effekte: viewEffekte, ablauf: viewAblauf, link: viewLink}[v]?.() || viewHeute();
+  app.innerHTML = {heute: viewHeute, inspo: viewInspo, plan: viewPlan, board: viewBoard, trends: viewTrends, alle: viewAlle, effekte: viewEffekte, ablauf: viewAblauf, link: viewLink, eingang: viewEingang}[v]?.() || viewHeute();
   if (v === "inspo") {
     $("#sf")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { statusF = b.dataset.s; shown = 12; route(); } });
     $("#pf")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { plat = b.dataset.p; shown = 12; route(); } });
@@ -690,6 +749,7 @@ async function route() {
     app.querySelectorAll("[data-abstep]").forEach(b => b.addEventListener("click", () => { abStep = +b.dataset.abstep; route(); }));
     app.querySelectorAll("[data-abgo]").forEach(b => b.addEventListener("click", () => { abStep = Math.max(0, Math.min(3, abStep + +b.dataset.abgo)); route(); }));
   }
+  if (v === "eingang") bindEingang();
   if (v === "link") { bindLink(); if (draft) renderDraft(draft); }
 }
 window.addEventListener("hashchange", route);

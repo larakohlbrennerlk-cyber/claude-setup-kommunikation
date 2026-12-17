@@ -1,8 +1,8 @@
 ---
-titel: Schritt 8, Wissen sammeln
+titel: Schritt 9, Wissen sammeln
 bereich: Kurs
 ---
-# Schritt 8, Wissen sammeln
+# Schritt 9, Wissen sammeln
 
 ## Erklärung
 

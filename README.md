@@ -10,7 +10,7 @@ Das Setup kennt am Anfang weder dich noch deine Marken. Du richtest es mit `/sta
 
 | Bereich | Was Claude dafür mitbringt |
 |---|---|
-| Kurs | `/kurs` ist ein geführter Kurs in elf Schritten, rein inhaltlich: Marke, Arbeitsweise, Strategie, Social Media (Agenten und Command Center), Video (Schnitt, Effekte und CapCut), Wissen, Wahl der Werkzeuge. Die Schritte stehen auch als Notizen in `Kurs/`. |
+| Kurs | `/kurs` ist ein geführter Kurs in zwölf Schritten, rein inhaltlich: Marke, Arbeitsweise, Strategie, Social Media (Agenten und Command Center), Video (Schnitt, Effekte und CapCut), Wissen, Wahl der Werkzeuge. Die Schritte stehen auch als Notizen in `Kurs/`. |
 | Einrichtung | `/start` führt durch Profil, Marken, Bereiche, Werkzeuge, Steckbrief und Probelauf. `/brandbook <Marke>` erstellt den Steckbrief und den Stil-Agenten der Marke. |
 | Kommunikationsstrategie | Agent `kommunikationsstrategie` (Ziele aus der Organisation ableiten, Zielgruppen-Ziele nach Wissen, Einstellung und Verhalten, Botschaften, Leit- und Zielmedium, Controlling), Agent `marke-benennen`, Skill `pitch-design` für Kundenpitches |
 | Social Media | Agenten `redaktion`, `redaktionsplan`, `trends`, `auswertung`; einen Reel- oder TikTok-Link schickst du einfach in den Chat, Claude schaut ihn an und legt ihn ab; Befehle `/trendrunde` und `/signalrunde`; das Command Center als lokale Übersicht |
@@ -79,7 +79,7 @@ Einstellungen/            ueber-mich.md, dein Profil (liegt ausserhalb von .clau
 Marken/<Marke>/           Steckbrief und Notizen pro Marke
 Arbeit/  Wissen/          Projekte, Aufgaben, Fachwissen, Methoden
 Vorlagen/                 Vorlagen für neue Notizen, werden nicht verändert
-Kurs/                     die elf Schritte des Kurses (`/kurs`)
+Kurs/                     die zwölf Schritte des Kurses (`/kurs`)
 command-center/           lokale Web-App und ihre Daten
 00-Eingang/               Unsortiertes
 ```

@@ -423,3 +423,9 @@ h2{font-size:12px;letter-spacing:.14em;font-weight:600}
 .btn,.pill,.chip,.brands button,.filters button,.more button,.chatform textarea,.panel input[type=url],.panel input[type=text],.panel textarea,.eform input:not([type=checkbox]),.eform select,.eform textarea{border-radius:999px}
 .panel textarea,.chatform textarea,.eform textarea{border-radius:14px}
 .msg{border-radius:16px}
+
+.dropbox{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:48px 24px;margin-bottom:22px;border:2px dashed var(--line,#c9d3dd);border-radius:18px;cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s cubic-bezier(.34,1.4,.64,1)}
+.dropbox b{font-size:20px}.dropbox span{color:var(--mute,#5b6672);font-size:14px}
+.dropbox:hover,.dropbox:focus-visible{border-color:var(--accent);outline:none}
+.dropbox.over{transform:scale(1.01)}
+@media (prefers-reduced-motion:reduce){.dropbox{transition:none}}

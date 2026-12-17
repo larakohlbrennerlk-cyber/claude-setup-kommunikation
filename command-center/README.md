@@ -16,7 +16,7 @@ Voraussetzung ist Python 3.9 oder neuer.
 
 | Variable | Pflicht | Wirkung |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | für «Link ablegen» und «Chat» | Beide Funktionen rufen die Claude-API auf. Pro Nachricht entstehen laut Anbieter wenige Rappen Kosten, aktuelle Preise siehe Anbieter. Ohne Schlüssel funktioniert der Rest der App. |
+| `ANTHROPIC_API_KEY` | für «Eingang», «Link ablegen» und «Chat» | Beide Funktionen rufen die Claude-API auf. Pro Nachricht entstehen laut Anbieter wenige Rappen Kosten, aktuelle Preise siehe Anbieter. Ohne Schlüssel funktioniert der Rest der App. |
 | `CC_MODEL` | nein | Modell für «Link ablegen» und Chat. Standard: `claude-sonnet-5-5`. |
 | `CC_NAME` | nein | Name für die Begrüssung in «Heute» («Guten Morgen, Name.»). Ohne Wert steht die Begrüssung ohne Namen. |
 | `PORT` | nein | Port des Servers. |
@@ -35,6 +35,7 @@ Der Wert `Alle` bei Trends und Effekten gilt für jede Marke und erscheint nicht
 
 ## Ansichten
 
+- **Eingang**: Ablage per Drag and Drop oder Einfügen (Strg+V): Links, Screenshots, Videodateien, PDFs, Texte. Claude ordnet jedes Stück ein: Beitrag zum Nachbauen wird Inspo, Beobachtung wird Signal, Wissen wird Notiz unter `Wissen/Social-Media/`. Bilder liegen unter `Daten/bilder/`, Videodateien unter `00-Eingang/` (nicht gesichtet, Eintrag trägt «nicht gesehen»). Braucht `ANTHROPIC_API_KEY`. Hooks entstehen hier nicht, dafür gibt es den Agenten `hook-konzept` (Kursschritt 6).
 - **Heute**: Pipeline (Anzahl Beiträge je Stufe), Woche mit Terminen, Richtung aus dem Kompass, nächster Beitrag, übrige Kompass-Karten.
 - **Inspo**: Kacheln von Videos und Beiträgen zum Nachbauen, filterbar nach Plattform, Status, Tag; Bild per Ziehen oder Strg+V auf die Kachel.
 - **Board**: Spalten Inspo, Idee, Geplant, In Bearbeitung, Fertig, Gepostet. Karten ziehen ändert den Status; eine Inspo-Karte in eine Beitragsspalte zu ziehen legt einen Plan-Eintrag an. Beim Ziehen nach «Gepostet» öffnet sich das Formular für Link und Zahlen.

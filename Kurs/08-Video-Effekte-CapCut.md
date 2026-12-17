@@ -1,8 +1,8 @@
 ---
-titel: Schritt 7, Video: Schrift, Effekte, Ton und CapCut
+titel: Schritt 8, Video: Schrift, Effekte, Ton und CapCut
 bereich: Kurs
 ---
-# Schritt 7, Video: Schrift, Effekte, Ton und CapCut
+# Schritt 8, Video: Schrift, Effekte, Ton und CapCut
 
 ## Erklärung
 

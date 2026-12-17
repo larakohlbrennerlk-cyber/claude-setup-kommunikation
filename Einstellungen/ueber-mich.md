@@ -49,7 +49,7 @@ Was verbunden ist, steht hier mit ja oder nein. Agenten legen nur dort ab, wo «
 
 ## Zusätze
 
-Freiwillige Bausteine, gewählt in `/kurs` Schritt 5 (Command Center) und Schritt 7 (CapCut). Nicht Gewähltes bleibt im Repo liegen und wird nicht benutzt.
+Freiwillige Bausteine, gewählt in `/kurs` Schritt 5 (Command Center) und Schritt 8 (CapCut). Nicht Gewähltes bleibt im Repo liegen und wird nicht benutzt.
 
 | Zusatz | Gewählt |
 |---|---|

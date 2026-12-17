@@ -404,7 +404,7 @@ def chat_context(marke, ansicht, offen):
     return "\n".join(lines)
 
 
-def chat(messages, kontext):
+def chat(messages, kontext, tools=None, zusatz=""):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY fehlt. Setze die Umgebungsvariable und starte das Command Center neu.")
@@ -415,14 +415,14 @@ def chat(messages, kontext):
               "Ändere nur, was die Person verlangt, und nenne danach in einem Satz, was du geändert hast (Datei und Feld). "
               "Frag zurück, wenn Marke, Termin oder Status unklar sind, statt zu raten. "
               "Schreibe auf Deutsch in Schweizer Schreibweise (ss statt ß), nüchtern, ohne Pointen und ohne wertende Adjektive ohne Beleg. "
-              "Zahlen und Fakten nur aus den Einträgen; wo etwas fehlt, sag es.\n\n"
+              "Zahlen und Fakten nur aus den Einträgen; wo etwas fehlt, sag es.\n" + zusatz + "\n\n"
               "Einträge dieser Marke (Art | Datei | Titel | Status):\n%s") % (
         marke, kontext.get("ansicht", ""), kontext.get("offen") or "keiner", datetime.date.today().isoformat(),
         chat_context(marke, kontext.get("ansicht"), kontext.get("offen")))
     msgs = [{"role": m["role"], "content": m["content"]} for m in messages if m.get("content")]
     changed = []
     for _ in range(8):
-        body = {"model": MODEL, "max_tokens": 2000, "system": system, "tools": CHAT_TOOLS, "messages": msgs}
+        body = {"model": MODEL, "max_tokens": 2000, "system": system, "tools": tools or CHAT_TOOLS, "messages": msgs}
         req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
                                      headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:
@@ -448,6 +448,9 @@ def chat(messages, kontext):
                     update_entry(i["datei"], i.get("felder"), i.get("teile"))
                     res = "Geändert: " + i["datei"]
                     changed.append(res)
+                elif u["name"] == "notiz_ablegen":
+                    res = "Notiz: " + notiz_ablegen(i["titel"], i["text"])
+                    changed.append(res)
                 elif u["name"] == "inspo_in_plan":
                     res = "Plan-Eintrag: " + to_plan(i["datei"], i["status"], marke)
                     changed.append(res)
@@ -458,6 +461,74 @@ def chat(messages, kontext):
             results.append({"type": "tool_result", "tool_use_id": u["id"], "content": res})
         msgs.append({"role": "user", "content": results})
     return "Ich habe nach acht Schritten abgebrochen. Sag mir, was noch fehlt.", changed
+
+
+# ---- Eingang: ablegen per Drag and Drop, Claude ordnet ein -------------------
+
+EINGANG_TOOLS = CHAT_TOOLS + [
+    {"name": "notiz_ablegen", "description": "Legt Wissen (Artikel, Recherche, PDF, Erkenntnisse übers Social-Media-Machen) als Notiz unter Wissen/Social-Media/ ab. text ist Markdown mit höchstens zwei Sätzen Zusammenfassung zuerst.",
+     "input_schema": {"type": "object", "properties": {"titel": {"type": "string"}, "text": {"type": "string"}}, "required": ["titel", "text"]}},
+]
+EINGANG_ZUSATZ = (
+    "AUFGABE EINGANG: Die Person hat Material abgelegt. Ordne jedes Stück genau einmal ein und lege es mit den Werkzeugen ab:\n"
+    "- Ein einzelner Beitrag, den man fast 1:1 nachbauen kann (Link, Screenshot, Video): art Inspo mit marke, plattform, format, status «Neu», link, eingang (heute), "
+    "gesehen (nur «Video angeschaut», «Screenshots», «nur Text und Zahlen» oder «nicht gesehen», je nachdem, was du wirklich hattest), quelle, bild (Dateiname, falls genannt); Abschnitte «Nachbau-Skizze» und «Beleg».\n"
+    "- Eine einzelne Beobachtung (Sound, Format-Muster, Zahl, Meldung), die man nicht nachbaut: art Signale mit marke, plattform, datum (heute), herkunft «Person», Abschnitt «Beleg».\n"
+    "- Wissen, Artikel, Recherche, PDF: notiz_ablegen.\n"
+    "- Ein Plan-Eintrag oder Hook wird hier nicht erfunden. Ideen und Hooks entstehen im Kursschritt «Hook und Konzept».\n"
+    "Erfinde nichts: Was du nicht gesehen hast (Videoinhalt, Instagram ohne Anmeldung), steht als «nicht gesehen» da. "
+    "Schreibe am Ende pro Stück eine Zeile: Was es ist, wo es liegt (Art und Titel). Frag zurück, wenn die Marke unklar ist.")
+
+
+def notiz_ablegen(titel, text):
+    d = os.path.normpath(os.path.join(ROOT, "..", "Wissen", "Social-Media"))
+    os.makedirs(d, exist_ok=True)
+    today = datetime.date.today().isoformat()
+    path = os.path.join(d, "%s-%s.md" % (today, slug(titel)))
+    if os.path.exists(path):
+        raise RuntimeError("Es gibt schon eine Notiz mit diesem Titel")
+    open(path, "w", encoding="utf-8").write('---\ntitel: "%s"\nbereich: Wissen\nstand: %s\n---\n\n# %s\n\n%s\n' % (
+        titel.replace('"', "'"), today, titel, text.strip()))
+    return os.path.relpath(path, os.path.join(ROOT, ".."))
+
+
+def eingang(items, marke):
+    """Nimmt abgelegte Links, Bilder, Videos, PDFs und Texte entgegen und lässt Claude sie einordnen."""
+    blocks = []
+    for it in items[:10]:
+        name = it.get("name") or "Eintrag"
+        mime = it.get("typ") or ""
+        if "daten" not in it:
+            t = (it.get("text") or "").strip()
+            if re.match(r"^https?://\S+$", t):
+                info = fetch_post(t)
+                blocks.append({"type": "text", "text": "Link: %s\nGelesen (ohne Anmeldung): %s" % (t, json.dumps(info, ensure_ascii=False)[:3000])})
+            elif t:
+                blocks.append({"type": "text", "text": "Text:\n" + t[:20000]})
+            continue
+        raw = base64.b64decode(it["daten"].split(",")[-1])
+        if len(raw) > 30 * 1024 * 1024:
+            blocks.append({"type": "text", "text": "Datei %s ist grösser als 30 MB und wurde nicht abgelegt." % name})
+            continue
+        if mime.startswith("image/"):
+            fn = upload_image(name, it["daten"])
+            blocks.append({"type": "text", "text": "Bild «%s», gespeichert als bild=%s" % (name, fn)})
+            blocks.append({"type": "image", "source": {"type": "base64", "media_type": mime, "data": base64.b64encode(raw).decode()}})
+        elif mime == "application/pdf":
+            blocks.append({"type": "text", "text": "PDF «%s»" % name})
+            blocks.append({"type": "document", "source": {"type": "base64", "media_type": mime, "data": base64.b64encode(raw).decode()}})
+        elif mime.startswith("text/") or name.lower().endswith((".md", ".txt")):
+            blocks.append({"type": "text", "text": "Datei «%s»:\n%s" % (name, raw.decode("utf-8", "replace")[:20000])})
+        else:
+            d = os.path.normpath(os.path.join(ROOT, "..", "00-Eingang"))
+            os.makedirs(d, exist_ok=True)
+            fn = "%s-%d%s" % (slug(os.path.splitext(name)[0])[:40], int(time.time()), os.path.splitext(name)[1].lower())
+            open(os.path.join(d, fn), "wb").write(raw)
+            blocks.append({"type": "text", "text": "Datei «%s» (%s) gespeichert unter 00-Eingang/%s. Der Inhalt wurde nicht gesichtet; gesehen = «nicht gesehen», den Ablageort nennst du im Abschnitt Beleg." % (name, mime or "unbekannt", fn)})
+    if not blocks:
+        raise RuntimeError("Nichts zum Ablegen")
+    antwort, geaendert = chat([{"role": "user", "content": blocks}], {"marke": marke, "ansicht": "Eingang"}, EINGANG_TOOLS, EINGANG_ZUSATZ)
+    return {"antwort": antwort, "geaendert": geaendert}
 
 
 # ---- Aufgaben aus Notion (optional) -----------------------------------------
@@ -826,6 +897,8 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, {"n": bulk(body["dateien"], body.get("felder"), body.get("marke_dazu"), body.get("tag_dazu"))})
             if self.path == "/api/convert":
                 return self.send(200, {"datei": convert(body["datei"], body["art"], body.get("marke"))})
+            if self.path == "/api/eingang":
+                return self.send(200, eingang(body["items"], body.get("marke", "")))
             if self.path == "/api/chat":
                 antwort, geaendert = chat(body["messages"], body.get("kontext", {}))
                 return self.send(200, {"antwort": antwort, "geaendert": geaendert})
